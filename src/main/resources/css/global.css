@@ -1,0 +1,55 @@
+.root {
+    -fx-background-color: linear-gradient(to bottom, white, #fff);
+}
+.body {
+    -fx-background-color: linear-gradient(to bottom, #e6f2ff, #cce6ff);
+}
+.transparent {
+    -fx-background-color: rgba(0,0,0,0);
+}
+.round-pane {
+    -fx-background-color: #e6f2ff;  /* Light blue */
+    -fx-background-radius: 50;       /* Makes corners round */
+    -fx-border-radius: 50;           /* For border rounding */
+    -fx-border-color: #99c2ff;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 0);
+}
+
+.round-button {
+    -fx-background-radius: 20px;
+    -fx-padding: 8px 16px;
+}
+
+
+.sidebar-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #000000;
+}
+
+.sidebar-button:hover {
+    -fx-background-color: #d0e6ff;
+}
+
+.sidebar-button:selected, .sidebar-button.active {
+    -fx-background-color: #b0d4ff;
+    -fx-text-fill: #000000;
+}
+/* global.css */
+.fab {
+    -fx-background-radius: 30px;
+
+    -fx-background-color: #00b4d8;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 5, 0.5, 1, 1);
+}
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+}
+
+.nav-button-active {
+    -fx-background-color: #00b4d8;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}

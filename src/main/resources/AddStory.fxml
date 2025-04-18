@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="400.0" prefWidth="981.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.AddStoryController">
+   <children>
+      <AnchorPane prefHeight="647.0" prefWidth="941.0" styleClass="body" stylesheets="@css/global.css">
+         <children>
+            <BorderPane prefHeight="647.0" prefWidth="941.6" styleClass="body" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+               <top>
+                  <HBox prefHeight="56.0" prefWidth="886.0" styleClass="root" stylesheets="@css/global.css" BorderPane.alignment="CENTER">
+                     <children>
+                        <Label alignment="CENTER" prefHeight="52.0" prefWidth="190.0" styleClass="root" text="Narrify" textAlignment="CENTER" textFill="#9c2323">
+                           <font>
+                              <Font name="Edwardian Script ITC" size="30.0" />
+                           </font>
+                           <padding>
+                              <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                           </padding>
+                        </Label>
+                        <Separator orientation="VERTICAL" prefHeight="200.0" />
+                        <Pane prefHeight="56.0" prefWidth="491.0" styleClass="root" stylesheets="@css/global.css" />
+                        <HBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="28.0" prefWidth="244.0">
+                           <HBox.margin>
+                              <Insets right="10.0" top="15.0" />
+                           </HBox.margin>
+                           <children>
+                              <TextField fx:id="searchField" prefHeight="27.0" prefWidth="223.0" promptText="Search..." styleClass="transparent">
+                                 <HBox.margin>
+                                    <Insets />
+                                 </HBox.margin>
+                              </TextField>
+                              <ImageView fitHeight="13.0" fitWidth="13.0" pickOnBounds="true" preserveRatio="true" styleClass="body">
+                                 <image>
+                                    <Image url="@icons/search-icon.png" />
+                                 </image>
+                                 <HBox.margin>
+                                    <Insets right="3.0" />
+                                 </HBox.margin>
+                              </ImageView>
+                           </children>
+                           <styleClass>
+                              <String fx:value="body" />
+                              <String fx:value="round-pane" />
+                           </styleClass>
+                        </HBox>
+                     </children>
+                  </HBox>
+               </top>
+               <left>
+                  <VBox prefHeight="591.0" prefWidth="190.0" styleClass="root" stylesheets="@css/global.css" BorderPane.alignment="CENTER">
+                     <children>
+                        <Label prefHeight="18.0" prefWidth="75.0" text="Browse" textAlignment="CENTER">
+                           <font>
+                              <Font name="Bell MT" size="14.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets left="15.0" />
+                           </VBox.margin>
+                        </Label>
+                        <Button fx:id="home" mnemonicParsing="false" onAction="#redirectToHome" onMouseClicked="#setActive" prefHeight="34.0" prefWidth="197.0" stylesheets="@css/global.css" text="Home">
+                           <styleClass>
+                              <String fx:value="my-button" />
+                              <String fx:value="sidebar-button" />
+                              <String fx:value="transparent" />
+                           </styleClass>
+                           <cursor>
+                              <Cursor fx:constant="HAND" />
+                           </cursor>
+                        </Button>
+                        <Separator prefWidth="200.0" />
+                        <Button layoutX="10.0" layoutY="48.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="210.0" stylesheets="@css/global.css" text="Button">
+                           <styleClass>
+                              <String fx:value="transparent" />
+                              <String fx:value="sidebar-button" />
+                           </styleClass>
+                        </Button>
+                        <Separator prefWidth="200.0" />
+                        <Button layoutX="10.0" layoutY="83.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="199.0" stylesheets="@css/global.css" text="Button">
+                           <styleClass>
+                              <String fx:value="transparent" />
+                              <String fx:value="sidebar-button" />
+                           </styleClass>
+                        </Button>
+                     </children>
+                     <padding>
+                        <Insets top="20.0" />
+                     </padding>
+                  </VBox>
+               </left>
+               <center>
+                  <ScrollPane fitToHeight="true" fitToWidth="true" prefHeight="617.0" prefWidth="751.0" style="-fx-background-color: linear-gradient(to bottom, #e6f2ff, #cce6ff);" styleClass="sidebar-button" stylesheets="@css/global.css" BorderPane.alignment="CENTER">
+                     <content>
+                        <VBox fx:id="formContainer" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="592.0" prefWidth="750.0" styleClass="body" stylesheets="@css/addstory.css">
+                           <VBox prefHeight="483.0" prefWidth="316.0" styleClass="glass-pane">
+                              <VBox.margin>
+                                 <Insets bottom="50.0" left="200.0" right="200.0" top="50.0" />
+                              </VBox.margin>
+                              <children>
+                                 <Label alignment="CENTER" prefHeight="20.0" prefWidth="250.0" text="Add a New Story" textAlignment="CENTER" />
+      
+                                       <Label prefHeight="29.0" prefWidth="250.0" styleClass="label" text="Title" />
+                                 <TextField fx:id="titleField" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="28.0" prefWidth="250.0" styleClass="text-field" />
+      
+                                       <Label prefHeight="27.0" prefWidth="250.0" styleClass="label" text="Author" />
+                                 <TextField fx:id="authorField" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="27.0" prefWidth="250.0" styleClass="text-field" />
+      
+                                       <Label prefHeight="26.0" prefWidth="250.0" styleClass="label" text="Description" />
+                                 <TextArea fx:id="descriptionField" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="50.0" prefWidth="252.0" styleClass="text-area" />
+      
+                                       <Label prefHeight="29.0" prefWidth="250.0" styleClass="label" text="Genre" />
+                                 <ComboBox fx:id="genreCombo" prefHeight="25.0" prefWidth="250.0" styleClass="combo-box genre-select" />
+      
+                                       <Label prefHeight="26.0" prefWidth="250.0" styleClass="label" text="Status" />
+                                 <ComboBox fx:id="statusCombo" prefHeight="23.0" prefWidth="250.0" styleClass="combo-box" />
+      
+                                       <Label prefHeight="28.0" prefWidth="250.0" styleClass="label" text="Cover Photo" />
+                                 <TextField fx:id="authorField1" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="27.0" prefWidth="250.0" styleClass="text-field" />
+      
+                                       <Button fx:id="addStorybtn" onAction="#createStory" prefHeight="26.0" prefWidth="242.0" styleClass="button" text="Save Story">
+                                    <VBox.margin>
+                                       <Insets top="10.0" />
+                                    </VBox.margin>
+                                 </Button>
+                              </children>
+                              <padding>
+                                 <Insets bottom="50.0" left="50.0" right="50.0" top="50.0" />
+                              </padding>
+                           </VBox>
+                           <opaqueInsets>
+                              <Insets right="55.0" top="5.0" />
+                           </opaqueInsets>
+                           <padding>
+                              <Insets top="1.0" />
+                           </padding>
+                        </VBox>
+
+                     </content>
+                  </ScrollPane>
+               </center>
+            </BorderPane>
+         </children>
+      </AnchorPane>
+   </children>
+</AnchorPane>
