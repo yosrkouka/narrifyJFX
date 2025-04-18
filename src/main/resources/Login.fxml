@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="668.0" prefWidth="1037.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.LoginController">
+
+    <children>
+
+        <Text fill="#a3a3a3" layoutX="565.0" layoutY="157.0" strokeType="OUTSIDE" strokeWidth="0.0" text="To Narrify" wrappingWidth="90.15234375">
+            <font>
+                <Font name="Ebrima Bold" size="14.0" />
+            </font>
+        </Text>
+
+        <!-- First Name -->
+        <TextField fx:id="firstNameField" layoutX="555.0" layoutY="190.0" prefHeight="36.0" prefWidth="353.0" promptText="First Name" style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: #b4465c;                         -fx-font-size: 14px; -fx-text-fill: #000;" />
+
+        <!-- Last Name -->
+        <TextField fx:id="mdpField" layoutX="555.0" layoutY="240.0" prefHeight="36.0" prefWidth="353.0" promptText="Password" style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: #b4465c;                         -fx-font-size: 14px; -fx-text-fill: #000;" />
+
+        <!-- Submit Button -->
+        <Button fx:id="loginButton" layoutX="555.0" layoutY="321.0"  prefWidth="353.0" style="-fx-background-color: #b4465c; -fx-text-fill: white; -fx-font-size: 16px; -fx-cursor: hand;" text="Login" />
+
+        <VBox alignment="CENTER" fillWidth="false" layoutY="-6.0" prefHeight="736.0" prefWidth="477.0" style="-fx-background-color: #800020;">
+            <children>
+                <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../../../../../../../Documents/GitHub/Narrify/public/img/logo.png" />
+                    </image>
+                </ImageView>
+                <Text fill="#ffffff" strokeType="OUTSIDE" strokeWidth="0.0" text="Welcome To Narrify">
+                    <font>
+                        <Font name="Impact" size="24.0" />
+                    </font>
+                </Text>
+            </children>
+        </VBox>
+        <Text fill="#0e0e0e" layoutX="555.0" layoutY="136.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Welcome Back,">
+            <font>
+                <Font name="Impact" size="24.0" />
+            </font>
+        </Text>
+      <Label layoutX="804.0" layoutY="290.0" styleClass="forgetBtn" stylesheets="@Stylesheet.css" text="Forget Password?">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Label>
+
+    </children>
+</AnchorPane>

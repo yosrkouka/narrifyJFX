@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="800.0" prefWidth="1037.0"
+            xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="Controllers.AddUserController">
+
+   <children>
+
+      <!-- Left Section -->
+      <VBox alignment="CENTER" fillWidth="false" layoutY="-6.0" prefHeight="808.0" prefWidth="477.0" style="-fx-background-color: #800020;">
+         <children>
+            <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../../../../../Documents/GitHub/Narrify/public/img/logo.png" />
+               </image>
+            </ImageView>
+            <Text fill="#ffffff" strokeType="OUTSIDE" strokeWidth="0.0" text="Welcome To Narrify">
+               <font>
+                  <Font name="Impact" size="24.0" />
+               </font>
+            </Text>
+         </children>
+      </VBox>
+
+      <!-- Page Title -->
+      <Text fill="#0e0e0e" layoutX="572.0" layoutY="115.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sign In">
+         <font>
+            <Font name="Impact" size="24.0" />
+         </font>
+      </Text>
+      <Text fill="#a3a3a3" layoutX="562.0" layoutY="153.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Fill the form to register a user">
+         <font>
+            <Font name="Ebrima Bold" size="14.0" />
+         </font>
+      </Text>
+
+      <!-- === FORM FIELDS + ERROR LABELS === -->
+
+      <!-- First Name -->
+      <TextField fx:id="firstNameField" layoutX="555.0" layoutY="190.0" prefHeight="36.0" prefWidth="353.0" promptText="First Name"
+                 style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: #b4465c; -fx-font-size: 14px; -fx-text-fill: #000;" />
+      <Label fx:id="firstNameError" layoutX="555.0" layoutY="228.0" textFill="red" />
+
+      <!-- Last Name -->
+      <TextField fx:id="lastNameField" layoutX="555.0" layoutY="240.0" prefHeight="36.0" prefWidth="353.0" promptText="Last Name"
+                 style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: #b4465c; -fx-font-size: 14px; -fx-text-fill: #000;" />
+      <Label fx:id="lastNameError" layoutX="555.0" layoutY="278.0" textFill="red" />
+
+      <!-- Password -->
+      <PasswordField fx:id="passwordField" layoutX="555.0" layoutY="298.0" prefHeight="36.0" prefWidth="353.0" promptText="Password"
+                     style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: #b4465c; -fx-font-size: 14px; -fx-text-fill: #000;" />
+      <Label fx:id="passwordError" layoutX="555.0" layoutY="336.0" textFill="red" />
+
+      <!-- Birth Date -->
+      <DatePicker fx:id="birthDateField" layoutX="555.0" layoutY="356.0" prefHeight="36.0" prefWidth="353.0" promptText="Birth Date"
+                  style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: #b4465c; -fx-font-size: 14px; -fx-text-fill: #000;" />
+      <Label fx:id="birthDateError" layoutX="555.0" layoutY="394.0" textFill="red" />
+
+      <!-- Phone -->
+      <TextField fx:id="phoneField" layoutX="555.0" layoutY="406.0" prefHeight="36.0" prefWidth="353.0" promptText="Phone Number"
+                 style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: #b4465c; -fx-font-size: 14px; -fx-text-fill: #000;" />
+      <Label fx:id="phoneError" layoutX="555.0" layoutY="444.0" textFill="red" />
+
+      <!-- Address -->
+      <TextField fx:id="addressField" layoutX="555.0" layoutY="454.0" prefHeight="36.0" prefWidth="353.0" promptText="Address"
+                 style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: #b4465c; -fx-font-size: 14px; -fx-text-fill: #000;" />
+      <Label fx:id="addressError" layoutX="555.0" layoutY="492.0" textFill="red" />
+
+      <!-- Profile Photo -->
+      <TextField fx:id="photoField" layoutX="555.0" layoutY="502.0" prefHeight="36.0" prefWidth="353.0" promptText="Photo Profile (URL or path)"
+                 style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: #b4465c; -fx-font-size: 14px; -fx-text-fill: #000;" />
+      <Label fx:id="photoError" layoutX="555.0" layoutY="540.0" textFill="red" />
+
+      <!-- Submit Button -->
+      <Button fx:id="AddUser" layoutX="555.0" layoutY="600.0" onAction="#AddUser" prefWidth="353.0"
+              style="-fx-background-color: #b4465c; -fx-text-fill: white; -fx-font-size: 16px; -fx-cursor: hand;" text="Add User" />
+
+   </children>
+</AnchorPane>
