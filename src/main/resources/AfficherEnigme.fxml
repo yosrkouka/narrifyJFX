@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.AfficherEnigmeController">
+
+    <!-- En-tête + Bouton -->
+    <Label layoutX="20.0" layoutY="20.0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="🧠 Enigme" />
+
+    <Button fx:id="btnAjouterEnigme" layoutX="636.0" layoutY="20.0" onAction="#ajouterEnigme" style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-font-weight: bold;" text="➕ Ajouter une énigme" />
+
+    <Button fx:id="btnModifierEnigme" layoutX="158.0" layoutY="20.0" onAction="#modifierEnigme" style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-weight: bold;" text="✏ Modifier l'énigme sélectionnée" />
+
+
+    <Button fx:id="btnSupprimerEnigme" layoutX="393.0" layoutY="20.0" onAction="#supprimerEnigme" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold;" text="🗑 Supprimer l'énigme sélectionnée" />
+
+    <!-- Tableau -->
+    <TableView fx:id="tableEnigmes" layoutX="20.0" layoutY="70.0" prefHeight="400.0" prefWidth="760.0" style="-fx-background-color: #f4f4f4; -fx-border-color: #bdc3c7;">
+
+        <columns>
+            <TableColumn fx:id="colId" prefWidth="50.0" text="ID" />
+            <TableColumn fx:id="colDescription" prefWidth="200.0" text="Description" />
+            <TableColumn fx:id="colReponseC" prefWidth="150.0" text="Réponse Correcte" />
+            <TableColumn fx:id="colDifficulte" prefWidth="100.0" text="Difficulté" />
+            <TableColumn fx:id="colPoints" prefWidth="80.0" text="Points" />
+            <TableColumn fx:id="colStoryId" prefWidth="80.0" text="Story ID" />
+        </columns>
+    </TableView>
+
+</AnchorPane>

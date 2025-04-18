@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="Controllers.AjoutEnigmeController"
+            prefHeight="400.0" prefWidth="600.0">
+
+    <VBox spacing="15" alignment="TOP_CENTER" layoutX="100" layoutY="30" prefWidth="400">
+        <Label text="➕ Ajouter une énigme"
+               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #34495e;" />
+
+        <TextField fx:id="tfDescription" promptText="Description de l'énigme" />
+        <TextField fx:id="tfReponseC" promptText="Réponse correcte" />
+        <TextField fx:id="tfDifficulte" promptText="Difficulté (ex: facile, moyenne, difficile)" />
+        <TextField fx:id="tfPoints" promptText="Nombre de points" />
+        <TextField fx:id="tfStoryId" promptText="Story ID associé" />
+
+        <Button text="✅ Enregistrer"
+                style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-font-weight: bold;"
+                onAction="#ajouterEnigme" />
+    </VBox>
+
+</AnchorPane>

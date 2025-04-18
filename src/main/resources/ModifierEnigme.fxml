@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="Controllers.ModifierEnigmeController"
+            prefWidth="600.0" prefHeight="400.0">
+
+    <VBox spacing="10" alignment="CENTER" layoutX="100.0" layoutY="30.0">
+        <Label text="✏ Modifier l'Énigme" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+        <TextField fx:id="tfDescription" promptText="Description"/>
+        <TextField fx:id="tfReponseC" promptText="Réponse correcte"/>
+        <TextField fx:id="tfDifficulte" promptText="Difficulté"/>
+        <TextField fx:id="tfPoints" promptText="Points"/>
+        <TextField fx:id="tfStoryId" promptText="Story ID"/>
+
+        <Button text="✅ Enregistrer les modifications" onAction="#validerModification"
+                style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+    </VBox>
+
+</AnchorPane>
+
