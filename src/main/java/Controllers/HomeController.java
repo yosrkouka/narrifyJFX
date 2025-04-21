@@ -15,9 +15,7 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
 
-import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.FlowPane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import models.Story;
 import services.StoryService;
@@ -29,6 +27,8 @@ public class HomeController {
 
     @FXML
     private TextField searchField;
+    @FXML
+    private HBox recentlyAdded;
 
     @FXML
     void SearchStory(ActionEvent event) {
@@ -51,7 +51,7 @@ public class HomeController {
 
     }
     @FXML
-    private FlowPane storyDisplay;
+    private TilePane storyDisplay;
      // Matches fx:id in Home.fxml
 
     private final StoryService storyService = new StoryService(); // or inject if using DI
@@ -59,8 +59,21 @@ public class HomeController {
     @FXML
     public void initialize() {
         try {
-            List<Story> stories = storyService.getAll(); // 👈 Call your existing method
+            List<Story> stories = storyService.getAll();
 
+            // 1. Show the 3 most recent stories in recentlyAdded (StoryCardv2.fxml)
+            for (int i = 0; i < Math.min(5, stories.size()); i++) {
+                Story story = stories.get(i);
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/StoryCardv2.fxml"));
+                AnchorPane card = loader.load();
+
+                StoryCardController controller = loader.getController();
+                controller.setData(story);
+
+                recentlyAdded.getChildren().add(card);
+            }
+
+            // 2. Show all stories in main flowpane (StoryCard.fxml)
             for (Story story : stories) {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/StoryCard.fxml"));
                 AnchorPane card = loader.load();
@@ -72,11 +85,12 @@ public class HomeController {
             }
 
         } catch (SQLException e) {
-            e.printStackTrace(); // Log or show an alert
+            e.printStackTrace();
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
+
 
     @FXML
     void redirectToAddStory(ActionEvent event) {

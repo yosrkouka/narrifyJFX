@@ -8,20 +8,21 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.Glow?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.TilePane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="647.0" prefWidth="941.0" styleClass="body" stylesheets="@css/global.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.HomeController">
+<AnchorPane prefHeight="663.0" prefWidth="965.0" styleClass="body" stylesheets="@css/global.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.HomeController">
    <children>
-      <BorderPane prefHeight="647.0" prefWidth="941.6" styleClass="body" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <BorderPane prefHeight="647.0" prefWidth="941.0" styleClass="body" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <top>
             <HBox prefHeight="56.0" prefWidth="886.0" styleClass="root" stylesheets="@css/global.css" BorderPane.alignment="CENTER">
                <children>
@@ -33,8 +34,16 @@
                         <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                      </padding>
                   </Label>
-                  <Separator orientation="VERTICAL" prefHeight="200.0" />
-                  <Pane prefHeight="56.0" prefWidth="491.0" styleClass="root" stylesheets="@css/global.css" />
+                  <Separator orientation="VERTICAL" prefHeight="44.0" prefWidth="0.0">
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets>
+                     <effect>
+                        <Glow />
+                     </effect>
+                     <HBox.margin>
+                        <Insets bottom="10.0" top="10.0" />
+                     </HBox.margin></Separator>
                   <HBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="28.0" prefWidth="244.0">
                      <HBox.margin>
                         <Insets right="10.0" top="15.0" />
@@ -59,6 +68,27 @@
                         <String fx:value="round-pane" />
                      </styleClass>
                   </HBox>
+                  <Pane prefHeight="56.0" prefWidth="299.0" styleClass="root" stylesheets="@css/global.css" />
+                  <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label alignment="CENTER" prefHeight="23.0" prefWidth="83.0" text="Active profile" textAlignment="CENTER">
+                           <HBox.margin>
+                              <Insets bottom="7.0" left="5.0" right="5.0" top="7.0" />
+                           </HBox.margin>
+                           <font>
+                              <Font name="Bell MT" size="15.0" />
+                           </font>
+                        </Label>
+                        <ImageView fitHeight="37.0" fitWidth="43.0" pickOnBounds="true" preserveRatio="true">
+                           <HBox.margin>
+                              <Insets bottom="7.0" left="5.0" right="5.0" top="7.0" />
+                           </HBox.margin>
+                           <image>
+                              <Image url="@icons/profile.png" />
+                           </image>
+                        </ImageView>
+                     </children>
+                  </HBox>
                </children>
             </HBox>
          </top>
@@ -67,13 +97,13 @@
                <children>
                   <Label prefHeight="18.0" prefWidth="75.0" text="Browse" textAlignment="CENTER">
                      <font>
-                        <Font name="Bell MT" size="14.0" />
+                        <Font name="Bell MT Bold" size="14.0" />
                      </font>
                      <VBox.margin>
-                        <Insets left="15.0" />
+                        <Insets bottom="10.0" left="15.0" />
                      </VBox.margin>
                   </Label>
-                  <Button fx:id="home" mnemonicParsing="false" onAction="#redirectToHome" onMouseClicked="#setActive" prefHeight="34.0" prefWidth="193.0" stylesheets="@css/global.css" text="Home">
+                  <Button fx:id="home" alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#redirectToHome" onMouseClicked="#setActive" prefHeight="34.0" prefWidth="193.0" stylesheets="@css/global.css" text="Home">
                      <styleClass>
                         <String fx:value="my-button" />
                         <String fx:value="sidebar-button" />
@@ -82,20 +112,164 @@
                      <cursor>
                         <Cursor fx:constant="HAND" />
                      </cursor>
+                     <graphic>
+                        <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@icons/home.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
                   </Button>
-                  <Separator prefWidth="200.0" />
-                  <Button layoutX="10.0" layoutY="48.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="191.0" stylesheets="@css/global.css" text="Button">
+                  <Button alignment="BASELINE_LEFT" layoutX="10.0" layoutY="48.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="191.0" stylesheets="@css/global.css" text="Categories">
                      <styleClass>
                         <String fx:value="transparent" />
                         <String fx:value="sidebar-button" />
                      </styleClass>
+                     <graphic>
+                        <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@icons/categories.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
                   </Button>
-                  <Separator prefWidth="200.0" />
-                  <Button layoutX="10.0" layoutY="83.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="203.0" stylesheets="@css/global.css" text="Button">
+                  <Button alignment="BASELINE_LEFT" layoutX="10.0" layoutY="83.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="203.0" stylesheets="@css/global.css" text="Library">
                      <styleClass>
                         <String fx:value="transparent" />
                         <String fx:value="sidebar-button" />
                      </styleClass>
+                     <graphic>
+                        <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@icons/library.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                  </Button>
+                  <Separator prefWidth="200.0" />
+                  <Label prefHeight="18.0" prefWidth="108.0" text="MarketPlace" textAlignment="CENTER">
+                     <font>
+                        <Font name="Bell MT Bold" size="14.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets bottom="10.0" left="15.0" top="10.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Button fx:id="home1" alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#redirectToHome" onMouseClicked="#setActive" prefHeight="34.0" prefWidth="193.0" stylesheets="@css/global.css" text="Shop">
+                     <styleClass>
+                        <String fx:value="my-button" />
+                        <String fx:value="sidebar-button" />
+                        <String fx:value="transparent" />
+                     </styleClass>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                     <graphic>
+                        <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@icons/shop.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                  </Button>
+                  <Button fx:id="home12" alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#redirectToHome" onMouseClicked="#setActive" prefHeight="34.0" prefWidth="193.0" stylesheets="@css/global.css" text="Cart">
+                     <styleClass>
+                        <String fx:value="my-button" />
+                        <String fx:value="sidebar-button" />
+                        <String fx:value="transparent" />
+                     </styleClass>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                     <graphic>
+                        <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@icons/cart.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                  </Button>
+                  <Separator prefWidth="200.0" />
+                  <Label prefHeight="18.0" prefWidth="117.0" text="Entertainement" textAlignment="CENTER">
+                     <font>
+                        <Font name="Bell MT Bold" size="14.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets bottom="10.0" left="15.0" top="10.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Button fx:id="home11" alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#redirectToHome" onMouseClicked="#setActive" prefHeight="34.0" prefWidth="193.0" stylesheets="@css/global.css" text="Events">
+                     <styleClass>
+                        <String fx:value="my-button" />
+                        <String fx:value="sidebar-button" />
+                        <String fx:value="transparent" />
+                     </styleClass>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                     <graphic>
+                        <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@icons/event.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                  </Button>
+                  <Button fx:id="home111" alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#redirectToHome" onMouseClicked="#setActive" prefHeight="34.0" prefWidth="193.0" stylesheets="@css/global.css" text="Gfts">
+                     <styleClass>
+                        <String fx:value="my-button" />
+                        <String fx:value="sidebar-button" />
+                        <String fx:value="transparent" />
+                     </styleClass>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                     <graphic>
+                        <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@icons/gift.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                  </Button>
+                  <Pane prefHeight="244.0" prefWidth="191.0" />
+                  <Button fx:id="home1111" mnemonicParsing="false" onAction="#redirectToHome" onMouseClicked="#setActive" prefHeight="34.0" prefWidth="193.0" stylesheets="@css/global.css" text="Logout">
+                     <styleClass>
+                        <String fx:value="my-button" />
+                        <String fx:value="sidebar-button" />
+                        <String fx:value="transparent" />
+                     </styleClass>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                     <graphic>
+                        <ImageView fitHeight="24.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@icons/logout.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
                   </Button>
                </children>
                <padding>
@@ -106,15 +280,44 @@
          <center>
             <ScrollPane fitToHeight="true" fitToWidth="true" prefHeight="586.0" prefWidth="485.0" style="-fx-background-color: linear-gradient(to bottom, #e6f2ff, #cce6ff);" styleClass="body" stylesheets="@css/global.css" BorderPane.alignment="CENTER">
                <content>
-                  <FlowPane fx:id="storyDisplay" prefHeight="585.0" prefWidth="718.0" />
+                  <VBox>
+                     <children>
+                        <VBox>
+                           <children>
+                              <Label prefHeight="48.0" prefWidth="210.0" text="Recently added ">
+                                 <padding>
+                                    <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                                 </padding>
+                                 <font>
+                                    <Font name="Candara Bold" size="15.0" />
+                                 </font>
+                              </Label>
+                              <ScrollPane fitToHeight="true" minHeight="-Infinity" minWidth="-Infinity" prefHeight="200.0" vbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+                                 <content>
+                                    <HBox fx:id="recentlyAdded" alignment="CENTER" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="200.0">
+                                       <padding>
+                                          <Insets bottom="20.0" left="5.0" right="20.0" top="20.0" />
+                                       </padding>
+                                    </HBox>
+                                 </content>
+                              </ScrollPane>
+                              <Separator prefWidth="200.0" />
+                           </children>
+                        </VBox>
+                        <TilePane fx:id="storyDisplay" orientation="VERTICAL" />
+                     </children>
+                  </VBox>
                </content>
             </ScrollPane>
          </center>
       </BorderPane>
-      <StackPane layoutX="732.8" prefHeight="52.0" prefWidth="174.0" AnchorPane.leftAnchor="700.0" AnchorPane.topAnchor="550.0">
+      <StackPane alignment="BOTTOM_RIGHT" layoutX="774.4" layoutY="551.2" prefHeight="46.0" prefWidth="116.0" AnchorPane.bottomAnchor="50.0" AnchorPane.leftAnchor="774.0" AnchorPane.rightAnchor="51.0" AnchorPane.topAnchor="551.0">
          <children>
-            <Button fx:id="addStorybtn" mnemonicParsing="false" onAction="#redirectToAddStory" prefHeight="38.0" prefWidth="110.0" styleClass="fab" stylesheets="@css/global.css" text="Add new story" />
+            <Button fx:id="addStorybtn" mnemonicParsing="false" onAction="#redirectToAddStory" prefHeight="38.0" prefWidth="110.0" styleClass="fab" stylesheets="@css/global.css" text="+ New story" />
          </children>
+         <opaqueInsets>
+            <Insets />
+         </opaqueInsets>
       </StackPane>
    </children>
 </AnchorPane>
