@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
@@ -59,14 +60,32 @@
                      <image>
                         <Image url="@icons/edit.png" />
                      </image>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
                   </ImageView>
                   <ImageView fx:id="deletebtn" fitHeight="23.0" fitWidth="27.0" onMouseClicked="#delete" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@icons/delete.png" />
                      </image>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
                   </ImageView>
                </children>
             </HBox>
+         </children>
+      </StackPane>
+      <StackPane layoutX="24.0" layoutY="30.0" prefHeight="30.0" prefWidth="30.0" style="-fx-background-color: #FFDB58; -fx-background-radius: 20;">
+         <children>
+            <ImageView fx:id="addChapterbtn" fitHeight="24.0" fitWidth="31.0" onDragDetected="#redirectToAddChapter" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@icons/addchapter2.png" />
+               </image>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+            </ImageView>
          </children>
       </StackPane>
    </children>

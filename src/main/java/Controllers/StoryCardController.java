@@ -44,6 +44,9 @@ public class StoryCardController {
     private AnchorPane cardRoot;
     private Story currentStory;
 
+    @FXML
+    private ImageView addChapterbtn;
+
     public void setData(Story story) {
         this.currentStory = story;
         title.setText(story.getTitle());
@@ -109,6 +112,11 @@ public class StoryCardController {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    @FXML
+    void redirectToAddChapter(MouseEvent event) {
+
     }
 
 }

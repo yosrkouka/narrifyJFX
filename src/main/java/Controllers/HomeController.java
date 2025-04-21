@@ -29,6 +29,8 @@ public class HomeController {
     private TextField searchField;
     @FXML
     private HBox recentlyAdded;
+    @FXML
+    private BorderPane mainBorderPane;
 
     @FXML
     void SearchStory(ActionEvent event) {
@@ -43,6 +45,10 @@ public class HomeController {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/Home.fxml"));
         Parent root = loader.load();
        // searchField.getScene().setRoot(root);
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.setScene(new Scene(root));
+        stage.show();
+
 
     }
 
@@ -94,14 +100,16 @@ public class HomeController {
 
     @FXML
     void redirectToAddStory(ActionEvent event) {
-
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/AddStory.fxml"));
-            Parent addStoryView = loader.load();
+            Parent addStoryContent = loader.load();
 
-            Scene scene = ((Node) event.getSource()).getScene();
-            Stage stage = (Stage) scene.getWindow();
-            stage.setScene(new Scene(addStoryView));
+            // OPTIONAL: Access the AddStoryController if needed
+            AddStoryController controller = loader.getController();
+            // controller.initData(...); // Call methods if you want to pass data
+
+            // Replace only the center content of the BorderPane
+            mainBorderPane.setCenter(addStoryContent);
         } catch (IOException e) {
             e.printStackTrace();
         }
