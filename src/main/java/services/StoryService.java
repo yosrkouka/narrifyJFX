@@ -27,7 +27,7 @@ public class StoryService implements Crud<Story> {
 
             try (ResultSet generatedKeys = stmt.getGeneratedKeys()) {
                 if (generatedKeys.next()) {
-                    story.setId(generatedKeys.getLong(1));
+                    story.setId((int) generatedKeys.getLong(1));
                 }
             }
         }
@@ -112,7 +112,7 @@ public class StoryService implements Crud<Story> {
     // Converts ResultSet row to a Story object
     private Story mapResultSetToStory(ResultSet rs) throws SQLException {
         Story story = new Story();
-        story.setId(rs.getLong("id"));
+        story.setId((int) rs.getLong("id"));
         story.setTitle(rs.getString("title"));
         story.setAuthor(rs.getString("author"));
         story.setDescription(rs.getString("description"));

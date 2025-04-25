@@ -1,15 +1,18 @@
 package Controllers;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import models.Story;
@@ -22,7 +25,8 @@ public class StoryCardController {
 
     @FXML
     private Label author;
-
+    @FXML
+    private AnchorPane cardStory;
     @FXML
     private ImageView coverPhoto;
 
@@ -45,7 +49,14 @@ public class StoryCardController {
     private Story currentStory;
 
     @FXML
-    private ImageView addChapterbtn;
+    private Button addChapterbtn;
+
+
+    private BorderPane mainBorderPane;
+
+    public void setMainBorderPane(BorderPane mainBorderPane) {
+        this.mainBorderPane = mainBorderPane;
+    }
 
     public void setData(Story story) {
         this.currentStory = story;
@@ -114,9 +125,44 @@ public class StoryCardController {
         }
     }
 
-    @FXML
-    void redirectToAddChapter(MouseEvent event) {
 
+    @FXML
+    void redirectToAddChapter(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/AddChapter.fxml"));
+            Parent root = loader.load();
+
+            // Access controller and pass the story
+            AddChapterController controller = loader.getController();
+            controller.setStoryForChapter(currentStory); // ✅ Now correctly uses the story from setData()
+            mainBorderPane.setCenter(root);
+            // Show the AddChapter view
+           
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
+
+    @FXML
+    void redirectToStoryDetails(MouseEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/StoryDetails.fxml"));
+            Parent root = loader.load();
+
+            StoryDetailsController controller = loader.getController();
+            Story selectedStory = currentStory;
+            controller.setStoryDetails(selectedStory);
+            controller.setMainBorderPane(this.mainBorderPane);
+            // 💥 Voilà la ligne clé : on change juste le contenu du BorderPane
+            mainBorderPane.setCenter(root);
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+
+
 
 }

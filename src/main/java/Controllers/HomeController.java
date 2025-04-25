@@ -38,7 +38,9 @@ public class HomeController {
     }
     @FXML
     private Button addStorybtn;
-
+    public void setMainBorderPane(BorderPane mainBorderPane) {
+        this.mainBorderPane = mainBorderPane;
+    }
     @FXML
     void redirectToHome(ActionEvent event) throws IOException {
 
@@ -86,6 +88,7 @@ public class HomeController {
 
                 StoryCardController controller = loader.getController();
                 controller.setData(story);
+                controller.setMainBorderPane(this.mainBorderPane);
 
                 storyDisplay.getChildren().add(card);
             }
