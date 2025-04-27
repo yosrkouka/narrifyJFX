@@ -1,49 +1,134 @@
 package Controllers;
 
-import javafx.fxml.FXML;
-import javafx.scene.control.TextField;
-import javafx.scene.control.Alert;
 import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.stage.Stage;
 import models.Enigme;
+import models.Story;
 import services.EnigmeServices;
+import services.StoryServices;
+
+import java.io.IOException;
+import java.util.List;
 
 public class ModifierEnigmeController {
 
     @FXML
-    private TextField tfDescription, tfReponseC, tfDifficulte, tfPoints, tfStoryId;
+    private TextField descriptionField;
 
-    private Enigme enigme;
+    @FXML
+    private TextField reponseCField;
 
-    public void initData(Enigme e) {
-        this.enigme = e;
-        tfDescription.setText(e.getDescription());
-        tfReponseC.setText(e.getReponseC());
-        tfDifficulte.setText(e.getDifficulte());
-        tfPoints.setText(String.valueOf(e.getPoints()));
-        tfStoryId.setText(String.valueOf(e.getStoryId()));
+    @FXML
+    private ComboBox<String> difficulteComboBox;
+
+    @FXML
+    private TextField pointsField;
+
+    @FXML
+    private ComboBox<Story> storyComboBox;
+
+    private EnigmeServices enigmeService;
+    private StoryServices storyService;
+    private Enigme enigmeAModifier;
+
+    @FXML
+    public void initialize() {
+        enigmeService = new EnigmeServices();
+        storyService = new StoryServices();
+        
+        // Initialiser la liste des difficultés
+        difficulteComboBox.getItems().addAll("Facile", "Moyen", "Difficile");
+        
+        // Initialiser la liste des histoires
+        List<Story> stories = storyService.recupererTout();
+        storyComboBox.getItems().addAll(stories);
+        
+        // Configurer l'affichage des histoires dans le ComboBox pour ne montrer que l'ID
+        storyComboBox.setCellFactory(param -> new ListCell<Story>() {
+            @Override
+            protected void updateItem(Story item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                } else {
+                    setText("ID: " + item.getId());
+                }
+            }
+        });
+        
+        storyComboBox.setButtonCell(new ListCell<Story>() {
+            @Override
+            protected void updateItem(Story item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                } else {
+                    setText("ID: " + item.getId());
+                }
+            }
+        });
+    }
+
+    public void initData(Enigme enigme) {
+        this.enigmeAModifier = enigme;
+        descriptionField.setText(enigme.getDescription());
+        reponseCField.setText(enigme.getReponseC());
+        difficulteComboBox.setValue(enigme.getDifficulte());
+        pointsField.setText(String.valueOf(enigme.getPoints()));
+        
+        // Sélectionner l'histoire associée à l'énigme
+        if (enigme.getStory() != null) {
+            storyComboBox.setValue(enigme.getStory());
+        }
     }
 
     @FXML
     void validerModification(ActionEvent event) {
+        if (descriptionField.getText().isEmpty() || reponseCField.getText().isEmpty() ||
+            difficulteComboBox.getValue() == null || pointsField.getText().isEmpty() ||
+            storyComboBox.getValue() == null) {
+            showAlert("Erreur", "Veuillez remplir tous les champs");
+            return;
+        }
+
         try {
-            enigme.setDescription(tfDescription.getText());
-            enigme.setReponseC(tfReponseC.getText());
-            enigme.setDifficulte(tfDifficulte.getText());
-            enigme.setPoints(Integer.parseInt(tfPoints.getText()));
-            enigme.setStoryId(Integer.parseInt(tfStoryId.getText()));
+            int points = Integer.parseInt(pointsField.getText());
+            enigmeAModifier.setDescription(descriptionField.getText());
+            enigmeAModifier.setReponseC(reponseCField.getText());
+            enigmeAModifier.setDifficulte(difficulteComboBox.getValue());
+            enigmeAModifier.setPoints(points);
+            enigmeAModifier.setStory(storyComboBox.getValue());
 
-            new EnigmeServices().modifier(enigme);
+            enigmeService.modifier(enigmeAModifier);
+            showAlert("Succès", "Énigme modifiée avec succès");
+            retourListeEnigmes(event);
+        } catch (NumberFormatException e) {
+            showAlert("Erreur", "Les points doivent être un nombre valide");
+        }
+    }
 
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setContentText("Modification enregistrée !");
-            alert.show();
+    private void showAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
 
-            // Retour à la page précédente
+    @FXML
+    void retourListeEnigmes(ActionEvent event) {
+        try {
             Parent root = FXMLLoader.load(getClass().getResource("/AfficherEnigme.fxml"));
-            tfDescription.getScene().setRoot(root);
-        } catch (Exception e) {
+            Scene scene = new Scene(root);
+            Stage stage = (Stage) descriptionField.getScene().getWindow();
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException e) {
             e.printStackTrace();
         }
     }

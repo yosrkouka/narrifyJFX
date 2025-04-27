@@ -1,4 +1,6 @@
 package models;
+import jakarta.persistence.*;
+@Entity
 public class Enigme {
     private int id;
     private String description;
@@ -6,6 +8,8 @@ public class Enigme {
     private String difficulte;
     private int points;
     private int storyId;
+    @OneToOne(mappedBy = "enigme", cascade = CascadeType.ALL)
+    private Recompense recompense;
 
     // Constructeur
     public Enigme(int id, String description, String reponseC, String difficulte, int points, int storyId) {
@@ -15,6 +19,9 @@ public class Enigme {
         this.difficulte = difficulte;
         this.points = points;
         this.storyId = storyId;
+    }
+
+    public Enigme(String text, String text1, String value, int points, Story value1) {
     }
 
     // Getters et Setters
@@ -35,4 +42,19 @@ public class Enigme {
 
     public int getStoryId() { return storyId; }
     public void setStoryId(int storyId) { this.storyId = storyId; }
+
+    public Object getRecompense() {
+        return recompense;
+    }
+
+    public void setRecompense(Object recompense) {
+        this.recompense = (Recompense) recompense;
+    }
+
+    public Story getStory() {
+        return null;
+    }
+
+    public void setStory(Story value) {
+    }
 }

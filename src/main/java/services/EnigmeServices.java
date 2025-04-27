@@ -45,7 +45,7 @@ public class EnigmeServices implements Crud<Enigme> {
     }
 
     @Override
-    public  void supprimer(int id) {
+    public boolean supprimer(int id) {
         String sql = "DELETE FROM enigme WHERE id=?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, id);
@@ -53,6 +53,7 @@ public class EnigmeServices implements Crud<Enigme> {
         } catch (SQLException ex) {
             System.out.println("Erreur suppression: " + ex.getMessage());
         }
+        return false;
     }
 
     @Override
