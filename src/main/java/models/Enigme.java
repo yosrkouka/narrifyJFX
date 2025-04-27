@@ -2,17 +2,35 @@ package models;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import jakarta.persistence.*;
+@Entity
 public class Enigme {
-    private Integer id;
+    private int id;
     private String description;
     private String reponseC;
-    private Integer difficulte;
-    private Integer points;
-   // private List<Recompense> idRecompense;
-    private Story story;
+    private String difficulte;
+    private int points;
+    private int storyId;
+    @OneToOne(mappedBy = "enigme", cascade = CascadeType.ALL)
+    private Recompense recompense;
 
-    public Integer getId() { return id; }
-    public void setId(Integer id) { this.id = id; }
+    // Constructeur
+    public Enigme(int id, String description, String reponseC, String difficulte, int points, int storyId) {
+        this.id = id;
+        this.description = description;
+        this.reponseC  = reponseC;
+        this.difficulte = difficulte;
+        this.points = points;
+        this.storyId = storyId;
+    }
+
+    public Enigme(String text, String text1, String value, int points, Story value1) {
+    }
+
+    // Getters et Setters
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
+
 
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
@@ -20,15 +38,28 @@ public class Enigme {
     public String getReponseC() { return reponseC; }
     public void setReponseC(String reponseC) { this.reponseC = reponseC; }
 
-    public Integer getDifficulte() { return difficulte; }
-    public void setDifficulte(Integer difficulte) { this.difficulte = difficulte; }
+    public String getDifficulte() { return difficulte; }
+    public void setDifficulte(String difficulte) { this.difficulte = difficulte; }
 
-    public Integer getPoints() { return points; }
-    public void setPoints(Integer points) { this.points = points; }
+    public int getPoints() { return points; }
+    public void setPoints(int points) { this.points = points; }
 
-  //  public List<Recompense> getIdRecompense() { return idRecompense; }
-    //public void setIdRecompense(List<Recompense> idRecompense) { this.idRecompense = idRecompense; }
+    public int getStoryId() { return storyId; }
+    public void setStoryId(int storyId) { this.storyId = storyId; }
 
-    public Story getStory() { return story; }
-    public void setStory(Story story) { this.story = story; }
+    public Object getRecompense() {
+        return recompense;
+    }
+
+    public void setRecompense(Object recompense) {
+        this.recompense = (Recompense) recompense;
+    }
+
+    public Story getStory() {
+        return null;
+    }
+
+    public void setStory(Story value) {
+    }
+
 }

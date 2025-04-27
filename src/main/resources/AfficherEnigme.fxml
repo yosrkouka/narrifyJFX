@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="600.0" prefWidth="1000.0" style="-fx-background-color: #f5f6fa;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.AfficherEnigmeController">
+
+    <!-- Menu latéral -->
+    <VBox alignment="TOP_CENTER" layoutX="0.0" layoutY="0.0" prefHeight="600.0" prefWidth="200.0" style="-fx-background-color: #2d050d; -fx-padding: 20px 0px;">
+        <Label text="Narriify" style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold; -fx-padding: 0 0 20 0;"/>
+        
+        <Separator style="-fx-background-color: #34495e;"/>
+        
+        <Button onAction="#naviguerAjouterEnigme" prefHeight="50.0" prefWidth="180.0" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 5px; -fx-margin: 10px;">
+            <text>➕ Ajouter Énigme</text>
+        </Button>
+        
+        <Button onAction="#naviguerAfficherRecompense" prefHeight="50.0" prefWidth="180.0" style="-fx-background-color: #e67e22; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 5px; -fx-margin: 10px;">
+            <text>🎁 Voir Récompenses</text>
+        </Button>
+    </VBox>
+
+    <!-- Contenu principal -->
+    <VBox fx:id="enigmesVBox" alignment="TOP_CENTER" layoutX="220.0" layoutY="20.0" prefHeight="560.0" prefWidth="760.0" spacing="20" style="-fx-background-color: #ffffff; -fx-background-radius: 10px; -fx-padding: 20px; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 10, 0.0, 0, 10);">
+        <Label text="Liste des Énigmes" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-padding: 0 0 20 0;"/>
+        
+        <ScrollPane fx:id="enigmeListScrollPane" fitToWidth="true" hbarPolicy="NEVER" style="-fx-background: transparent; -fx-background-color: transparent;">
+            <VBox fx:id="enigmeListVBox" spacing="15" style="-fx-padding: 10px;"/>
+        </ScrollPane>
+    </VBox>
+</AnchorPane>

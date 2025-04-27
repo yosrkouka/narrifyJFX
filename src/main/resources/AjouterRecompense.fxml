@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="Controllers.AjoutRecompenseController"
+            prefHeight="400.0" prefWidth="600.0">
+
+    <VBox spacing="15" alignment="TOP_CENTER" layoutX="100" layoutY="30" prefWidth="400">
+        <Label text="🏆 Ajouter une récompense"
+               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #34495e;" />
+
+        <ComboBox fx:id="cbEnigme" promptText="Sélectionner une énigme" />
+        <TextField fx:id="tfTypeRecompense" promptText="Type de récompense" />
+        <DatePicker fx:id="dpDateExpiration" promptText="Date d'expiration" />
+
+        <Button text="✅ Enregistrer"
+                style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-font-weight: bold;"
+                onAction="#ajouterRecompense" />
+
+        <!-- Button to go back to the list of recompenses -->
+        <Button text="⬅ Retour"
+                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold;"
+                onAction="#retourListeRecompenses" />
+    </VBox>
+
+</AnchorPane> 
