@@ -75,9 +75,13 @@
       <Label fx:id="addressError" layoutX="555.0" layoutY="492.0" textFill="red" />
 
       <!-- Profile Photo -->
-      <TextField fx:id="photoField" layoutX="555.0" layoutY="502.0" prefHeight="36.0" prefWidth="353.0" promptText="Photo Profile (URL or path)"
-                 style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: #b4465c; -fx-font-size: 14px; -fx-text-fill: #000;" />
+      <!-- Profile Photo (Choose File) -->
+      <Button fx:id="choosePhotoButton" layoutX="555.0" layoutY="502.0" prefHeight="36.0" prefWidth="200.0"
+              text="Choose Profile Photo"
+              style="-fx-background-color: transparent; -fx-border-color: #b4465c; -fx-border-width: 0 0 2 0; -fx-font-size: 14px; -fx-text-fill: #000;" />
+      <Label fx:id="photoPathLabel" layoutX="760.0" layoutY="510.0" textFill="#666666" text="No file chosen" />
       <Label fx:id="photoError" layoutX="555.0" layoutY="540.0" textFill="red" />
+
 
       <!-- Submit Button -->
       <Button fx:id="AddUser" layoutX="555.0" layoutY="600.0" onAction="#AddUser" prefWidth="353.0"

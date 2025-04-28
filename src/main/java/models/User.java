@@ -4,24 +4,24 @@ public class User {
     private int id;
     private String nom;
     private String Lastname;
-
     private String mdp;
-    private String numTel;
     private String adr;
     private String pdp;
+    private String numTel;
+    private String secretKey; // For 2FA
 
     // Constructors
     public User() {}
 
-    public User(int id, String nom, String Lastname, String email, String mdp, String numTel, String adr, String pdp) {
+    public User(int id, String nom, String Lastname, String email, String mdp, String adr, String pdp, String numTel, String secretKey) {
         this.id = id;
         this.nom = nom;
         this.Lastname = Lastname;
-
         this.mdp = mdp;
-        this.numTel = numTel;
         this.adr = adr;
         this.pdp = pdp;
+        this.numTel = numTel;
+        this.secretKey = secretKey;
     }
 
     // Getters and Setters
@@ -44,11 +44,10 @@ public class User {
     public String getLastname() {
         return Lastname;
     }
+
     public void setLastname(String Lastname) {
         this.Lastname = Lastname;
     }
-
-
 
     public String getMdp() {
         return mdp;
@@ -56,14 +55,6 @@ public class User {
 
     public void setMdp(String mdp) {
         this.mdp = mdp;
-    }
-
-    public String getNumTel() {
-        return numTel;
-    }
-
-    public void setNumTel(String numTel) {
-        this.numTel = numTel;
     }
 
     public String getAdr() {
@@ -82,8 +73,24 @@ public class User {
         this.pdp = pdp;
     }
 
+    public String getNumTel() {
+        return numTel;
+    }
+
+    public void setNumTel(String numTel) {
+        this.numTel = numTel;
+    }
+
+    public String getSecretKey() {
+        return secretKey;
+    }
+
+    public void setSecretKey(String secretKey) {
+        this.secretKey = secretKey;
+    }
+
     @Override
     public String toString() {
-        return nom + " " + Lastname ;
+        return nom + " " + Lastname;
     }
 }

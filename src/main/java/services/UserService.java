@@ -13,12 +13,22 @@ public class UserService implements Crud<User> {
 
     public UserService() {
         this.conn = MyDb.getInstance().getConnection();
+        checkTableStructure();
     }
 
     @Override
     public void create(User user) throws Exception {
         // Define the SQL insert statement to insert a new user into the database
-        String sql = "INSERT INTO user (nom, lastname, mdp, num_tel, adr, pdp) VALUES (?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO user (nom, lastname, mdp, num_tel, adr, pdp, secret_key) VALUES (?, ?, ?, ?, ?, ?, ?)";
+
+        System.out.println("Attempting to create user with data:");
+        System.out.println("Nom: " + user.getNom());
+        System.out.println("Lastname: " + user.getLastname());
+        System.out.println("Password: " + user.getMdp());
+        System.out.println("Phone: " + user.getNumTel());
+        System.out.println("Address: " + user.getAdr());
+        System.out.println("Photo: " + user.getPdp());
+        System.out.println("Secret Key: " + user.getSecretKey());
 
         // Prepare the statement to prevent SQL injection
         try (PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -28,12 +38,22 @@ public class UserService implements Crud<User> {
             stmt.setString(4, user.getNumTel());
             stmt.setString(5, user.getAdr());
             stmt.setString(6, user.getPdp());
+            stmt.setString(7, user.getSecretKey());
 
             // Execute the query
-            stmt.executeUpdate();
+            int rowsAffected;
+            rowsAffected = stmt.executeUpdate();
+            System.out.println("Rows affected: " + rowsAffected);
+
+            if (rowsAffected == 0) {
+                throw new Exception("No rows were affected by the insert operation");
+            }
         } catch (SQLException e) {
+            System.err.println("SQL Error: " + e.getMessage());
+            System.err.println("SQL State: " + e.getSQLState());
+            System.err.println("Error Code: " + e.getErrorCode());
             e.printStackTrace();
-            throw new Exception("Error occurred while creating user.", e);
+            throw new Exception("Error occurred while creating user: " + e.getMessage(), e);
         }
     }
 
@@ -96,6 +116,7 @@ public class UserService implements Crud<User> {
                 user.setNumTel(rs.getString("num_tel"));
                 user.setAdr(rs.getString("adr"));
                 user.setPdp(rs.getString("pdp"));
+                user.setSecretKey(rs.getString("secret_key"));
                 users.add(user);
             }
         } catch (SQLException e) {
@@ -115,5 +136,45 @@ public class UserService implements Crud<User> {
             return user;
         }
         return null;
+    }
+
+    public void checkTableStructure() {
+        try {
+            DatabaseMetaData metaData = conn.getMetaData();
+            ResultSet columns = metaData.getColumns(null, null, "user", null);
+
+            System.out.println("Table structure for 'user':");
+            while (columns.next()) {
+                String columnName = columns.getString("COLUMN_NAME");
+                String columnType = columns.getString("TYPE_NAME");
+                System.out.println("Column: " + columnName + " Type: " + columnType);
+            }
+
+            // Check if secret_key column exists
+            boolean hasSecretKey = false;
+            columns.beforeFirst();
+            while (columns.next()) {
+                if ("secret_key".equalsIgnoreCase(columns.getString("COLUMN_NAME"))) {
+                    hasSecretKey = true;
+                    break;
+                }
+            }
+
+            if (!hasSecretKey) {
+                System.out.println("Adding secret_key column to user table...");
+                // Add the secret_key column
+                String alterSql = "ALTER TABLE user ADD COLUMN secret_key VARCHAR(255)";
+                try (Statement stmt = conn.createStatement()) {
+                    stmt.executeUpdate(alterSql);
+                    System.out.println("secret_key column added successfully");
+                } catch (SQLException e) {
+                    System.err.println("Error adding secret_key column: " + e.getMessage());
+                    e.printStackTrace();
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("Error checking table structure: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 }

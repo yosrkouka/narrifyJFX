@@ -5,142 +5,144 @@ import javafx.scene.control.*;
 import models.User;
 import services.UserService;
 import java.sql.Connection;
-import utils.MyDb;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import utils.MyDb;
+import utils.Session; // Make sure to import the session utility
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import java.sql.SQLException;
+import javafx.scene.control.Alert.AlertType;
 
 public class LoginController {
 
-    @FXML private TextField firstNameField; // utilisé comme "username"
-    @FXML private TextField mdpField;  // utilisé comme "password"
+    @FXML private TextField firstNameField; // Used as "username"
+    @FXML private TextField mdpField;       // Used as "password"
     @FXML private Label loginMessage;
     @FXML private Button loginButton;
+    @FXML private Button signUpButton;
 
     private final UserService userService = new UserService();
 
-
     @FXML
     private void initialize() {
-        // Handle button click event
         loginButton.setOnAction(event -> loginUser());
+        signUpButton.setOnAction(event -> goToSignUp());
     }
 
     @FXML
-    public void loginUser(){
-        String nom = firstNameField.getText();
-        String mdp = mdpField.getText();
+    private void goToSignUp() {
+        try {
+            // Load AddUser.fxml
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/AddUser.fxml"));
+            Parent root = loader.load();
 
-        // Simple validation logic
-        if (nom.isEmpty() || mdp.isEmpty()) {
-            System.out.println("Please fill out both fields.");
-        } else {
-            try {
-                Connection conn = MyDb.getInstance().getConnection();
-                String query = "SELECT * FROM user WHERE nom = ? AND mdp = ?";
-                PreparedStatement stmt = conn.prepareStatement(query);
-                stmt.setString(1, nom);
-                stmt.setString(2, mdp);
-                ResultSet rs = stmt.executeQuery();
+            // Show new stage
+            Stage stage = new Stage();
+            stage.setScene(new Scene(root));
+            stage.setTitle("Sign Up");
+            stage.show();
 
-                if (rs.next()) {
-                    System.out.println("✅ Login successful!");
+            // Close login window
+            Stage loginStage = (Stage) signUpButton.getScene().getWindow();
+            loginStage.close();
 
-                    // Load the menu.fxml window
-                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/ShowUser.fxml"));
-                    Parent root = loader.load();
-                    Stage stage = new Stage();
-                    stage.setScene(new Scene(root));
-                    stage.setTitle("Menu");
-                    stage.show();
-
-                    // Close the login window
-                    // login.getScene().getWindow().hide();
-
-                } else {
-                    System.out.println("❌ Incorrect email or password.");
-                }
-
-            } catch (SQLException e) {
-                System.err.println("❌ Database error: " + e.getMessage());
-            } catch (Exception e) {
-                System.err.println("❌ UI loading error: " + e.getMessage());
-            }
+        } catch (Exception e) {
+            showAlert(AlertType.ERROR, "Error", "Error loading signup page: " + e.getMessage());
         }
     }
 
-   /* public void LoginUser() {
-        String username = firstNameField.getText().trim();
-        String password = mdpField.getText().trim();
+    @FXML
+    public void loginUser() {
+        String nom = firstNameField.getText().trim();
+        String mdp = mdpField.getText().trim();
 
-        // Réinitialiser le message
-        loginMessage.setText("");
-        loginMessage.setTextFill(javafx.scene.paint.Color.RED);
-
-        if (username.isEmpty() || password.isEmpty()) {
-            loginMessage.setText("Veuillez remplir tous les champs !");
+        if (nom.isEmpty() || mdp.isEmpty()) {
+            showAlert(AlertType.WARNING, "Missing Fields", "Please fill in all fields.");
             return;
         }
 
-        // Rechercher l'utilisateur (exemple)
-        User user = userService.findByUsername(username);
+        try {
+            Connection conn = MyDb.getInstance().getConnection();
+            String query = "SELECT * FROM user WHERE nom = ? AND mdp = ?";
+            PreparedStatement stmt = conn.prepareStatement(query);
+            stmt.setString(1, nom);
+            stmt.setString(2, mdp);
+            ResultSet rs = stmt.executeQuery();
 
-        if (user == null) {
-            loginMessage.setText("Utilisateur introuvable.");
-        } else if (!user.getMdp().equals(password)) {
-            loginMessage.setText("Mot de passe incorrect.");
-        } else {
-            loginMessage.setText("Connexion réussie !");
-            loginMessage.setTextFill(javafx.scene.paint.Color.GREEN);
+            if (rs.next()) {
+                User user = new User();
+                user.setId(rs.getInt("id"));
+                user.setNom(rs.getString("nom"));
+                user.setLastname(rs.getString("lastname"));
+                user.setMdp(rs.getString("mdp"));
+                user.setNumTel(rs.getString("num_tel"));
+                user.setAdr(rs.getString("adr"));
+                user.setPdp(rs.getString("pdp"));
+                user.setSecretKey(rs.getString("secret_key"));
 
-            // TODO : Redirection vers une autre scène
-            // ex: SceneManager.load("Dashboard.fxml");
-        }
-        String nom = firstNameField.getText();
-        String mdp = mdpField.getText();
+                System.out.println("Loaded user with secret key: " + user.getSecretKey());
 
-        // Simple validation logic
-        if (nom.isEmpty() || mdp.isEmpty()) {
-            System.out.println("Please fill out both fields.");
-        } else {
-            try {
-                Connection conn = MyDb.getInstance().getConnection();
-                String query = "SELECT * FROM user WHERE nom = ? AND mdp = ?";
-                PreparedStatement stmt = conn.prepareStatement(query);
-                stmt.setString(1, nom);
-                stmt.setString(2, mdp);
-                ResultSet rs = stmt.executeQuery();
+                // Set user in session
+                Session.setCurrentUser(user);
 
-                if (rs.next()) {
-                    System.out.println("✅ Login successful!");
+                // Load 2FA view
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/view.fxml"));
+                Parent root = loader.load();
 
-                    // Load the menu.fxml window
-                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/ShowUser.fxml"));
-                    Parent root = loader.load();
-                    Stage stage = new Stage();
-                    stage.setScene(new Scene(root));
-                    stage.setTitle("Menu");
-                    stage.show();
+                // Get the controller and set it to verification mode
+                Controller controller = loader.getController();
+                controller.setSecretKey(user.getSecretKey());
+                controller.setOnVerificationSuccess(() -> {
+                    try {
+                        // Load ShowUser view after successful verification
+                        FXMLLoader showUserLoader = new FXMLLoader(getClass().getResource("/ShowUser.fxml"));
+                        Parent showUserRoot = showUserLoader.load();
 
-                    // Close the login window
-                    login.getScene().getWindow().hide();
+                        // Get the ShowUser controller and set the user
+                        ShowUserController showUserController = showUserLoader.getController();
+                        showUserController.setUser(user);
 
-                } else {
-                    System.out.println("❌ Incorrect email or password.");
-                }
+                        Stage stage = new Stage();
+                        stage.setScene(new Scene(showUserRoot));
+                        stage.setTitle("User Profile");
+                        stage.show();
 
-            } catch (SQLException e) {
-                System.err.println("❌ Database error: " + e.getMessage());
-            } catch (Exception e) {
-                System.err.println("❌ UI loading error: " + e.getMessage());
+                        // Close 2FA window
+                        Stage twoFAStage = (Stage) root.getScene().getWindow();
+                        twoFAStage.close();
+                    } catch (Exception e) {
+                        showAlert(AlertType.ERROR, "Error", "Error loading user profile: " + e.getMessage());
+                    }
+                });
+
+                Stage stage = new Stage();
+                stage.setScene(new Scene(root));
+                stage.setTitle("Two-Factor Authentication");
+                stage.show();
+
+                // Close login window
+                Stage loginStage = (Stage) loginButton.getScene().getWindow();
+                loginStage.close();
+
+            } else {
+                showAlert(AlertType.ERROR, "Login Failed", "Incorrect username or password.");
             }
+
+        } catch (SQLException e) {
+            showAlert(AlertType.ERROR, "Database Error", "Error connecting to database: " + e.getMessage());
+        } catch (Exception e) {
+            showAlert(AlertType.ERROR, "Error", "Error loading interface: " + e.getMessage());
         }
     }
-        */
 
-
+    private void showAlert(AlertType alertType, String title, String message) {
+        Alert alert = new Alert(alertType);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
 }
