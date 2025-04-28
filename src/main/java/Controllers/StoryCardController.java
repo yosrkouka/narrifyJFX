@@ -18,6 +18,7 @@ import javafx.stage.Stage;
 import models.Story;
 import services.StoryService;
 
+import java.io.File;
 import java.io.IOException;
 import java.sql.SQLException;
 
@@ -67,18 +68,22 @@ public class StoryCardController {
         // Load image
         try {
             if (story.getCoverPhoto() != null && !story.getCoverPhoto().isEmpty()) {
-                // Get image from the "resources/images" folder
-                String imagePath = "/images/" + story.getCoverPhoto(); // e.g., "cover1.jpg"
-                Image image = new Image(getClass().getResource(imagePath).toExternalForm());
-                coverPhoto.setImage(image);
+                File imageFile = new File("images/" + story.getCoverPhoto()); // Path where uploaded images are saved
+                if (imageFile.exists()) {
+                    Image image = new Image(imageFile.toURI().toString());
+                    coverPhoto.setImage(image);
+                } else {
+                    // Fallback to a default image if not found
+                    coverPhoto.setImage(new Image(getClass().getResource("/images/default_cover.jpg").toExternalForm()));
+                }
             } else {
-                // Fallback default image
-                coverPhoto.setImage(new Image(getClass().getResource("/images/default_cover.png").toExternalForm()));
+                // No image set, use default
+                coverPhoto.setImage(new Image(getClass().getResource("/images/default_cover.jpg").toExternalForm()));
             }
         } catch (Exception e) {
-            System.err.println("Image not found: " + story.getCoverPhoto());
+            System.err.println("Error loading image: " + story.getCoverPhoto());
             e.printStackTrace();
-            coverPhoto.setImage(new Image(getClass().getResource("/images/default_cover.png").toExternalForm()));
+            coverPhoto.setImage(new Image(getClass().getResource("/images/default_cover.jpg").toExternalForm()));
         }
 
         // Display rating using Unicode stars
@@ -86,6 +91,7 @@ public class StoryCardController {
         String stars = "★★★★★".substring(0, rating) + "☆☆☆☆☆".substring(0, 5 - rating);
         starLabel.setText(stars);
     }
+
 
     @FXML
     void delete(MouseEvent event) {
