@@ -37,9 +37,14 @@ public class Controller {
 
     public void setSecretKey(String secretKey) {
         this.secretKey = secretKey;
-        this.isSetupMode = true; // Set to true for new user setup
         System.out.println("Secret key set in Controller: " + secretKey);
         generateQRCode();
+    }
+
+    public void setIsSetupMode(boolean isSetupMode) {
+        this.isSetupMode = isSetupMode;
+        System.out.println("Set mode to: " + (isSetupMode ? "Setup" : "Verification"));
+        qrImageView.setVisible(isSetupMode);
     }
 
     public void setOnVerificationSuccess(Runnable callback) {
@@ -55,22 +60,22 @@ public class Controller {
         if (isSetupMode) {
             System.out.println("In setup mode, generating QR code");
             generateQRCode();
-            return;
-        }
-
-        // If we're in verification mode, get the secret key from the session
-        User currentUser = Session.getCurrentUser();
-        if (currentUser != null) {
-            secretKey = currentUser.getSecretKey();
-            System.out.println("Loaded secret key from session: " + secretKey);
-            if (secretKey == null) {
-                statusLabel.setText("Error: No 2FA setup found");
-                return;
-            }
-            generateQRCode();
+            qrImageView.setVisible(true); // Show QR code only in setup mode
         } else {
-            System.out.println("No current user in session");
-            statusLabel.setText("Error: No user found");
+            qrImageView.setVisible(false); // Hide QR code in verification mode
+            // If we're in verification mode, get the secret key from the session
+            User currentUser = Session.getCurrentUser();
+            if (currentUser != null) {
+                secretKey = currentUser.getSecretKey();
+                System.out.println("Loaded secret key from session: " + secretKey);
+                if (secretKey == null) {
+                    statusLabel.setText("Error: No 2FA setup found");
+                    return;
+                }
+            } else {
+                System.out.println("No current user in session");
+                statusLabel.setText("Error: No user found");
+            }
         }
     }
 
@@ -94,6 +99,7 @@ public class Controller {
                 if (qrCodeFile.exists()) {
                     System.out.println("QR code file created at: " + qrCodeFile.getAbsolutePath());
                     qrImageView.setImage(new Image(qrCodeFile.toURI().toString()));
+                    qrImageView.setVisible(true); // Ensure QR code is visible after setting the image
                 } else {
                     System.err.println("QR code file not found at: " + qrCodeFile.getAbsolutePath());
                     statusLabel.setText("Error: QR code file not found");

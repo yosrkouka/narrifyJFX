@@ -21,6 +21,14 @@
       </list>
     </option>
   </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="jar://$USER_HOME$/.jdks/openjdk-24/lib/src.zip!/java.base/java/lang/reflect/InvocationTargetException.java" root0="SKIP_INSPECTION" />
+    <setting file="jar://$USER_HOME$/.jdks/openjdk-24/lib/src.zip!/java.sql/java/sql/SQLException.java" root0="SKIP_INSPECTION" />
+    <setting file="jar://$USER_HOME$/.jdks/openjdk-24/lib/src.zip!/java.sql/java/sql/SQLSyntaxErrorException.java" root0="SKIP_INSPECTION" />
+    <setting file="jar://$MAVEN_REPOSITORY$/com/mysql/mysql-connector-j/8.0.33/mysql-connector-j-8.0.33.jar!/com/mysql/cj/jdbc/exceptions/SQLError.class" root0="SKIP_INSPECTION" />
+    <setting file="jar://$MAVEN_REPOSITORY$/org/openjfx/javafx-fxml/21.0.2/javafx-fxml-21.0.2-win.jar!/javafx/fxml/FXMLLoader.class" root0="SKIP_INSPECTION" />
+    <setting file="jar://$MAVEN_REPOSITORY$/org/openjfx/javafx-graphics/21.0.2/javafx-graphics-21.0.2-win.jar!/com/sun/javafx/application/LauncherImpl.class" root0="SKIP_INSPECTION" />
+  </component>
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
   </component>
@@ -41,7 +49,7 @@
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/okhel/Downloads/3a56-main (1)/3a56-main/3a56-main/src/main/resources&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/okhel/Documents/GitHub/narrifyJFX/src/main/resources&quot;,
     &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
@@ -57,6 +65,7 @@
 }</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\okhel\Documents\GitHub\narrifyJFX\src\main\resources" />
       <recent name="C:\Users\okhel\Downloads\3a56-main (1)\3a56-main\3a56-main\src\main\resources" />
     </key>
   </component>
@@ -121,7 +130,8 @@
       <workItem from="1744917930262" duration="17000" />
       <workItem from="1744918018256" duration="15261000" />
       <workItem from="1744965416201" duration="4539000" />
-      <workItem from="1745527423341" duration="12160000" />
+      <workItem from="1745527423341" duration="18399000" />
+      <workItem from="1745960475359" duration="5584000" />
     </task>
     <servers />
   </component>

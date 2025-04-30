@@ -15,6 +15,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import java.sql.SQLException;
 import javafx.scene.control.Alert.AlertType;
+import java.io.IOException;
 
 public class LoginController {
 
@@ -23,6 +24,7 @@ public class LoginController {
     @FXML private Label loginMessage;
     @FXML private Button loginButton;
     @FXML private Button signUpButton;
+    @FXML private Button forgotPasswordButton;
 
     private final UserService userService = new UserService();
 
@@ -53,6 +55,8 @@ public class LoginController {
             showAlert(AlertType.ERROR, "Error", "Error loading signup page: " + e.getMessage());
         }
     }
+
+
 
     @FXML
     public void loginUser() {
@@ -88,44 +92,8 @@ public class LoginController {
                 // Set user in session
                 Session.setCurrentUser(user);
 
-                // Load 2FA view
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/view.fxml"));
-                Parent root = loader.load();
-
-                // Get the controller and set it to verification mode
-                Controller controller = loader.getController();
-                controller.setSecretKey(user.getSecretKey());
-                controller.setOnVerificationSuccess(() -> {
-                    try {
-                        // Load ShowUser view after successful verification
-                        FXMLLoader showUserLoader = new FXMLLoader(getClass().getResource("/ShowUser.fxml"));
-                        Parent showUserRoot = showUserLoader.load();
-
-                        // Get the ShowUser controller and set the user
-                        ShowUserController showUserController = showUserLoader.getController();
-                        showUserController.setUser(user);
-
-                        Stage stage = new Stage();
-                        stage.setScene(new Scene(showUserRoot));
-                        stage.setTitle("User Profile");
-                        stage.show();
-
-                        // Close 2FA window
-                        Stage twoFAStage = (Stage) root.getScene().getWindow();
-                        twoFAStage.close();
-                    } catch (Exception e) {
-                        showAlert(AlertType.ERROR, "Error", "Error loading user profile: " + e.getMessage());
-                    }
-                });
-
-                Stage stage = new Stage();
-                stage.setScene(new Scene(root));
-                stage.setTitle("Two-Factor Authentication");
-                stage.show();
-
-                // Close login window
-                Stage loginStage = (Stage) loginButton.getScene().getWindow();
-                loginStage.close();
+                // Show CAPTCHA first
+                showCaptchaVerification(user);
 
             } else {
                 showAlert(AlertType.ERROR, "Login Failed", "Incorrect username or password.");
@@ -136,6 +104,75 @@ public class LoginController {
         } catch (Exception e) {
             showAlert(AlertType.ERROR, "Error", "Error loading interface: " + e.getMessage());
         }
+    }
+
+    private void showCaptchaVerification(User user) {
+        try {
+            // Load CAPTCHA view
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/CaptchaView.fxml"));
+            Parent root = loader.load();
+
+            // Get the controller and set the success callback
+            CaptchaController captchaController = loader.getController();
+            captchaController.setOnSuccess(() -> {
+                try {
+                    // After CAPTCHA success, show 2FA
+                    showTwoFactorAuth(user);
+                } catch (Exception e) {
+                    showAlert(AlertType.ERROR, "Error", "Error loading 2FA: " + e.getMessage());
+                }
+            });
+
+            Stage stage = new Stage();
+            stage.setScene(new Scene(root));
+            stage.setTitle("Security Verification");
+            stage.show();
+
+            // Close login window
+            Stage loginStage = (Stage) loginButton.getScene().getWindow();
+            loginStage.close();
+
+        } catch (Exception e) {
+            showAlert(AlertType.ERROR, "Error", "Error loading CAPTCHA: " + e.getMessage());
+        }
+    }
+
+    private void showTwoFactorAuth(User user) throws Exception {
+        // Load 2FA view
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/view.fxml"));
+        Parent root = loader.load();
+
+        // Get the controller and set it to verification mode
+        Controller controller = loader.getController();
+        controller.setSecretKey(user.getSecretKey());
+        controller.setIsSetupMode(false);
+        controller.setOnVerificationSuccess(() -> {
+            try {
+                // Load ShowUser view after successful verification
+                FXMLLoader showUserLoader = new FXMLLoader(getClass().getResource("/ShowUser.fxml"));
+                Parent showUserRoot = showUserLoader.load();
+
+                // Get the ShowUser controller and set the user
+                ShowUserController showUserController = showUserLoader.getController();
+                showUserController.setUser(user);
+
+                Stage stage = new Stage();
+                stage.setScene(new Scene(showUserRoot));
+                stage.setTitle("User Profile");
+                stage.show();
+
+                // Close 2FA window
+                Stage twoFAStage = (Stage) root.getScene().getWindow();
+                twoFAStage.close();
+            } catch (Exception e) {
+                showAlert(AlertType.ERROR, "Error", "Error loading user profile: " + e.getMessage());
+            }
+        });
+
+        Stage stage = new Stage();
+        stage.setScene(new Scene(root));
+        stage.setTitle("Two-Factor Authentication");
+        stage.show();
     }
 
     private void showAlert(AlertType alertType, String title, String message) {

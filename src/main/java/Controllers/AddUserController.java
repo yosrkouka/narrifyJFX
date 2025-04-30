@@ -179,6 +179,7 @@ public class AddUserController {
             // Get the controller and set the secret key
             Controller controller = loader.getController();
             controller.setSecretKey(secretKey);
+            controller.setIsSetupMode(true);
 
             // Create new stage
             Stage stage = new Stage();
