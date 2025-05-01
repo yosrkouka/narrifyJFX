@@ -27,7 +27,7 @@ public class AjoutRecompenseController {
     @FXML
     public void initialize() {
         // Charger les énigmes dans le ComboBox
-        cbEnigme.getItems().addAll(enigmeService.recupererTout());
+        cbEnigme.getItems().addAll(enigmeService.getAll());
         
         // Configurer l'affichage des énigmes dans le ComboBox
         cbEnigme.setCellFactory(lv -> new javafx.scene.control.ListCell<Enigme>() {
@@ -77,7 +77,7 @@ public class AjoutRecompenseController {
 
             // Créer la récompense avec l'énigme sélectionnée
             Recompense r = new Recompense(enigme, typeRecompense, dateExpiration);
-            recompenseService.ajouter(r);
+            recompenseService.create(r);
 
             showAlert("Succès", "Récompense ajoutée avec succès pour l'énigme #" + enigme.getId() + " !");
             clearFields();

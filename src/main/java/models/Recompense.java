@@ -30,6 +30,11 @@ public class Recompense {
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
 
+    @Override
+    public String toString() {
+        return "Énigme #" + id;
+    }
+
     public Enigme getEnigme() { return enigme; }
     public void setEnigme(Enigme enigme) { this.enigme = enigme; }
 

@@ -1,10 +1,13 @@
 package Controllers;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -13,10 +16,14 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 import models.Chapter;
 import models.Story;
 import services.ChapterService;
+import javafx.scene.control.TextField;
 
+import java.awt.*;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
@@ -28,6 +35,16 @@ public class StoryDetailsController {
     @FXML private Text description;
     @FXML private Button readbtn;
     @FXML private Label title;
+    @FXML
+    private Button solveEnigmaButton;
+
+    @FXML
+    private TextField answerField;
+    @FXML
+    private Button submitAnswerButton;
+
+
+
 
     private Story currentStory;
     private final ChapterService chapterService = new ChapterService();
@@ -156,4 +173,43 @@ public class StoryDetailsController {
             e.printStackTrace();
         }
     }
+
+    @FXML
+    private void handleSolveEnigmaButton(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/solveEnigma.fxml"));
+            Parent root = loader.load();
+
+            // 🔁 Recherche directe dans le graphe chargé
+            TextField answerField = (TextField) loader.getNamespace().get("answerField");
+            Button submitAnswerButton = (Button) loader.getNamespace().get("submitAnswerButton");
+            Label resultatLabel = (Label) loader.getNamespace().get("resultatLabel");
+
+            Stage stage = new Stage();
+            stage.setTitle("Résoudre l'énigme");
+            stage.setScene(new Scene(root));
+            stage.initModality(Modality.APPLICATION_MODAL);
+
+            // ✅ Vérification de la réponse
+            submitAnswerButton.setOnAction(e -> {
+                String userAnswer = answerField.getText().trim();
+                String bonneReponse = currentStory.getEnigme().getReponseC(); // ou currentStory.getReponseC() selon ta structure
+
+                if (userAnswer.equalsIgnoreCase(bonneReponse)) {
+                    resultatLabel.setText("✅ Bonne réponse !");
+                } else {
+                    resultatLabel.setText("❌ Mauvaise réponse.");
+                }
+            });
+
+            stage.showAndWait();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+
+
+
 }

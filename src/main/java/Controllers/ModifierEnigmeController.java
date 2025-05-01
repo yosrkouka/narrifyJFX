@@ -10,9 +10,10 @@ import javafx.stage.Stage;
 import models.Enigme;
 import models.Story;
 import services.EnigmeServices;
-import services.StoryServices;
+import services.StoryService;
 
 import java.io.IOException;
+import java.sql.SQLException;
 import java.util.List;
 
 public class ModifierEnigmeController {
@@ -33,19 +34,19 @@ public class ModifierEnigmeController {
     private ComboBox<Story> storyComboBox;
 
     private EnigmeServices enigmeService;
-    private StoryServices storyService;
+    private StoryService storyService;
     private Enigme enigmeAModifier;
 
     @FXML
-    public void initialize() {
+    public void initialize() throws SQLException {
         enigmeService = new EnigmeServices();
-        storyService = new StoryServices();
+        storyService = new StoryService();
         
         // Initialiser la liste des difficultés
-        difficulteComboBox.getItems().addAll("Facile", "Moyen", "Difficile");
-        
+        difficulteComboBox.getItems().addAll("1", "2", "3","4","5");
+
         // Initialiser la liste des histoires
-        List<Story> stories = storyService.recupererTout();
+        List<Story> stories = storyService.getAll();
         storyComboBox.getItems().addAll(stories);
         
         // Configurer l'affichage des histoires dans le ComboBox pour ne montrer que l'ID
@@ -102,9 +103,10 @@ public class ModifierEnigmeController {
             enigmeAModifier.setReponseC(reponseCField.getText());
             enigmeAModifier.setDifficulte(difficulteComboBox.getValue());
             enigmeAModifier.setPoints(points);
+
             enigmeAModifier.setStory(storyComboBox.getValue());
 
-            enigmeService.modifier(enigmeAModifier);
+            enigmeService.update(enigmeAModifier);
             showAlert("Succès", "Énigme modifiée avec succès");
             retourListeEnigmes(event);
         } catch (NumberFormatException e) {

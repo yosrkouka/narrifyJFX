@@ -101,7 +101,7 @@ public class StoryService implements Crud<Story> {
         stmt.setInt(9, story.getDislikes());
 
         // Handle foreign keys
-        if (story.getCreator() != null)
+        if (story.getCreator().getId() != null)
             stmt.setLong(10, story.getCreator().getId());
         else
             stmt.setNull(10, Types.BIGINT);

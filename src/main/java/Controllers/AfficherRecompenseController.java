@@ -39,7 +39,7 @@ public class AfficherRecompenseController {
     private void loadRecompenses() {
         recompenseListVBox.getChildren().clear();
 
-        for (Recompense recompense : recompenseServices.recupererTout()) {
+        for (Recompense recompense : recompenseServices.getAll()) {
             // Outer HBox for each recompense card
             HBox recompenseHBox = new HBox(20);
             recompenseHBox.setAlignment(Pos.CENTER_LEFT);
@@ -52,7 +52,8 @@ public class AfficherRecompenseController {
             VBox texteVBox = new VBox(5);
             texteVBox.setPrefWidth(500);
 
-            Label lblEnigme = new Label("Énigme: " + recompense.getEnigme().getDescription());
+            Label lblEnigme = new Label("Énigme: " + recompense.getEnigme());
+            ;
             lblEnigme.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;");
             lblEnigme.setWrapText(true);
 
@@ -129,13 +130,8 @@ public class AfficherRecompenseController {
         confirmation.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
                 try {
-                    boolean success = recompenseServices.supprimer(recompense.getId());
-                    if (success) {
-                        showAlert("Succès", "Récompense supprimée avec succès.");
-                        loadRecompenses(); // Recharger la liste après la suppression
-                    } else {
-                        showAlert("Erreur", "La suppression a échoué. Veuillez réessayer.");
-                    }
+                     recompenseServices.delete(recompense);
+
                 } catch (Exception e) {
                     showAlert("Erreur", "Erreur lors de la suppression : " + e.getMessage());
                     e.printStackTrace();

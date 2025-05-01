@@ -14,7 +14,7 @@ public class EnigmeServices implements Crud<Enigme> {
         conn = MyDb.getInstance().getConn();
     }
     @Override
-    public void ajouter(Enigme e) {
+    public void create(Enigme e) {
         String sql = "INSERT INTO enigme (description, reponsec, difficulte, points, storyid) VALUES (?, ?, ?, ?, ?)";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, e.getDescription());
@@ -29,7 +29,7 @@ public class EnigmeServices implements Crud<Enigme> {
     }
 
     @Override
-    public void modifier(Enigme e) {
+    public void update(Enigme e) {
         String sql = "UPDATE enigme SET description=?, reponsec=?, difficulte=?, points=?, storyid=? WHERE id=?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, e.getDescription());
@@ -45,18 +45,18 @@ public class EnigmeServices implements Crud<Enigme> {
     }
 
     @Override
-    public boolean supprimer(int id) {
+    public void delete(Enigme enigme) {
         String sql = "DELETE FROM enigme WHERE id=?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setInt(1, id);
+            ps.setInt(1, enigme.getId());
             ps.executeUpdate();
         } catch (SQLException ex) {
             System.out.println("Erreur suppression: " + ex.getMessage());
         }
-        return false;
+
     }
 
-    @Override
+
     public Enigme recupererParId(int id) {
         String sql = "SELECT * FROM enigme WHERE id=?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -69,7 +69,7 @@ public class EnigmeServices implements Crud<Enigme> {
                         rs.getString("reponsec"),
                         rs.getString("difficulte"),
                         rs.getInt("points"),
-                        rs.getInt("storyid")
+                        rs.getInt("story")
                 );
             }
         } catch (SQLException ex) {
@@ -79,7 +79,7 @@ public class EnigmeServices implements Crud<Enigme> {
     }
 
     @Override
-    public List<Enigme> recupererTout() {
+    public List<Enigme> getAll() {
         List<Enigme> list = new ArrayList<>();
         String sql = "SELECT * FROM enigme";
         try (Statement st = conn.createStatement();

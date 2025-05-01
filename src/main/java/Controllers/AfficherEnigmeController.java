@@ -43,7 +43,7 @@ public class AfficherEnigmeController {
     private void loadEnigmes() {
         enigmeListVBox.getChildren().clear();
 
-        for (Enigme enigme : enigmeServices.recupererTout()) {
+        for (Enigme enigme : enigmeServices.getAll()) {
             // Outer HBox for each enigme card
             HBox enigmaHBox = new HBox(20);
             enigmaHBox.setAlignment(Pos.CENTER_LEFT);
@@ -139,7 +139,7 @@ public class AfficherEnigmeController {
     // Delete the selected Enigme
     private void supprimerEnigme(Enigme enigme) {
         try {
-            enigmeServices.supprimer(enigme.getId());
+            enigmeServices.delete(enigme);
             showAlert("Succès", "Énigme supprimée avec succès.");
 
             // Refresh the list
@@ -172,4 +172,6 @@ public class AfficherEnigmeController {
             e.printStackTrace();
         }
     }
+
+
 }

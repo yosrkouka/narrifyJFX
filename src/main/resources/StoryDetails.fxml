@@ -58,6 +58,7 @@
                   </VBox>
                   <HBox prefHeight="28.0" prefWidth="778.0">
                      <children>
+                        <Button fx:id="solveEnigmaButton" mnemonicParsing="false" onAction="#handleSolveEnigmaButton" prefHeight="32.0" prefWidth="187.0" text="resoudre l'enigme" />
                         <Button fx:id="readbtn" mnemonicParsing="false" prefHeight="26.0" prefWidth="144.0" text="Read">
                            <HBox.margin>
                               <Insets left="240.0" />

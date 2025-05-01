@@ -10,9 +10,10 @@ import javafx.stage.Stage;
 import models.Enigme;
 import models.Story;
 import services.EnigmeServices;
-import services.StoryServices;
+import services.StoryService;
 
 import java.io.IOException;
+import java.sql.SQLException;
 import java.util.List;
 
 public class AjoutEnigmeController {
@@ -33,12 +34,12 @@ public class AjoutEnigmeController {
     private ComboBox<Story> storyComboBox;
 
     private EnigmeServices enigmeService;
-    private StoryServices storyService;
+    private StoryService storyService;
 
     @FXML
-    public void initialize() {
+    public void initialize() throws SQLException {
         enigmeService = new EnigmeServices();
-        storyService = new StoryServices();
+        storyService = new StoryService();
         
         // Initialiser la liste des difficultés (1 à 5)
         for (int i = 1; i <= 5; i++) {
@@ -46,7 +47,7 @@ public class AjoutEnigmeController {
         }
         
         // Initialiser la liste des histoires
-        List<Story> stories = storyService.recupererTout();
+        List<Story> stories = storyService.getAll();
         storyComboBox.getItems().addAll(stories);
         
         // Configurer l'affichage des histoires dans le ComboBox pour ne montrer que l'ID
@@ -95,14 +96,15 @@ public class AjoutEnigmeController {
             }
 
             Enigme enigme = new Enigme(
+                    0,
                 descriptionField.getText(),
                 reponseCField.getText(),
                 String.valueOf(difficulte),
                 points,
-                storyComboBox.getValue()
+                storyComboBox.getValue().getEnigme().getStoryId()
             );
 
-            enigmeService.ajouter(enigme);
+            enigmeService.create(enigme);
             showAlert("Succès", "Énigme ajoutée avec succès");
             clearFields();
         } catch (NumberFormatException e) {

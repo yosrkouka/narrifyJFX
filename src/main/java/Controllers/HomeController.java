@@ -132,4 +132,21 @@ public class HomeController {
         activeButton = clickedButton;
     }
 
+    @FXML
+    void redirectToEnigme(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/AfficherEnigme.fxml"));
+            Parent addStoryContent = loader.load();
+
+            // OPTIONAL: Access the AddStoryController if needed
+            AfficherEnigmeController controller = loader.getController();
+            // controller.initData(...); // Call methods if you want to pass data
+
+            // Replace only the center content of the BorderPane
+            mainBorderPane.setCenter(addStoryContent);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
 }

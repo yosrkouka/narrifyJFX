@@ -10,6 +10,7 @@ public class ChapterDetailsController {
     @FXML private Text content;
     @FXML private Label tag;
 
+
     public void setChapter(Chapter chapter) {
         tag.setText(chapter.getTag());
         content.setText(chapter.getContent());

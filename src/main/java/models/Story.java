@@ -18,17 +18,17 @@ public class Story {
     private String title;
     private String author;
     private String description;
-    private String cover_photo;
+    private String coverPhoto;
         //@Column(nullable = false, length = 255)
     private String status = "Unfinished";
     @Temporal(TemporalType.DATE)
-    private Date publish_date;
+    private Date publishDate;
     
 
     private String genre;
     
-    @Column(name = "creator_id")
-    private int creatorId;
+
+    private User creator;
     
     private int likes;
     private int dislikes;
@@ -45,15 +45,15 @@ public class Story {
     public Story() {}
 
     public Story(String title, String author, String description, String cover_photo, 
-                Date publish_date, String status, String genre, int creatorId) {
+                Date publish_date, String status, String genre, User creator) {
         this.title = title;
         this.author = author;
         this.description = description;
-        this.cover_photo = cover_photo;
-        this.publish_date = publish_date;
+        this.coverPhoto = coverPhoto;
+        this.publishDate = publishDate;
         this.status = status;
         this.genre = genre;
-        this.creatorId = creatorId;
+        this.creator = creator;
         this.likes = 0;
         this.dislikes = 0;
     }
@@ -71,11 +71,29 @@ public class Story {
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
 
-    public String getCover_photo() { return cover_photo; }
-    public void setCover_photo(String cover_photo) { this.cover_photo = cover_photo; }
+    public Date getPublishDate() {
+        return publishDate;
+    }
 
-    public Date getPublish_date() { return publish_date; }
-    public void setPublish_date(Date publish_date) { this.publish_date = publish_date; }
+    public void setPublishDate(Date publishDate) {
+        this.publishDate = publishDate;
+    }
+
+    public String getCoverPhoto() {
+        return coverPhoto;
+    }
+
+    public void setCoverPhoto(String coverPhoto) {
+        this.coverPhoto = coverPhoto;
+    }
+
+    public List<Rating> getRatings() {
+        return ratings;
+    }
+
+    public void setRatings(List<Rating> ratings) {
+        this.ratings = ratings;
+    }
 
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
@@ -83,8 +101,13 @@ public class Story {
     public String getGenre() { return genre; }
     public void setGenre(String genre) { this.genre = genre; }
 
-    public int getCreatorId() { return creatorId; }
-    public void setCreatorId(int creatorId) { this.creatorId = creatorId; }
+    public User getCreator() {
+        return creator;
+    }
+
+    public void setCreatorId(User creator) {
+        this.creator = creator;
+    }
 
     public int getLikes() { return likes; }
     public void setLikes(int likes) { this.likes = likes; }

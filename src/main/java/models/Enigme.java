@@ -27,6 +27,10 @@ public class Enigme {
     public Enigme(String text, String text1, String value, int points, Story value1) {
     }
 
+    public Enigme() {
+
+    }
+
     // Getters et Setters
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
@@ -62,4 +66,6 @@ public class Enigme {
     public void setStory(Story value) {
     }
 
+    @OneToOne(optional = false)
+    private Story story;
 }

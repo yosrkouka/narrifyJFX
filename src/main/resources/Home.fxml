@@ -233,7 +233,7 @@
                         <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                      </padding>
                   </Button>
-                  <Button fx:id="home111" alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#redirectToHome" onMouseClicked="#setActive" prefHeight="34.0" prefWidth="193.0" stylesheets="@css/global.css" text="Gfts">
+                  <Button fx:id="enigmebtn" alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#redirectToEnigme" onMouseClicked="#setActive" prefHeight="34.0" prefWidth="193.0" stylesheets="@css/global.css" text="Gfts">
                      <styleClass>
                         <String fx:value="my-button" />
                         <String fx:value="sidebar-button" />
