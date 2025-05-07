@@ -2,14 +2,14 @@ package models;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-
+import jakarta.persistence.*;
 
 public class Story {
 
 
     private int id;
 
-
+    private String onlineId;
     private String title;
 
 
@@ -30,17 +30,26 @@ public class Story {
     //@Column(nullable = false, length = 255)
     private String genre;
 
-    //@OneToMany(mappedBy = "story", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "story", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Chapter> chapters = new ArrayList<>();
 
 
+
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "enigme_id", referencedColumnName = "id")
     private Enigme enigme;
 
 
+
+    @ManyToOne
+    @JoinColumn(name = "id")
     private User creator;
 
 
+
+    @OneToMany(mappedBy = "story", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Rating> ratings = new ArrayList<>();
+
 
 
     private int likes = 0;
@@ -53,6 +62,14 @@ public class Story {
     @Override
     public String toString() {
         return title; // ou toute autre info utile
+    }
+
+    public String getOnlineId() {
+        return onlineId;
+    }
+
+    public void setOnlineId(String onlineId) {
+        this.onlineId = onlineId;
     }
 
     public int getId() {

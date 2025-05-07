@@ -53,3 +53,73 @@
     -fx-text-fill: white;
     -fx-font-weight: bold;
 }
+
+.notification-panel {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1px;
+    -fx-padding: 10;
+    -fx-spacing: 5;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 8, 0, 0, 4);
+    -fx-background-radius: 8;
+}
+
+.notification-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #333;
+}
+.received-message {
+    -fx-background-color: rgba(0, 0, 0, 0.05);
+    -fx-padding: 10;
+    -fx-background-radius: 10;
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: #333;
+}
+/* Notification Badge */
+.notification-badge {
+    -fx-background-color: red;
+    -fx-background-radius: 10px;
+    -fx-translate-y: -8;
+
+}
+
+.notification-counter {
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+/* Ensure notification container stays above everything */
+#notificationContainer {
+    -fx-z-index: 1000;
+}
+
+.notification-panel {
+    -fx-z-index: 1001;
+    -fx-background-color: #ffffff;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 5);
+}
+
+.timed-notification {
+    -fx-z-index: 1002;
+}
+
+
+
+.persistent-message {
+    -fx-padding: 5px;
+    -fx-wrap-text: true;
+    -fx-font-size: 13px;
+}
+.timed-notification {
+    -fx-background-color: rgba(0, 0, 0, 0.7);
+    -fx-background-radius: 18px 18px 0px 18px;
+    -fx-text-fill: white;
+    -fx-padding: 8px;
+    -fx-font-size: 14px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 5, 0, 0, 2);
+    -fx-max-width: 250px;
+    -fx-wrap-text: true;
+}
+

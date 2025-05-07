@@ -1,8 +1,10 @@
 package models;
 import java.util.ArrayList;
 import java.util.List;
+import jakarta.persistence.*;
 public class Chapter {
 
+        private String onlineId;
         private Long id;
 
         private String tag;  // This will be the version, e.g., 'A', 'B', etc.
@@ -13,14 +15,25 @@ public class Chapter {
 
         private List<Chapter> choices = new ArrayList<>();
 
-        private Story story;
+    @ManyToOne
+    @JoinColumn(name = "story_id")
+    private Story story;
 
 
-        private boolean locked = true;
+
+    private boolean locked = true;
 
         // Constructors
         public Chapter() {
         }
+
+    public String getOnlineId() {
+        return onlineId;
+    }
+
+    public void setOnlineId(String onlineId) {
+        this.onlineId = onlineId;
+    }
 
     public Long getId() {
         return id;

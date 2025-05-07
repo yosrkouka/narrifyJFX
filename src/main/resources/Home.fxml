@@ -22,6 +22,21 @@
 
 <AnchorPane prefHeight="663.0" prefWidth="965.0" styleClass="body" stylesheets="@css/global.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.HomeController">
    <children>
+      <StackPane fx:id="notificationContainer" alignment="TOP_RIGHT" AnchorPane.rightAnchor="10" AnchorPane.topAnchor="10">
+         <children>
+            <!-- Notification Button -->
+
+            <!-- Notification Panel -->
+            <VBox fx:id="notificationPanel" managed="false" styleClass="notification-panel" translateY="40" visible="false">
+               <padding>
+                  <Insets bottom="10" left="10" right="10" top="10" />
+               </padding>
+            </VBox>
+
+            <!-- Timed Notification Label -->
+
+         </children>
+      </StackPane>
       <BorderPane fx:id="mainBorderPane" prefHeight="647.0" prefWidth="941.0" styleClass="body" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <top>
             <HBox prefHeight="56.0" prefWidth="886.0" styleClass="root" stylesheets="@css/global.css" BorderPane.alignment="CENTER">
@@ -68,8 +83,19 @@
                         <String fx:value="round-pane" />
                      </styleClass>
                   </HBox>
-                  <Pane prefHeight="56.0" prefWidth="299.0" styleClass="root" stylesheets="@css/global.css" />
-                  <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0" HBox.hgrow="ALWAYS">
+                  <Pane prefHeight="56.0" prefWidth="328.0" styleClass="root" stylesheets="@css/global.css">
+                     <children>
+                        <Button fx:id="randomStory" layoutX="245.0" layoutY="10.0" mnemonicParsing="false" onAction="#handleRandomStory" prefHeight="20.0" prefWidth="0.0" styleClass="transparent">
+                           <graphic>
+                              <ImageView fitHeight="34.0" fitWidth="33.0" pickOnBounds="true" preserveRatio="true" styleClass="transparent">
+                                 <image>
+                                    <Image url="@icons/random.png" />
+                                 </image>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                     </children></Pane>
+                  <HBox alignment="CENTER_RIGHT" prefHeight="56.0" prefWidth="178.0" HBox.hgrow="ALWAYS">
                      <children>
                         <Label alignment="CENTER" prefHeight="23.0" prefWidth="83.0" text="Active profile" textAlignment="CENTER">
                            <HBox.margin>
@@ -88,6 +114,33 @@
                            </image>
                         </ImageView>
                      </children>
+                     <StackPane>
+                        <children>
+                           <!-- Replace the StackPane notificationContainer with this: -->
+                           <Button fx:id="notificationIconbtn" onAction="#toggleNotificationPanel">
+                              <graphic>
+                                 <ImageView fitHeight="24" fitWidth="24" preserveRatio="true">
+                                    <image>
+                                       <Image url="@icons/notification.png" />
+                                    </image>
+                                 </ImageView>
+                              </graphic>
+                              <styleClass>
+                                 <String fx:value="icon-button" />
+                                 <String fx:value="transparent" />
+                              </styleClass>
+                           </Button>
+         
+                           <!-- Notification Badge -->
+                           <StackPane fx:id="notificationBadge" prefHeight="6.0" prefWidth="15.0" styleClass="notification-badge" visible="false" StackPane.alignment="CENTER">
+                              <Label fx:id="notificationCounter" alignment="CENTER" prefHeight="32.0" prefWidth="0.0" styleClass="notification-counter" StackPane.alignment="CENTER" />
+                              <StackPane.margin>
+                                 <Insets left="20.0" top="30.0" />
+                              </StackPane.margin>
+                           </StackPane>
+                        </children>
+                     </StackPane>
+
                   </HBox>
                </children>
             </HBox>
@@ -254,7 +307,7 @@
                      </padding>
                   </Button>
                   <Pane prefHeight="244.0" prefWidth="191.0" />
-                  <Button fx:id="home1111" mnemonicParsing="false" onAction="#redirectToHome" onMouseClicked="#setActive" prefHeight="34.0" prefWidth="193.0" stylesheets="@css/global.css" text="Logout">
+                  <Button fx:id="logout" mnemonicParsing="false" onAction="#redirectToDashboard" onMouseClicked="#setActive" prefHeight="34.0" prefWidth="193.0" stylesheets="@css/global.css" text="Logout">
                      <styleClass>
                         <String fx:value="my-button" />
                         <String fx:value="sidebar-button" />
@@ -284,7 +337,7 @@
                      <children>
                         <VBox>
                            <children>
-                              <Label prefHeight="48.0" prefWidth="210.0" text="Recently added ">
+                              <Label prefHeight="48.0" prefWidth="210.0" text="Continue Reading ">
                                  <padding>
                                     <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                                  </padding>
@@ -292,7 +345,7 @@
                                     <Font name="Candara Bold" size="15.0" />
                                  </font>
                               </Label>
-                              <ScrollPane fitToHeight="true" hmax="5.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="200.0" vbarPolicy="NEVER" vmax="5.0" VBox.vgrow="ALWAYS">
+                              <ScrollPane fitToHeight="true" hmax="5.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="6.0" prefWidth="774.0" vbarPolicy="NEVER" vmax="5.0" VBox.vgrow="ALWAYS">
                                  <content>
                                     <HBox fx:id="recentlyAdded" alignment="CENTER" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="200.0">
                                        <padding>
@@ -312,7 +365,20 @@
                               <Font name="Candara Bold" size="15.0" />
                            </font>
                         </Label>
-                        <TilePane fx:id="storyDisplay" orientation="VERTICAL" />
+                        <TilePane fx:id="storyDisplay" alignment="CENTER" orientation="VERTICAL" prefColumns="2" prefHeight="258.0" prefRows="3" prefWidth="773.0">
+                           <VBox.margin>
+                              <Insets left="5.0" right="10.0" />
+                           </VBox.margin></TilePane>
+                        <Separator prefWidth="200.0" />
+                        <Label text="Online Suggestions ">
+                           <font>
+                              <Font name="Candara Bold" size="15.0" />
+                           </font>
+                           <padding>
+                              <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                           </padding>
+                        </Label>
+                        <VBox fx:id="onlineContainer" />
                      </children>
                   </VBox>
                </content>
@@ -326,6 +392,11 @@
          <opaqueInsets>
             <Insets />
          </opaqueInsets>
+      </StackPane>
+      <StackPane layoutX="737.0" layoutY="486.0" prefHeight="74.0" prefWidth="219.0">
+         <children>
+            <Label fx:id="timedNotificationLabel" managed="false" prefHeight="17.0" prefWidth="119.0" styleClass="timed-notification" visible="false" />
+         </children>
       </StackPane>
    </children>
 </AnchorPane>

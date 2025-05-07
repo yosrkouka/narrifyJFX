@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
@@ -8,79 +9,79 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="637.0" prefWidth="778.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.StoryDetailsController">
+<AnchorPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.StoryDetailsController">
    <children>
-      <ScrollPane prefHeight="637.0" prefWidth="778.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <ScrollPane fitToHeight="true" fitToWidth="true" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <content>
-            <VBox prefHeight="625.0" prefWidth="778.0">
+            <VBox alignment="CENTER">
                <children>
-                  <VBox prefHeight="262.0" prefWidth="778.0">
+                  <VBox alignment="CENTER" prefHeight="262.0" prefWidth="778.0">
                      <children>
                         <Label fx:id="title" alignment="CENTER" prefHeight="23.0" prefWidth="476.0" text="Title" textAlignment="CENTER">
                            <VBox.margin>
-                              <Insets left="150.0" top="20.0" />
+                              <Insets top="20.0" />
                            </VBox.margin>
                            <font>
-                              <Font name="Century" size="18.0" />
+                              <Font name="Comic Sans MS Italic" size="25.0" />
                            </font>
                         </Label>
-                        <ImageView fx:id="coverPhoto" fitHeight="232.0" fitWidth="428.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fx:id="coverPhoto" fitHeight="354.0" fitWidth="588.0" pickOnBounds="true" preserveRatio="true">
                            <VBox.margin>
-                              <Insets left="170.0" top="20.0" />
+                              <Insets />
                            </VBox.margin>
                            <image>
                               <Image url="@images/hero-1.jpg" />
                            </image>
                         </ImageView>
-                        <StackPane prefHeight="150.0" prefWidth="200.0">
+                        <HBox>
                            <children>
-                              <HBox prefHeight="26.0" prefWidth="559.0">
-                                 <children>
-                                    <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="28.0" text="L" />
-                                    <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="28.0" text="D">
-                                       <HBox.margin>
-                                          <Insets left="3.0" />
-                                       </HBox.margin>
-                                    </Button>
-                                 </children>
-                                 <padding>
+                              <Button fx:id="likebtn" mnemonicParsing="false" onAction="#handleLikes" prefHeight="26.0" prefWidth="26.0" styleClass="transparent" stylesheets="@css/global.css">
+                                 <HBox.margin>
                                     <Insets left="200.0" />
-                                 </padding>
-                              </HBox>
+                                 </HBox.margin>
+                              </Button>
+                              <Button fx:id="dislikebtn" mnemonicParsing="false" onAction="#handleDislikes" prefHeight="26.0" prefWidth="26.0" styleClass="transparent" stylesheets="@css/global.css" />
                            </children>
-                        </StackPane>
+                        </HBox>
                      </children>
                   </VBox>
-                  <HBox prefHeight="28.0" prefWidth="778.0">
+                  <HBox alignment="CENTER" prefHeight="28.0" prefWidth="778.0">
                      <children>
-                        <Button fx:id="readbtn" mnemonicParsing="false" prefHeight="26.0" prefWidth="144.0" text="Read">
+                        <Button fx:id="readbtn" mnemonicParsing="false" prefHeight="26.0" prefWidth="144.0" stylesheets="@css/global.css" text="▶ Read">
                            <HBox.margin>
-                              <Insets left="240.0" />
+                              <Insets />
                            </HBox.margin>
+                           <styleClass>
+                              <String fx:value="round-pane" />
+                              <String fx:value="round-button" />
+                           </styleClass>
                         </Button>
-                        <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="26.0" prefWidth="144.0" text="Save">
+                        <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="26.0" prefWidth="144.0" stylesheets="@css/global.css" text=" ✓Save">
                            <HBox.margin>
                               <Insets left="10.0" />
                            </HBox.margin>
+                           <styleClass>
+                              <String fx:value="round-button" />
+                              <String fx:value="round-pane" />
+                           </styleClass>
                         </Button>
                      </children>
                      <VBox.margin>
-                        <Insets top="40.0" />
+                        <Insets />
                      </VBox.margin>
                   </HBox>
                   <Text fx:id="description" strokeType="OUTSIDE" strokeWidth="0.0" text="Description :" wrappingWidth="351.73660230636597">
                      <VBox.margin>
-                        <Insets left="200.0" top="30.0" />
+                        <Insets top="30.0" />
                      </VBox.margin>
                   </Text>
 
                   <!-- Chapitres affichés sous forme de cartes -->
-                  <VBox fx:id="chapterContainer" prefHeight="200.0" prefWidth="100.0">
+                  <VBox fx:id="chapterContainer" alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
                      <VBox.margin>
                         <Insets left="30.0" right="30.0" top="30.0" />
                      </VBox.margin>
@@ -97,10 +98,13 @@
                                  </image>
                               </ImageView>
                            </graphic>
+                           <VBox.margin>
+                              <Insets bottom="20.0" top="-20.0" />
+                           </VBox.margin>
                         </Label>
 
                         <!-- Carte de chapitre (un HBox pour chaque chapitre) -->
-                        <HBox alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="700.0" spacing="10" style="-fx-background-color: #f0f0f0; -fx-border-color: #cccccc; -fx-border-radius: 10; -fx-background-radius: 10;">
+                        <HBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="60.0" prefWidth="800.0" spacing="20.0" style="-fx-background-color: #f0f0f0; -fx-border-color: #cccccc; -fx-border-radius: 10; -fx-background-radius: 10;">
                            <padding>
                               <Insets bottom="10" left="15" right="15" top="10" />
                            </padding>
@@ -113,6 +117,9 @@
                               <Label style="-fx-font-size: 16px; -fx-font-family: 'Century';" text="Chapter 1: The Beginning" />
                               <Button style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 5;" text="Read" />
                            </children>
+                           <VBox.margin>
+                              <Insets bottom="10.0" top="10.0" />
+                           </VBox.margin>
                         </HBox>
 
                         <!-- Ajoute plus de chapitres dynamiquement dans le controller -->

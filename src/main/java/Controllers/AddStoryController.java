@@ -245,4 +245,6 @@ public class AddStoryController {
         genreCombo.setValue(currentStory.getGenre());
         statusCombo.setValue(currentStory.getStatus());
     }
+
+
 }

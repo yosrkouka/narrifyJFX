@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
@@ -12,7 +13,7 @@
    <children>
       <AnchorPane styleClass="round-pane" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="5.0" AnchorPane.rightAnchor="5.0" AnchorPane.topAnchor="5.0">
          <children>
-            <HBox prefHeight="126.0" prefWidth="327.0" styleClass="transparent">
+            <HBox onMouseClicked="#redirectToChapter" prefHeight="126.0" prefWidth="327.0" styleClass="transparent">
                <children>
                   <ImageView fx:id="coverPhoto" fitHeight="67.0" fitWidth="172.0" pickOnBounds="true" preserveRatio="true">
                      <HBox.margin>
@@ -29,6 +30,7 @@
                               <Font name="High Tower Text Italic" size="21.0" />
                            </font>
                         </Label>
+                        <Label fx:id="genre" prefHeight="18.0" prefWidth="0.0" text="Label" />
                         <Label fx:id="author" prefHeight="24.0" prefWidth="196.0" text="Author">
                            <font>
                               <Font name="System Bold" size="12.0" />
@@ -51,6 +53,7 @@
                   </VBox>
                </children>
             </HBox>
+            <ProgressBar fx:id="progressBar" layoutX="43.0" layoutY="144.0" prefHeight="10.0" prefWidth="239.0" progress="0.0" style="-fx-background-color: #00bfa5;" />
          </children>
          <padding>
             <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />

@@ -14,9 +14,9 @@
 <ScrollPane fitToHeight="true" fitToWidth="true" prefHeight="617.0" prefWidth="751.0" style="-fx-background-color: linear-gradient(to bottom, #e6f2ff, #cce6ff);" styleClass="sidebar-button" stylesheets="@css/global.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.AddStoryController">
    <content>
       <VBox fx:id="formContainer" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="626.0" prefWidth="750.0" styleClass="body" stylesheets="@css/addstory.css">
-         <VBox prefHeight="483.0" prefWidth="316.0" styleClass="glass-pane">
+         <VBox alignment="CENTER" prefHeight="625.0" prefWidth="446.0" styleClass="glass-pane">
             <VBox.margin>
-               <Insets bottom="50.0" left="200.0" right="200.0" top="20.0" />
+               <Insets bottom="50.0" top="20.0" />
             </VBox.margin>
             <children>
                <Label alignment="CENTER" prefHeight="20.0" prefWidth="250.0" text="Add a New Story" textAlignment="CENTER" />
@@ -28,7 +28,7 @@
                <TextField fx:id="authorField" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="27.0" prefWidth="250.0" styleClass="text-field" />
                <Label fx:id="authorErrorLabel" textFill="red" />
                                  <Label prefHeight="26.0" prefWidth="250.0" styleClass="label" text="Description" />
-               <TextArea fx:id="descriptionField" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="50.0" prefWidth="252.0" styleClass="text-area" />
+               <TextArea fx:id="descriptionField" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="84.0" prefWidth="327.0" styleClass="text-area" />
                <Label fx:id="descriptionErrorLabel" textFill="red" />
                                  <Label prefHeight="29.0" prefWidth="250.0" styleClass="label" text="Genre" />
                <ComboBox fx:id="genreCombo" prefHeight="25.0" prefWidth="250.0" styleClass="combo-box genre-select" />
@@ -37,7 +37,7 @@
                <ComboBox fx:id="statusCombo" prefHeight="23.0" prefWidth="250.0" styleClass="combo-box" />
                <Label fx:id="statusErrorLabel" textFill="red" />
                                  <Label prefHeight="28.0" prefWidth="250.0" styleClass="label" text="Cover Photo" />
-               <HBox>
+               <HBox alignment="CENTER">
                   <children>
                      <ImageView fx:id="coverPhoto" fitHeight="70.0" fitWidth="138.0" pickOnBounds="true" preserveRatio="true" />
                      <Button fx:id="uploadImageButton" mnemonicParsing="false" onAction="#handleImageUpload" prefHeight="13.0" prefWidth="11.0" text="+">

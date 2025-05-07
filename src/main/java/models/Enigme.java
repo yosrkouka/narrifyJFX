@@ -2,6 +2,7 @@ package models;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import jakarta.persistence.*;
 public class Enigme {
     private Integer id;
     private String description;
@@ -9,7 +10,9 @@ public class Enigme {
     private Integer difficulte;
     private Integer points;
    // private List<Recompense> idRecompense;
-    private Story story;
+   @OneToOne(mappedBy = "enigme")
+   private Story story;
+
 
     public Integer getId() { return id; }
     public void setId(Integer id) { this.id = id; }

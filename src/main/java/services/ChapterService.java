@@ -131,4 +131,33 @@ public class ChapterService implements Crud<Chapter> {
 
         return chapters;
     }
+    public Chapter getChapterById(int chapterId) {
+        Chapter chapter = null;
+        String sql = "SELECT * FROM chapter WHERE id = ?";
+        StoryService storyService = new StoryService();
+
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, chapterId);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                chapter = new Chapter();
+                chapter.setId((long) rs.getInt("id"));
+                chapter.setTag(rs.getString("tag"));
+                chapter.setContent(rs.getString("content"));
+                int storyId = rs.getInt("story_id");
+                Story story = storyService.getStoryById(storyId); // You must have this method implemented
+                chapter.setStory(story);
+
+                // Add other fields as needed
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return chapter;
+    }
+
 }

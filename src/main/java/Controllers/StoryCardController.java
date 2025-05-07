@@ -8,6 +8,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ProgressBar;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
@@ -15,12 +16,18 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
+import models.Bookmark;
+import models.Chapter;
+import models.Rating;
 import models.Story;
+import services.BookmarkService;
+import services.ChapterService;
 import services.StoryService;
 
 import java.io.File;
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.List;
 
 public class StoryCardController {
 
@@ -44,7 +51,8 @@ public class StoryCardController {
     private ImageView deletebtn;
     @FXML
     private ImageView editbtn;
-
+    @FXML
+    private Label genre;
     @FXML
     private AnchorPane cardRoot;
     private Story currentStory;
@@ -61,36 +69,59 @@ public class StoryCardController {
 
     public void setData(Story story) {
         this.currentStory = story;
+
+        // Set the title
         title.setText(story.getTitle());
-        author.setText(story.getAuthor());
+
+        // Set the description
         description.setText(story.getDescription());
 
-        // Load image
+        // Set the genre if available
+        if (genre != null && story.getGenre() != null) {
+            genre.setText(story.getGenre());
+        }
+
+        // Set the author or a default value
+        if (story.getAuthor() != null) {
+            author.setText(story.getAuthor());
+        } else {
+            author.setText("Online Source"); // Fallback for API stories
+        }
+
+        // Load and set the cover image
         try {
-            if (story.getCoverPhoto() != null && !story.getCoverPhoto().isEmpty()) {
-                File imageFile = new File("images/" + story.getCoverPhoto()); // Path where uploaded images are saved
+            if (story.getCoverPhoto() != null && story.getCoverPhoto().startsWith("http")) {
+                // Online image from API
+                Image image = new Image(story.getCoverPhoto(), true);
+                coverPhoto.setImage(image);
+                System.out.println("image url: " + story.getCoverPhoto());
+            } else if (story.getCoverPhoto() != null) {
+                // Local image
+                File imageFile = new File("images/" + story.getCoverPhoto());
                 if (imageFile.exists()) {
                     Image image = new Image(imageFile.toURI().toString());
                     coverPhoto.setImage(image);
                 } else {
-                    // Fallback to a default image if not found
                     coverPhoto.setImage(new Image(getClass().getResource("/images/default_cover.jpg").toExternalForm()));
                 }
             } else {
-                // No image set, use default
                 coverPhoto.setImage(new Image(getClass().getResource("/images/default_cover.jpg").toExternalForm()));
             }
         } catch (Exception e) {
-            System.err.println("Error loading image: " + story.getCoverPhoto());
             e.printStackTrace();
             coverPhoto.setImage(new Image(getClass().getResource("/images/default_cover.jpg").toExternalForm()));
         }
 
-        // Display rating using Unicode stars
-        int rating = story.getRatings().size(); // 0 to 5
-        String stars = "★★★★★".substring(0, rating) + "☆☆☆☆☆".substring(0, 5 - rating);
-        starLabel.setText(stars);
+        // Set the ratings if available
+        if (story.getRatings() != null && !story.getRatings().isEmpty()) {
+            double avg = story.getRatings().stream().mapToInt(Rating::getScore).average().orElse(0);
+            int stars = (int) Math.round(avg);
+            starLabel.setText("★★★★★".substring(0, stars) + "☆☆☆☆☆".substring(0, 5 - stars));
+        } else {
+            starLabel.setText("☆☆☆☆☆");
+        }
     }
+
 
 
     @FXML
@@ -121,14 +152,12 @@ public class StoryCardController {
             controller.setStoryToEdit(currentStory); // Make sure this exists
 
             // Get the current stage from the event source
-            Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            currentStage.setScene(new Scene(root));
-            currentStage.setTitle("Edit Story");
-            currentStage.show();
+            mainBorderPane.setCenter(root);
 
         } catch (IOException e) {
             e.printStackTrace();
         }
+
     }
 
 
@@ -143,7 +172,7 @@ public class StoryCardController {
             controller.setStoryForChapter(currentStory); // ✅ Now correctly uses the story from setData()
             mainBorderPane.setCenter(root);
             // Show the AddChapter view
-           
+
 
         } catch (IOException e) {
             e.printStackTrace();
@@ -160,7 +189,6 @@ public class StoryCardController {
             Story selectedStory = currentStory;
             controller.setStoryDetails(selectedStory);
             controller.setMainBorderPane(this.mainBorderPane);
-            // 💥 Voilà la ligne clé : on change juste le contenu du BorderPane
             mainBorderPane.setCenter(root);
 
         } catch (IOException e) {
@@ -168,6 +196,45 @@ public class StoryCardController {
         }
     }
 
+
+    @FXML
+    private ProgressBar progressBar;
+
+    public void setProgress(double progress) {
+        progressBar.setProgress(progress*0.1);
+    }
+
+    @FXML
+    void redirectToChapter(MouseEvent event) {
+        try {
+
+            BookmarkService bookmarkService = new BookmarkService();
+            Bookmark bookmark = bookmarkService.getBookmarkByStoryId(currentStory.getId());
+
+            if (bookmark != null) {
+                int chapterId = bookmark.getChapterId();
+                ChapterService chapterService = new ChapterService();
+                Chapter chapter = chapterService.getChapterById(chapterId);
+
+                if (chapter != null) {
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/ChapterDetails.fxml"));
+                    Parent root = loader.load();
+
+                    ChapterDetailsController controller = loader.getController();
+                    controller.setChapter(chapter);
+
+                    controller.setMainBorderPane(this.mainBorderPane);
+                    mainBorderPane.setCenter(root);
+                } else {
+                    System.err.println("Chapter not found for ID: " + chapterId);
+                }
+            } else {
+                System.err.println("No bookmark found for this story.");
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 
 
 
