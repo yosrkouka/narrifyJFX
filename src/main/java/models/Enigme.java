@@ -3,11 +3,14 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import jakarta.persistence.*;
+
 @Entity
+
 public class Enigme {
     private int id;
     private String description;
     private String reponseC;
+
     private String difficulte;
     private int points;
     private int storyId;
@@ -34,6 +37,13 @@ public class Enigme {
     // Getters et Setters
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
+
+    private Integer difficulte;
+    private Integer points;
+   // private List<Recompense> idRecompense;
+   @OneToOne(mappedBy = "enigme")
+   private Story story;
+
 
 
     public String getDescription() { return description; }

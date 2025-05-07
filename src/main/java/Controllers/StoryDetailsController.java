@@ -1,6 +1,14 @@
 package Controllers;
 
+
 import javafx.event.ActionEvent;
+import Controllers.APIs.MangaDexAuth;
+import javafx.animation.PauseTransition;
+import javafx.event.ActionEvent;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.util.Duration;
+import org.kordamp.ikonli.javafx.FontIcon;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
@@ -22,9 +30,10 @@ import models.Chapter;
 import models.Story;
 import services.ChapterService;
 import javafx.scene.control.TextField;
-
+import services.StoryService;
 import java.awt.*;
 import java.io.IOException;
+import java.net.URL;
 import java.sql.SQLException;
 import java.util.List;
 
@@ -49,7 +58,28 @@ public class StoryDetailsController {
     private Story currentStory;
     private final ChapterService chapterService = new ChapterService();
     private BorderPane mainBorderPane;
+    @FXML
+    private Button dislikebtn;
 
+    @FXML
+    private Button likebtn;
+    private boolean liked = false;
+    private boolean disliked = false;
+
+    @FXML
+    public void initialize() {
+
+        FontIcon icon = new FontIcon("far-heart"); // fas = FontAwesome Solid
+        icon.setIconSize(18);
+        icon.setIconColor(javafx.scene.paint.Color.GREY);
+        likebtn.setGraphic(icon);
+        FontIcon dislikeIcon = new FontIcon("fas-thumbs-down");
+        dislikeIcon.setIconSize(18);
+        dislikeIcon.setIconColor(javafx.scene.paint.Color.GREY);
+        dislikebtn.setGraphic(dislikeIcon);
+        showRatingPopupAfterDelay(likebtn.getScene());
+        // optional: to show icon and text together
+    }
     public void setMainBorderPane(BorderPane mainBorderPane) {
         this.mainBorderPane = mainBorderPane;
     }
@@ -61,12 +91,25 @@ public class StoryDetailsController {
         description.setText("Description: " + story.getDescription());
 
         try {
-            String imagePath = (story.getCoverPhoto() != null && !story.getCoverPhoto().isEmpty())
-                    ? "/images/" + story.getCoverPhoto()
-                    : "/images/default_cover.png";
+            String coverPath = story.getCoverPhoto();
 
-            Image image = new Image(getClass().getResource(imagePath).toExternalForm());
-            coverPhoto.setImage(image);
+            if (coverPath == null || coverPath.isEmpty()) {
+                coverPath = "/images/default_cover.png";
+                coverPhoto.setImage(new Image(getClass().getResource(coverPath).toExternalForm()));
+            } else if (coverPath.startsWith("http")) {
+                // Lien externe (API)
+                coverPhoto.setImage(new Image(coverPath));
+            } else {
+                // Image locale
+                String localPath = "/images/" + coverPath;
+                URL imageUrl = getClass().getResource(localPath);
+                if (imageUrl != null) {
+                    coverPhoto.setImage(new Image(imageUrl.toExternalForm()));
+                } else {
+                    System.out.println("Image locale introuvable: " + localPath);
+                    coverPhoto.setImage(new Image(getClass().getResource("/images/default_cover.png").toExternalForm()));
+                }
+            }
 
         } catch (Exception e) {
             System.err.println("Erreur lors du chargement de l'image: " + e.getMessage());
@@ -74,14 +117,19 @@ public class StoryDetailsController {
         }
 
         loadChapters(story);
+
     }
+
 
     private void loadChapters(Story story) {
         chapterContainer.getChildren().clear();
-
         List<Chapter> chapters = chapterService.getChaptersByStory(story);
+
+        MangaDexAuth service = new MangaDexAuth();
+        chapters.addAll(service.fetchChapters(story.getOnlineId()));
         chapters.forEach(this::addChapterCard);
     }
+
 
     public void addChapterCard(Chapter chapter) {
         HBox chapterBox = new HBox(10);
@@ -131,11 +179,19 @@ public class StoryDetailsController {
 
     private void openChapterDetails(Chapter chapter) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/ChapterDetails.fxml"));
-            Parent chapterDetailsContent = loader.load();
-
-            ChapterDetailsController controller = loader.getController();
-            controller.setChapter(chapter);
+            FXMLLoader loader;
+            Parent chapterDetailsContent;
+            ChapterDetailsController controller;
+            if (chapter.getOnlineId()==null){
+                loader = new FXMLLoader(getClass().getResource("/chapterDetails.fxml"));
+                 chapterDetailsContent = loader.load();
+                controller = loader.getController();
+                controller.setChapter(chapter);
+            }else{
+            loader = new FXMLLoader(getClass().getResource("/onlineChapterDetails.fxml"));
+                chapterDetailsContent = loader.load();
+                controller = loader.getController();
+                controller.setOnlineChapter(chapter);}
 
             mainBorderPane.setCenter(chapterDetailsContent);
 
@@ -175,6 +231,7 @@ public class StoryDetailsController {
     }
 
     @FXML
+
     private void handleSolveEnigmaButton(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/solveEnigma.fxml"));
@@ -206,10 +263,131 @@ public class StoryDetailsController {
 
         } catch (IOException e) {
             e.printStackTrace();
+
+    void handleLikes(ActionEvent event) {
+        FontIcon likeIcon = (FontIcon) likebtn.getGraphic();
+        FontIcon dislikeIcon = (FontIcon) dislikebtn.getGraphic();
+
+        if (!liked && !disliked) {
+            // First time liking
+            liked = true;
+            likeIcon.setIconLiteral("fas-heart");
+            likeIcon.setIconColor(javafx.scene.paint.Color.RED);
+            currentStory.setLikes(currentStory.getLikes() + 1);
+            System.out.println("Liked! Total likes: " + currentStory.getLikes());
+
+        } else if (disliked) {
+            // Change from dislike to like
+            disliked = false;
+            liked = true;
+
+            currentStory.setDislikes(currentStory.getDislikes() - 1);
+            currentStory.setLikes(currentStory.getLikes() + 1);
+
+            dislikeIcon.setIconColor(javafx.scene.paint.Color.GREY);
+            likeIcon.setIconLiteral("fas-heart");
+            likeIcon.setIconColor(javafx.scene.paint.Color.RED);
+            System.out.println("Changed mind to like. Likes: " + currentStory.getLikes() + ", Dislikes: " + currentStory.getDislikes());
+
+        } else if (liked) {
+            // Undo like
+            liked = false;
+            currentStory.setLikes(currentStory.getLikes() - 1);
+            likeIcon.setIconLiteral("far-heart");
+            likeIcon.setIconColor(javafx.scene.paint.Color.GREY);
+            System.out.println("Removed like. Total likes: " + currentStory.getLikes());
+        }
+    }
+
+    @FXML
+    void handleDislikes(ActionEvent event) {
+        FontIcon likeIcon = (FontIcon) likebtn.getGraphic();
+        FontIcon dislikeIcon = (FontIcon) dislikebtn.getGraphic();
+
+        if (!disliked && !liked) {
+            // First time disliking
+            disliked = true;
+            dislikeIcon.setIconColor(javafx.scene.paint.Color.DODGERBLUE);
+            currentStory.setDislikes(currentStory.getDislikes() + 1);
+            System.out.println("Disliked! Total dislikes: " + currentStory.getDislikes());
+
+        } else if (liked) {
+            // Change from like to dislike
+            liked = false;
+            disliked = true;
+
+            currentStory.setLikes(currentStory.getLikes() - 1);
+            currentStory.setDislikes(currentStory.getDislikes() + 1);
+
+            likeIcon.setIconLiteral("far-heart");
+            likeIcon.setIconColor(javafx.scene.paint.Color.GREY);
+            dislikeIcon.setIconColor(javafx.scene.paint.Color.DODGERBLUE);
+
+            System.out.println("Changed mind to dislike. Likes: " + currentStory.getLikes() + ", Dislikes: " + currentStory.getDislikes());
+
+        } else if (disliked) {
+            // Undo dislike
+            disliked = false;
+            currentStory.setDislikes(currentStory.getDislikes() - 1);
+            dislikeIcon.setIconColor(javafx.scene.paint.Color.GREY);
+            System.out.println("Removed dislike. Total dislikes: " + currentStory.getDislikes());
+        }
+    }
+    public void showRatingPopupAfterDelay(Scene scene) {
+        PauseTransition delay = new PauseTransition(Duration.seconds(3));
+        delay.setOnFinished(event -> showRatingPopup());
+        delay.play();
+    }
+
+    private void showRatingPopup() {
+        Alert alert = new Alert(Alert.AlertType.NONE);
+        alert.setTitle("Rate this Story");
+        alert.setHeaderText("Did you enjoy the story?");
+
+        HBox starsBox = new HBox(10);
+        for (int i = 1; i <= 5; i++) {
+            final int rating = i;
+            ImageView star = new ImageView(new Image(getClass().getResourceAsStream("/icons/star_empty.png")));
+            star.setFitHeight(30);
+            star.setFitWidth(30);
+            star.setOnMouseEntered(e -> highlightStars(starsBox, rating));
+            star.setOnMouseClicked(e -> {
+                System.out.println("You rated: " + rating + " stars.");
+                try {
+                    setRating(currentStory,rating,8);
+                } catch (SQLException ex) {
+                    throw new RuntimeException(ex);
+                }
+                // 👉 Save rating to database here
+                alert.close();
+            });
+
+            starsBox.getChildren().add(star);
+        }
+
+
+        alert.getDialogPane().setContent(starsBox);
+        alert.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
+        alert.show();
+    }
+
+    private void setRating(Story currentStory, int rating, int i) throws SQLException {
+        StoryService storyService = new StoryService();
+        storyService.setRating(currentStory,rating,i);
+    }
+
+    private void highlightStars(HBox starsBox, int upTo) {
+        for (int i = 0; i < starsBox.getChildren().size(); i++) {
+            ImageView star = (ImageView) starsBox.getChildren().get(i);
+            String path = (i < upTo) ? "/icons/star_filled.png" : "/icons/star_empty.png";
+            star.setImage(new Image(getClass().getResourceAsStream(path)));
+
         }
     }
 
 
-
-
 }
+
+
+
+

@@ -1,5 +1,9 @@
 package models;
 
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import jakarta.persistence.*;
 
 public class User {
     private int id;
@@ -114,5 +118,7 @@ public class User {
     public String toString() {
         return nom + " " + Lastname;
     }
+
+
 
 }

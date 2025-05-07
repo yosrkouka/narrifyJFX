@@ -67,39 +67,60 @@ public class AddChapterController {
     @FXML
     public void createChapter(ActionEvent event) {
         // Get values from the form
-        String tag = tagField.getText();
-        String content = contentArea.getText();
+        String tag = tagField.getText().trim();
+        String content = contentArea.getText().trim();
         boolean locked = lockedCheckbox.isSelected();
         Story selectedStory = storyComboBox.getValue();
 
-        // Create a new Chapter object
+        // ======= VALIDATION =======
+        StringBuilder validationErrors = new StringBuilder();
+
+        if (tag.isEmpty()) {
+            validationErrors.append("Le champ 'Tag' est obligatoire.\n");
+        }
+
+        if (content.isEmpty()) {
+            validationErrors.append("Le champ 'Contenu' est obligatoire.\n");
+        }
+
+        if (selectedStory == null && storyForChapter == null) {
+            validationErrors.append("Veuillez sélectionner une histoire pour ce chapitre.\n");
+        }
+
+        if (validationErrors.length() > 0) {
+            showAlert(Alert.AlertType.WARNING, "Erreur de validation", validationErrors.toString());
+            return; // Arrête l'exécution si des erreurs sont détectées
+        }
+
+        // ======= Création de l'objet Chapter =======
         Chapter chapter = new Chapter();
         chapter.setTag(tag);
         chapter.setContent(content);
         chapter.setLocked(locked);
         chapter.setStory(selectedStory != null ? selectedStory : storyForChapter);
 
-        // Instantiate the ChapterService
+        // ======= Appel au service =======
         ChapterService chapterService = new ChapterService();
 
         try {
-            if (chapterToEdit != null) { // If there is a chapter to edit, update it
-                chapter.setId(chapterToEdit.getId());  // Use the same ID to update the chapter
-                chapterService.update(chapter);  // Call the service to update the chapter
-                showAlert(Alert.AlertType.INFORMATION, "Success", "Chapter updated successfully!");
-            } else { // If there is no chapter to edit, create a new one
-                chapterService.create(chapter);  // Call the service to create a new chapter
-                showAlert(Alert.AlertType.INFORMATION, "Success", "Chapter added successfully!");
+            if (chapterToEdit != null) {
+                chapter.setId(chapterToEdit.getId());
+                chapterService.update(chapter);
+                showAlert(Alert.AlertType.INFORMATION, "Succès", "Chapitre mis à jour avec succès !");
+            } else {
+                chapterService.create(chapter);
+                showAlert(Alert.AlertType.INFORMATION, "Succès", "Chapitre ajouté avec succès !");
             }
 
-            // Reset the form after submission
+            // Réinitialiser le formulaire
             resetForm();
 
         } catch (SQLException e) {
             e.printStackTrace();
-            showAlert(Alert.AlertType.ERROR, "Error", "Database error occurred!");
+            showAlert(Alert.AlertType.ERROR, "Erreur", "Une erreur est survenue lors de l'accès à la base de données.");
         }
     }
+
 
     private void resetForm() {
         // Clear the form fields and reset chapterToEdit

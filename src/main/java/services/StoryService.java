@@ -6,7 +6,7 @@ import utils.MyDb;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
-
+import models.Chapter;
 public class StoryService implements Crud<Story> {
     private Connection conn;
 
@@ -132,7 +132,56 @@ public class StoryService implements Crud<Story> {
         }
 
 
+
 */
+        RatingService serve = new RatingService();
+        story.setRatings(serve.getRatingsByStoryId(story.getId()));
         return story;
+    }
+    public Story getStoryById(int storyId) {
+        Story story = null;
+        String sql = "SELECT * FROM story WHERE id = ?";
+
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, storyId);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                story = new Story();
+                story.setId(rs.getInt("id"));
+                story.setTitle(rs.getString("title"));
+                story.setDescription(rs.getString("description"));
+                story.setCoverPhoto(rs.getString("cover_photo"));
+
+                // Add other fields as needed
+
+                // Optionally, fetch chapters too
+                ChapterService chapterService = new ChapterService();
+                List<Chapter> chapters = chapterService.getChaptersByStory(story);
+                story.setChapters(chapters);
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return story;
+    }
+
+
+    public void setRating(Story currentStory, int rating, int userId) throws SQLException {
+        String sql= "INSERT INTO rating (story_id, user_id, score) VALUES (?,?,?)";
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, currentStory.getId());
+            ps.setInt(2, userId);
+            ps.setInt(3, rating);
+            ps.executeUpdate();
+        }
+        catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+
     }
 }

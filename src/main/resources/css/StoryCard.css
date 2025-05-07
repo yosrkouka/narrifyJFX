@@ -1,0 +1,117 @@
+/* Root font style */
+.root {
+    -fx-font-family: 'Segoe UI', sans-serif;
+}
+
+/* Card Styles */
+.card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 20px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 10, 0.3, 0, 5);
+    -fx-padding: 15;
+    -fx-transition: all 0.3s ease-in-out;
+    -fx-min-width: 220px;  /* Ensures card size consistency */
+    -fx-max-width: 220px;  /* Prevents card from expanding */
+}
+
+
+#flipContainer {
+    -fx-perspective-origin: 50% 50%;
+    -fx-padding: 10;
+}
+
+.card-front, .card-back {
+    -fx-pref-width: 240px;
+    -fx-pref-height: 340px;
+    -fx-max-width: 240px;
+    -fx-max-height: 340px;
+    -fx-min-width: 240px;
+    -fx-min-height: 340px;
+    -fx-alignment: center;
+    -fx-wrap-text: true;
+    -fx-backface-visibility: hidden;
+}
+
+.card-front {
+    -fx-translate-z: 1; /* stays on top initially */
+}
+
+.card-back {
+    -fx-rotate-y: 180;
+    -fx-opacity: 0;
+
+}
+
+.card:hover .card-front {
+    -fx-rotate-y: 180;
+    -fx-opacity: 0;
+
+}
+
+.card:hover .card-back {
+    -fx-rotate-y: 0;
+    -fx-opacity: 1;
+
+}
+
+/* Title label style */
+.label-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+    -fx-text-alignment: center;
+    -fx-padding: 5;
+}
+
+/* Subtitle label style */
+.label-sub {
+    -fx-font-size: 13px;
+    -fx-text-fill: #7f8c8d;
+    -fx-text-alignment: center;
+    -fx-padding: 3;
+
+}
+.label-star {
+    -fx-font-size: 17px;
+    -fx-text-fill: gold;
+    -fx-text-alignment: center;
+    -fx-padding: 3;
+
+}
+
+/* Description label (optional, in case needed) */
+.label-description {
+    -fx-font-size: 14px;
+    -fx-text-fill: #000000;
+    -fx-wrap-text: true;
+    -fx-max-height: 50px;  /* Keep the description within a fixed height */
+    -fx-padding: 0 10px; /* top-bottom: 0px, left-right: 10px */
+    -fx-text-alignment: center;
+}
+
+/* Button Circle Style */
+.button-circle {
+    -fx-background-color: #ffe082;
+    -fx-background-radius: 30;
+    -fx-padding: 10;
+    -fx-cursor: hand;
+    -fx-transition: background-color 0.3s ease;
+    -fx-alignment: center;
+}
+
+/* Hover effect for buttons */
+.button-circle:hover {
+    -fx-background-color: #ffd54f;
+}
+
+/* Button Icon inside the circle */
+.button-circle > .graphic {
+    -fx-fill: #fff;
+}
+
+/* Image inside the button (adjust icon size) */
+.button-circle > .graphic > .image-view {
+    -fx-fit-height: 20;
+    -fx-fit-width: 20;
+}
+

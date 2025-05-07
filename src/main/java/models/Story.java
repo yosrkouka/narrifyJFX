@@ -3,7 +3,7 @@ package models;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-
+import jakarta.persistence.*;
 
 
 import jakarta.persistence.*;
@@ -14,7 +14,10 @@ public class Story {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-    
+
+
+    private String onlineId;
+
     private String title;
     private String author;
     private String description;
@@ -26,8 +29,20 @@ public class Story {
     
 
     private String genre;
-    
 
+    @OneToMany(mappedBy = "story", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Chapter> chapters = new ArrayList<>();
+
+
+
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "enigme_id", referencedColumnName = "id")
+    private Enigme enigme;
+
+
+
+    @ManyToOne
+    @JoinColumn(name = "id")
     private User creator;
     
     private int likes;
@@ -36,16 +51,53 @@ public class Story {
     @OneToOne(mappedBy = "story", cascade = CascadeType.ALL)
     private Enigme enigme;
 
-    
-    //@OneToMany(mappedBy = "story", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Chapter> chapters = new ArrayList<>();
+
+
+
+    @OneToMany(mappedBy = "story", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Rating> ratings = new ArrayList<>();
 
     // Constructeurs
     public Story() {}
 
+
     public Story(String title, String author, String description, String cover_photo, 
                 Date publish_date, String status, String genre, User creator) {
+
+
+    private int likes = 0;
+
+    private int dislikes = 0;
+
+    // Constructors
+    public Story() {
+    }
+    @Override
+    public String toString() {
+        return title; // ou toute autre info utile
+    }
+
+    public String getOnlineId() {
+        return onlineId;
+    }
+
+    public void setOnlineId(String onlineId) {
+        this.onlineId = onlineId;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
         this.title = title;
         this.author = author;
         this.description = description;
