@@ -1,54 +1,118 @@
 package models;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
+
+
 public class User {
-    private Integer id;
+    private int id;
     private String nom;
-    private String prenom;
+    private String Lastname;
     private String email;
     private String mdp;
+    private String adr;
+    private String pdp;
     private String numTel;
-    private String adresse;
-    private String photoProfil;
-    private List<String> roles;
-    private List<Story> stories;
-    private List<Rating> ratings;
-   // private List<Notification> notifications;
+    private String secretKey; // For 2FA
+    private String role; // Added role field
 
-    public Integer getId() { return id; }
-    public void setId(Integer id) { this.id = id; }
+    // Constructors
+    public User() {}
 
-    public String getNom() { return nom; }
-    public void setNom(String nom) { this.nom = nom; }
+    public User(int id, String nom, String Lastname, String email, String mdp, String adr, String pdp, String numTel, String secretKey, String role) {
+        this.id = id;
+        this.nom = nom;
+        this.Lastname = Lastname;
+        this.email = email;
+        this.mdp = mdp;
+        this.adr = adr;
+        this.pdp = pdp;
+        this.numTel = numTel;
+        this.secretKey = secretKey;
+        this.role = role;
+    }
 
-    public String getPrenom() { return prenom; }
-    public void setPrenom(String prenom) { this.prenom = prenom; }
+    // Getters and Setters
+    public int getId() {
+        return id;
+    }
 
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
+    public void setId(int id) {
+        this.id = id;
+    }
 
-    public String getMdp() { return mdp; }
-    public void setMdp(String mdp) { this.mdp = mdp; }
+    public String getNom() {
+        return nom;
+    }
 
-    public String getNumTel() { return numTel; }
-    public void setNumTel(String numTel) { this.numTel = numTel; }
+    public void setNom(String nom) {
+        this.nom = nom;
+    }
 
-    public String getAdresse() { return adresse; }
-    public void setAdresse(String adresse) { this.adresse = adresse; }
+    public String getLastname() {
+        return Lastname;
+    }
 
-    public String getPhotoProfil() { return photoProfil; }
-    public void setPhotoProfil(String photoProfil) { this.photoProfil = photoProfil; }
+    public void setLastname(String Lastname) {
+        this.Lastname = Lastname;
+    }
 
-    public List<String> getRoles() { return roles; }
-    public void setRoles(List<String> roles) { this.roles = roles; }
+    public String getEmail() {
+        return email;
+    }
 
-    public List<Story> getStories() { return stories; }
-    public void setStories(List<Story> stories) { this.stories = stories; }
+    public void setEmail(String email) {
+        this.email = email;
+    }
 
-    public List<Rating> getRatings() { return ratings; }
-    public void setRatings(List<Rating> ratings) { this.ratings = ratings; }
+    public String getMdp() {
+        return mdp;
+    }
 
-   // public List<Notification> getNotifications() { return notifications; }
-    //public void setNotifications(List<Notification> notifications) { this.notifications = notifications; }
+    public void setMdp(String mdp) {
+        this.mdp = mdp;
+    }
+
+    public String getAdr() {
+        return adr;
+    }
+
+    public void setAdr(String adr) {
+        this.adr = adr;
+    }
+
+    public String getPdp() {
+        return pdp;
+    }
+
+    public void setPdp(String pdp) {
+        this.pdp = pdp;
+    }
+
+    public String getNumTel() {
+        return numTel;
+    }
+
+    public void setNumTel(String numTel) {
+        this.numTel = numTel;
+    }
+
+    public String getSecretKey() {
+        return secretKey;
+    }
+
+    public void setSecretKey(String secretKey) {
+        this.secretKey = secretKey;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
+
+    @Override
+    public String toString() {
+        return nom + " " + Lastname;
+    }
+
 }

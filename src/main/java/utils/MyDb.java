@@ -8,6 +8,7 @@ public class MyDb {
     private String url = "jdbc:mysql://localhost:3306/narrify";
     private String user = "root";
 
+
     private String password = "";
 
     private Connection conn;
@@ -20,7 +21,9 @@ public class MyDb {
         return instance;
     }
 
+
     public Connection getConn() {
+
         return conn;
     }
 
