@@ -17,16 +17,16 @@ public class MainFx extends Application {
     @Override
     public void start(Stage primaryStage) throws IOException {
 
-      /*  FXMLLoader loader = new FXMLLoader(getClass().getResource("/Home.fxml"));
+       FXMLLoader loader = new FXMLLoader(getClass().getResource("/Home.fxml"));
         Parent root = loader.load();
         Scene sc = new Scene(root);
         primaryStage.setTitle("Narrify");
-*/
+/*
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/Login.fxml"));
         Parent root = loader.load();
         Scene sc = new Scene(root);
         primaryStage.setTitle("Show");
-
+*/
         primaryStage.setScene(sc);
         primaryStage.show();
 

@@ -4,7 +4,6 @@ import models.Recompense;
 import utils.MyDb;
 
 import java.sql.*;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -63,7 +62,7 @@ public class RecompenseServices implements Crud<Recompense> {
 
 
     @Override
-    public void delete(Recompense obj) throws Exception {
+    public boolean delete(Recompense obj) throws Exception {
         int id = obj.getId(); // 🔧 Corriger ici : récupérer l'ID depuis l'objet
         System.out.println("Tentative de suppression de la récompense avec l'ID: " + id);
 
@@ -74,11 +73,11 @@ public class RecompenseServices implements Crud<Recompense> {
             ResultSet rs = checkPs.executeQuery();
             if (rs.next() && rs.getInt(1) == 0) {
                 System.out.println("La récompense avec l'ID " + id + " n'existe pas.");
-                return; // On arrête ici si la récompense n'existe pas
+                return false;
             }
         } catch (SQLException ex) {
             System.out.println("Erreur lors de la vérification de l'existence: " + ex.getMessage());
-            return;
+            return false;
         }
 
         // Procéder à la suppression
@@ -90,6 +89,7 @@ public class RecompenseServices implements Crud<Recompense> {
         } catch (SQLException ex) {
             System.out.println("Erreur lors de la suppression: " + ex.getMessage());
         }
+        return false;
     }
 
 

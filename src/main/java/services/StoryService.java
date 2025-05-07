@@ -1,8 +1,6 @@
 package services;
 
-import models.Enigme;
 import models.Story;
-import models.User;
 import utils.MyDb;
 
 import java.sql.*;
@@ -46,7 +44,7 @@ public class StoryService implements Crud<Story> {
     }
 
     @Override
-    public void delete(Story story) throws SQLException {
+    public boolean delete(Story story) throws SQLException {
         String deleteRatings = "DELETE FROM rating WHERE story_id = ?";
         try (PreparedStatement stmt1 = conn.prepareStatement(deleteRatings)) {
             stmt1.setLong(1, story.getId());
@@ -57,6 +55,7 @@ public class StoryService implements Crud<Story> {
             stmt.setLong(1, story.getId());
             stmt.executeUpdate();
         }
+        return false;
     }
 
     @Override
@@ -101,10 +100,11 @@ public class StoryService implements Crud<Story> {
         stmt.setInt(9, story.getDislikes());
 
         // Handle foreign keys
-        if (story.getCreator().getId() != null)
+        if (story.getCreator() != null)
             stmt.setLong(10, story.getCreator().getId());
         else
             stmt.setNull(10, Types.BIGINT);
+
 
 
     }

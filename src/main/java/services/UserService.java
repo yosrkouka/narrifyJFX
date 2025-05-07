@@ -8,12 +8,12 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class UserService implements Crud<User> {
+public class UserService {
 
     private Connection conn;
 
     public UserService() {
-        this.conn = MyDb.getInstance().getConnection();
+        this.conn = MyDb.getInstance().getConn();
         checkTableStructure();
         createAdminAccount();
     }
@@ -43,7 +43,7 @@ public class UserService implements Crud<User> {
         }
     }
 
-    @Override
+
     public void create(User user) throws Exception {
         String sql = "INSERT INTO user (nom, lastname, mdp, num_tel, adr, pdp, secret_key, role) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
@@ -82,7 +82,7 @@ public class UserService implements Crud<User> {
         }
     }
 
-    @Override
+
     public boolean update(User user) throws Exception {
         String sql = "UPDATE user SET nom = ?, Lastname = ?, mdp = ?, num_tel = ?, adr = ?, pdp = ?, role = ? WHERE id = ?";
 
@@ -104,7 +104,7 @@ public class UserService implements Crud<User> {
         }
     }
 
-    @Override
+
     public boolean delete(User user) throws Exception {
         // Define the SQL delete statement
         String sql = "DELETE FROM user WHERE id = ?";
@@ -122,7 +122,7 @@ public class UserService implements Crud<User> {
         }
     }
 
-    @Override
+
     public List<User> getAll() throws Exception {
         String sql = "SELECT * FROM user";
         List<User> users = new ArrayList<>();

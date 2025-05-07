@@ -40,12 +40,13 @@ public class ChapterService implements Crud<Chapter> {
     }
 
     @Override
-    public void delete(Chapter chapter) throws SQLException {
+    public boolean delete(Chapter chapter) throws SQLException {
         String sql = "DELETE FROM chapter WHERE id = ?";
         try (PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setLong(1, chapter.getId());
             stmt.executeUpdate();
         }
+        return false;
     }
 
     @Override
