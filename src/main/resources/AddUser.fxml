@@ -31,7 +31,7 @@
       </VBox>
 
       <!-- Page Title -->
-      <Text fill="#0e0e0e" layoutX="572.0" layoutY="115.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sign In">
+      <Text fill="#0e0e0e" layoutX="572.0" layoutY="115.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sign Up">
          <font>
             <Font name="Impact" size="24.0" />
          </font>
@@ -46,45 +46,48 @@
 
       <!-- First Name -->
       <TextField fx:id="firstNameField" layoutX="555.0" layoutY="190.0" prefHeight="36.0" prefWidth="353.0" promptText="First Name"
-                 style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: #b4465c; -fx-font-size: 14px; -fx-text-fill: #000;" />
+                 style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: #b4465c; -fx-font-size: 14px; -fx-text-fill: #000;" onKeyPressed="#handleKeyPress" />
       <Label fx:id="firstNameError" layoutX="555.0" layoutY="228.0" textFill="red" />
 
       <!-- Last Name -->
       <TextField fx:id="lastNameField" layoutX="555.0" layoutY="240.0" prefHeight="36.0" prefWidth="353.0" promptText="Last Name"
-                 style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: #b4465c; -fx-font-size: 14px; -fx-text-fill: #000;" />
+                 style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: #b4465c; -fx-font-size: 14px; -fx-text-fill: #000;" onKeyPressed="#handleKeyPress" />
       <Label fx:id="lastNameError" layoutX="555.0" layoutY="278.0" textFill="red" />
 
       <!-- Password -->
       <PasswordField fx:id="passwordField" layoutX="555.0" layoutY="298.0" prefHeight="36.0" prefWidth="353.0" promptText="Password"
-                     style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: #b4465c; -fx-font-size: 14px; -fx-text-fill: #000;" />
+                     style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: #b4465c; -fx-font-size: 14px; -fx-text-fill: #000;" onKeyPressed="#handleKeyPress" />
       <Label fx:id="passwordError" layoutX="555.0" layoutY="336.0" textFill="red" />
 
       <!-- Birth Date -->
       <DatePicker fx:id="birthDateField" layoutX="555.0" layoutY="356.0" prefHeight="36.0" prefWidth="353.0" promptText="Birth Date"
-                  style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: #b4465c; -fx-font-size: 14px; -fx-text-fill: #000;" />
+                  style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: #b4465c; -fx-font-size: 14px; -fx-text-fill: #000;" onKeyPressed="#handleKeyPress" />
       <Label fx:id="birthDateError" layoutX="555.0" layoutY="394.0" textFill="red" />
 
       <!-- Phone -->
       <TextField fx:id="phoneField" layoutX="555.0" layoutY="406.0" prefHeight="36.0" prefWidth="353.0" promptText="Phone Number"
-                 style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: #b4465c; -fx-font-size: 14px; -fx-text-fill: #000;" />
+                 style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: #b4465c; -fx-font-size: 14px; -fx-text-fill: #000;" onKeyPressed="#handleKeyPress" />
       <Label fx:id="phoneError" layoutX="555.0" layoutY="444.0" textFill="red" />
 
       <!-- Address -->
       <TextField fx:id="addressField" layoutX="555.0" layoutY="454.0" prefHeight="36.0" prefWidth="353.0" promptText="Address"
-                 style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: #b4465c; -fx-font-size: 14px; -fx-text-fill: #000;" />
+                 style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: #b4465c; -fx-font-size: 14px; -fx-text-fill: #000;" onKeyPressed="#handleKeyPress" />
       <Label fx:id="addressError" layoutX="555.0" layoutY="492.0" textFill="red" />
 
+      <!-- Role -->
+      <ComboBox fx:id="roleComboBox" layoutX="555.0" layoutY="502.0" prefHeight="36.0" prefWidth="353.0" promptText="Select Role"
+                style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: #b4465c; -fx-font-size: 14px; -fx-text-fill: #000;" onKeyPressed="#handleKeyPress" />
+      <Label fx:id="roleError" layoutX="555.0" layoutY="540.0" textFill="red" />
+
       <!-- Profile Photo -->
-      <!-- Profile Photo (Choose File) -->
-      <Button fx:id="choosePhotoButton" layoutX="555.0" layoutY="502.0" prefHeight="36.0" prefWidth="200.0"
+      <Button fx:id="choosePhotoButton" layoutX="555.0" layoutY="552.0" prefHeight="36.0" prefWidth="200.0"
               text="Choose Profile Photo"
               style="-fx-background-color: transparent; -fx-border-color: #b4465c; -fx-border-width: 0 0 2 0; -fx-font-size: 14px; -fx-text-fill: #000;" />
-      <Label fx:id="photoPathLabel" layoutX="760.0" layoutY="510.0" textFill="#666666" text="No file chosen" />
-      <Label fx:id="photoError" layoutX="555.0" layoutY="540.0" textFill="red" />
-
+      <Label fx:id="photoPathLabel" layoutX="760.0" layoutY="560.0" textFill="#666666" text="No file chosen" />
+      <Label fx:id="photoError" layoutX="555.0" layoutY="590.0" textFill="red" />
 
       <!-- Submit Button -->
-      <Button fx:id="AddUser" layoutX="555.0" layoutY="600.0" onAction="#AddUser" prefWidth="353.0"
+      <Button fx:id="AddUser" layoutX="555.0" layoutY="650.0" onAction="#AddUser" prefWidth="353.0"
               style="-fx-background-color: #b4465c; -fx-text-fill: white; -fx-font-size: 16px; -fx-cursor: hand;" text="Add User" />
 
    </children>

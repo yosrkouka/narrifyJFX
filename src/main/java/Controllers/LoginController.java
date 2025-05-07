@@ -1,185 +1,194 @@
 package Controllers;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.*;
-import models.User;
-import services.UserService;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import utils.MyDb;
-import utils.Session; // Make sure to import the session utility
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.*;
 import javafx.stage.Stage;
-import java.sql.SQLException;
-import javafx.scene.control.Alert.AlertType;
-import java.io.IOException;
+import models.User;
+import services.UserService;
+import utils.Session;
+import utils.AuthenticatorUtil;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.input.KeyCode;
 
 public class LoginController {
-
-    @FXML private TextField firstNameField; // Used as "username"
-    @FXML private TextField mdpField;       // Used as "password"
-    @FXML private Label loginMessage;
+    @FXML private TextField firstNameField;
+    @FXML private PasswordField mdpField;
     @FXML private Button loginButton;
     @FXML private Button signUpButton;
-    @FXML private Button forgotPasswordButton;
 
     private final UserService userService = new UserService();
 
     @FXML
-    private void initialize() {
-        loginButton.setOnAction(event -> loginUser());
-        signUpButton.setOnAction(event -> goToSignUp());
+    public void initialize() {
+        // Add any initialization code here
+
+
+
+
+
     }
 
     @FXML
-    private void goToSignUp() {
-        try {
-            // Load AddUser.fxml
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/AddUser.fxml"));
-            Parent root = loader.load();
-
-            // Show new stage
-            Stage stage = new Stage();
-            stage.setScene(new Scene(root));
-            stage.setTitle("Sign Up");
-            stage.show();
-
-            // Close login window
-            Stage loginStage = (Stage) signUpButton.getScene().getWindow();
-            loginStage.close();
-
-        } catch (Exception e) {
-            showAlert(AlertType.ERROR, "Error", "Error loading signup page: " + e.getMessage());
+    private void handleKeyPress(KeyEvent event) {
+        if (event.getCode() == KeyCode.ENTER) {
+            handleLogin(null);
         }
     }
 
-
-
     @FXML
-    public void loginUser() {
-        String nom = firstNameField.getText().trim();
-        String mdp = mdpField.getText().trim();
+    private void handleLogin(ActionEvent event) {
+        String username = firstNameField.getText();
+        String password = mdpField.getText();
 
-        if (nom.isEmpty() || mdp.isEmpty()) {
-            showAlert(AlertType.WARNING, "Missing Fields", "Please fill in all fields.");
+        if (username.isEmpty() || password.isEmpty()) {
+            showAlert("Error", "Please enter both username and password");
             return;
         }
 
         try {
-            Connection conn = MyDb.getInstance().getConnection();
-            String query = "SELECT * FROM user WHERE nom = ? AND mdp = ?";
-            PreparedStatement stmt = conn.prepareStatement(query);
-            stmt.setString(1, nom);
-            stmt.setString(2, mdp);
-            ResultSet rs = stmt.executeQuery();
+            User user = userService.findByUsername(username);
+            if (user != null && user.getMdp().equals(password)) {
+                // Check if user has a valid role
+                if (user.getRole() == null || (!user.getRole().equals("admin") && !user.getRole().equals("writer") && !user.getRole().equals("reader"))) {
+                    showAlert("Error", "Invalid user role. Please contact administrator.");
+                    return;
+                }
 
-            if (rs.next()) {
-                User user = new User();
-                user.setId(rs.getInt("id"));
-                user.setNom(rs.getString("nom"));
-                user.setLastname(rs.getString("lastname"));
-                user.setMdp(rs.getString("mdp"));
-                user.setNumTel(rs.getString("num_tel"));
-                user.setAdr(rs.getString("adr"));
-                user.setPdp(rs.getString("pdp"));
-                user.setSecretKey(rs.getString("secret_key"));
-
-                System.out.println("Loaded user with secret key: " + user.getSecretKey());
-
-                // Set user in session
+                // Set the current user in session
                 Session.setCurrentUser(user);
 
-                // Show CAPTCHA first
-                showCaptchaVerification(user);
-
+                // For admin, bypass security checks and go directly to dashboard
+                if (user.getRole().equals("admin")) {
+                    loadDashboard(user);
+                } else {
+                    // For other users, show security checks
+                    showCaptchaVerification(() -> {
+                        show2FAVerification(() -> {
+                            loadDashboard(user);
+                        });
+                    });
+                }
             } else {
-                showAlert(AlertType.ERROR, "Login Failed", "Incorrect username or password.");
+                showAlert("Error", "Invalid username or password");
             }
-
-        } catch (SQLException e) {
-            showAlert(AlertType.ERROR, "Database Error", "Error connecting to database: " + e.getMessage());
         } catch (Exception e) {
-            showAlert(AlertType.ERROR, "Error", "Error loading interface: " + e.getMessage());
+            e.printStackTrace();
+            showAlert("Error", "An error occurred during login: " + e.getMessage());
         }
     }
 
-    private void showCaptchaVerification(User user) {
+    private void loadDashboard(User user) {
         try {
-            // Load CAPTCHA view
+            // Load the appropriate view based on role
+            String fxmlFile;
+            String title;
+
+            switch (user.getRole()) {
+                case "admin":
+                    fxmlFile = "/ShowUser.fxml";
+                    title = "Admin Dashboard";
+                    break;
+                case "writer":
+                    fxmlFile = "/WriterView.fxml";
+                    title = "Writer Dashboard";
+                    break;
+                case "reader":
+                    fxmlFile = "/ReaderView.fxml";
+                    title = "Reader Dashboard";
+                    break;
+                default:
+                    showAlert("Error", "Invalid role");
+                    return;
+            }
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlFile));
+            Parent root = loader.load();
+
+            // If it's the ShowUser view (admin), set the user
+            if (user.getRole().equals("admin")) {
+                ShowUserController controller = loader.getController();
+                controller.setUser(user);
+            }
+
+            Stage stage = new Stage();
+            stage.setScene(new Scene(root));
+            stage.setTitle(title);
+            stage.show();
+
+            // Close the login window
+            Stage loginStage = (Stage) loginButton.getScene().getWindow();
+            loginStage.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+            showAlert("Error", "Failed to load dashboard: " + e.getMessage());
+        }
+    }
+
+    private void showCaptchaVerification(Runnable onSuccess) {
+        try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/CaptchaView.fxml"));
             Parent root = loader.load();
 
-            // Get the controller and set the success callback
-            CaptchaController captchaController = loader.getController();
-            captchaController.setOnSuccess(() -> {
-                try {
-                    // After CAPTCHA success, show 2FA
-                    showTwoFactorAuth(user);
-                } catch (Exception e) {
-                    showAlert(AlertType.ERROR, "Error", "Error loading 2FA: " + e.getMessage());
-                }
-            });
+            CaptchaController controller = loader.getController();
+            controller.setOnSuccess(onSuccess);
 
             Stage stage = new Stage();
             stage.setScene(new Scene(root));
             stage.setTitle("Security Verification");
             stage.show();
-
-            // Close login window
-            Stage loginStage = (Stage) loginButton.getScene().getWindow();
-            loginStage.close();
-
         } catch (Exception e) {
-            showAlert(AlertType.ERROR, "Error", "Error loading CAPTCHA: " + e.getMessage());
+            e.printStackTrace();
+            showAlert("Error", "Failed to load captcha verification: " + e.getMessage());
         }
     }
 
-    private void showTwoFactorAuth(User user) throws Exception {
-        // Load 2FA view
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/view.fxml"));
-        Parent root = loader.load();
+    private void show2FAVerification(Runnable onSuccess) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view.fxml"));
+            Parent root = loader.load();
 
-        // Get the controller and set it to verification mode
-        Controller controller = loader.getController();
-        controller.setSecretKey(user.getSecretKey());
-        controller.setIsSetupMode(false);
-        controller.setOnVerificationSuccess(() -> {
-            try {
-                // Load ShowUser view after successful verification
-                FXMLLoader showUserLoader = new FXMLLoader(getClass().getResource("/ShowUser.fxml"));
-                Parent showUserRoot = showUserLoader.load();
+            Controller controller = loader.getController();
+            controller.setIsSetupMode(false);
+            controller.setOnVerificationSuccess(onSuccess);
 
-                // Get the ShowUser controller and set the user
-                ShowUserController showUserController = showUserLoader.getController();
-                showUserController.setUser(user);
-
-                Stage stage = new Stage();
-                stage.setScene(new Scene(showUserRoot));
-                stage.setTitle("User Profile");
-                stage.show();
-
-                // Close 2FA window
-                Stage twoFAStage = (Stage) root.getScene().getWindow();
-                twoFAStage.close();
-            } catch (Exception e) {
-                showAlert(AlertType.ERROR, "Error", "Error loading user profile: " + e.getMessage());
-            }
-        });
-
-        Stage stage = new Stage();
-        stage.setScene(new Scene(root));
-        stage.setTitle("Two-Factor Authentication");
-        stage.show();
+            Stage stage = new Stage();
+            stage.setScene(new Scene(root));
+            stage.setTitle("Two-Factor Authentication");
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+            showAlert("Error", "Failed to load 2FA verification: " + e.getMessage());
+        }
     }
 
-    private void showAlert(AlertType alertType, String title, String message) {
-        Alert alert = new Alert(alertType);
+    @FXML
+    private void handleSignUp(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/AddUser.fxml"));
+            Parent root = loader.load();
+            Stage stage = new Stage();
+            stage.setScene(new Scene(root));
+            stage.setTitle("Sign Up");
+            stage.show();
+
+            // Close the login window
+            Stage loginStage = (Stage) signUpButton.getScene().getWindow();
+            loginStage.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+            showAlert("Error", "Failed to open sign up window: " + e.getMessage());
+        }
+    }
+
+    private void showAlert(String title, String content) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle(title);
         alert.setHeaderText(null);
-        alert.setContentText(message);
+        alert.setContentText(content);
         alert.showAndWait();
     }
 }

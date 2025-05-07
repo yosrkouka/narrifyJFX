@@ -22,16 +22,16 @@
         </Text>
 
         <!-- First Name -->
-        <TextField fx:id="firstNameField" layoutX="555.0" layoutY="190.0" prefHeight="36.0" prefWidth="353.0" promptText="First Name" style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: #b4465c;                         -fx-font-size: 14px; -fx-text-fill: #000;" />
+        <TextField fx:id="firstNameField" layoutX="555.0" layoutY="190.0" prefHeight="36.0" prefWidth="353.0" promptText="First Name" style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: #b4465c;                         -fx-font-size: 14px; -fx-text-fill: #000;" onKeyPressed="#handleKeyPress" />
 
         <!-- Last Name -->
-        <PasswordField fx:id="mdpField" accessibleRole="PASSWORD_FIELD" layoutX="555.0" layoutY="240.0" prefHeight="36.0" prefWidth="353.0" promptText="Password" style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: #b4465c;                         -fx-font-size: 14px; -fx-text-fill: #000;" />
+        <PasswordField fx:id="mdpField" accessibleRole="PASSWORD_FIELD" layoutX="555.0" layoutY="240.0" prefHeight="36.0" prefWidth="353.0" promptText="Password" style="-fx-background-color: transparent; -fx-border-width: 0 0 2 0; -fx-border-color: #b4465c;                         -fx-font-size: 14px; -fx-text-fill: #000;" onKeyPressed="#handleKeyPress" />
 
         <!-- Submit Button -->
-        <Button fx:id="loginButton" layoutX="555.0" layoutY="321.0" prefWidth="353.0" style="-fx-background-color: #b4465c; -fx-text-fill: white; -fx-font-size: 16px; -fx-cursor: hand;" text="Login" />
+        <Button fx:id="loginButton" layoutX="555.0" layoutY="321.0" onAction="#handleLogin" prefWidth="353.0" style="-fx-background-color: #b4465c; -fx-text-fill: white; -fx-font-size: 16px; -fx-cursor: hand;" text="Login" />
 
         <!-- Sign Up Button -->
-        <Button fx:id="signUpButton" layoutX="555.0" layoutY="371.0" prefWidth="353.0" style="-fx-background-color: transparent; -fx-text-fill: #b4465c; -fx-font-size: 16px; -fx-cursor: hand; -fx-border-color: #b4465c; -fx-border-width: 2;" text="Sign Up" />
+        <Button fx:id="signUpButton" layoutX="555.0" layoutY="371.0" onAction="#handleSignUp" prefWidth="353.0" style="-fx-background-color: transparent; -fx-text-fill: #b4465c; -fx-font-size: 16px; -fx-cursor: hand; -fx-border-color: #b4465c; -fx-border-width: 2;" text="Sign Up" />
 
         <VBox alignment="CENTER" fillWidth="false" layoutY="-6.0" prefHeight="736.0" prefWidth="477.0" style="-fx-background-color: #800020;">
             <children>

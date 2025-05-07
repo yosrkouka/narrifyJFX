@@ -4,24 +4,28 @@ public class User {
     private int id;
     private String nom;
     private String Lastname;
+    private String email;
     private String mdp;
     private String adr;
     private String pdp;
     private String numTel;
     private String secretKey; // For 2FA
+    private String role; // Added role field
 
     // Constructors
     public User() {}
 
-    public User(int id, String nom, String Lastname, String email, String mdp, String adr, String pdp, String numTel, String secretKey) {
+    public User(int id, String nom, String Lastname, String email, String mdp, String adr, String pdp, String numTel, String secretKey, String role) {
         this.id = id;
         this.nom = nom;
         this.Lastname = Lastname;
+        this.email = email;
         this.mdp = mdp;
         this.adr = adr;
         this.pdp = pdp;
         this.numTel = numTel;
         this.secretKey = secretKey;
+        this.role = role;
     }
 
     // Getters and Setters
@@ -47,6 +51,14 @@ public class User {
 
     public void setLastname(String Lastname) {
         this.Lastname = Lastname;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public String getMdp() {
@@ -87,6 +99,14 @@ public class User {
 
     public void setSecretKey(String secretKey) {
         this.secretKey = secretKey;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
     }
 
     @Override

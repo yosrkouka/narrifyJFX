@@ -2,6 +2,7 @@ package services;
 
 import models.User;
 import utils.MyDb;
+import utils.AuthenticatorUtil;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -14,12 +15,37 @@ public class UserService implements Crud<User> {
     public UserService() {
         this.conn = MyDb.getInstance().getConnection();
         checkTableStructure();
+        createAdminAccount();
+    }
+
+    private void createAdminAccount() {
+        try {
+            // Check if admin account exists
+            User admin = findByUsername("admin");
+            if (admin == null) {
+                // Create admin account
+                User newAdmin = new User();
+                newAdmin.setNom("admin");
+                newAdmin.setLastname("admin");
+                newAdmin.setMdp("admin");
+                newAdmin.setNumTel("12345678");
+                newAdmin.setAdr("Admin Address");
+                newAdmin.setPdp("default.png");
+                newAdmin.setSecretKey(AuthenticatorUtil.generateSecretKey());
+                newAdmin.setRole("admin");
+
+                create(newAdmin);
+                System.out.println("Admin account created successfully");
+            }
+        } catch (Exception e) {
+            System.err.println("Error creating admin account: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 
     @Override
     public void create(User user) throws Exception {
-        // Define the SQL insert statement to insert a new user into the database
-        String sql = "INSERT INTO user (nom, lastname, mdp, num_tel, adr, pdp, secret_key) VALUES (?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO user (nom, lastname, mdp, num_tel, adr, pdp, secret_key, role) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
         System.out.println("Attempting to create user with data:");
         System.out.println("Nom: " + user.getNom());
@@ -29,8 +55,8 @@ public class UserService implements Crud<User> {
         System.out.println("Address: " + user.getAdr());
         System.out.println("Photo: " + user.getPdp());
         System.out.println("Secret Key: " + user.getSecretKey());
+        System.out.println("Role: " + user.getRole());
 
-        // Prepare the statement to prevent SQL injection
         try (PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setString(1, user.getNom());
             stmt.setString(2, user.getLastname());
@@ -39,10 +65,9 @@ public class UserService implements Crud<User> {
             stmt.setString(5, user.getAdr());
             stmt.setString(6, user.getPdp());
             stmt.setString(7, user.getSecretKey());
+            stmt.setString(8, user.getRole());
 
-            // Execute the query
-            int rowsAffected;
-            rowsAffected = stmt.executeUpdate();
+            int rowsAffected = stmt.executeUpdate();
             System.out.println("Rows affected: " + rowsAffected);
 
             if (rowsAffected == 0) {
@@ -59,10 +84,8 @@ public class UserService implements Crud<User> {
 
     @Override
     public boolean update(User user) throws Exception {
-        // Define the SQL update statement
-        String sql = "UPDATE user SET nom = ?, Lastname = ?, mdp = ?, num_tel = ?, adr = ?, pdp = ? WHERE id = ?";
+        String sql = "UPDATE user SET nom = ?, Lastname = ?, mdp = ?, num_tel = ?, adr = ?, pdp = ?, role = ? WHERE id = ?";
 
-        // Prepare the statement to prevent SQL injection
         try (PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setString(1, user.getNom());
             stmt.setString(2, user.getLastname());
@@ -70,11 +93,11 @@ public class UserService implements Crud<User> {
             stmt.setString(4, user.getNumTel());
             stmt.setString(5, user.getAdr());
             stmt.setString(6, user.getPdp());
-            stmt.setInt(7, user.getId());
+            stmt.setString(7, user.getRole());
+            stmt.setInt(8, user.getId());
 
-            // Execute the update
             int rowsAffected = stmt.executeUpdate();
-            return rowsAffected > 0;  // Return true if the update was successful
+            return rowsAffected > 0;
         } catch (SQLException e) {
             e.printStackTrace();
             throw new Exception("Error occurred while updating user.", e);
@@ -101,12 +124,10 @@ public class UserService implements Crud<User> {
 
     @Override
     public List<User> getAll() throws Exception {
-        // Define the SQL select statement to get all users from the database
         String sql = "SELECT * FROM user";
-
         List<User> users = new ArrayList<>();
+
         try (Statement stmt = conn.createStatement(); ResultSet rs = stmt.executeQuery(sql)) {
-            // Iterate through the result set and populate the list of users
             while (rs.next()) {
                 User user = new User();
                 user.setId(rs.getInt("id"));
@@ -117,6 +138,7 @@ public class UserService implements Crud<User> {
                 user.setAdr(rs.getString("adr"));
                 user.setPdp(rs.getString("pdp"));
                 user.setSecretKey(rs.getString("secret_key"));
+                user.setRole(rs.getString("role"));
                 users.add(user);
             }
         } catch (SQLException e) {
@@ -124,16 +146,29 @@ public class UserService implements Crud<User> {
             throw new Exception("Error occurred while fetching users.", e);
         }
 
-        // Return the list of users
         return users;
     }
+
     public User findByUsername(String username) {
-        String sql = " SELECT * FROM users WHERE nom = ? AND mdp = ?";
-        if (username.equals("admin")) {
-            User user = new User();
-            user.setNom("admin");
-            user.setMdp("123456");
-            return user;
+        String sql = "SELECT * FROM user WHERE nom = ?";
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, username);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                User user = new User();
+                user.setId(rs.getInt("id"));
+                user.setNom(rs.getString("nom"));
+                user.setLastname(rs.getString("Lastname"));
+                user.setMdp(rs.getString("mdp"));
+                user.setNumTel(rs.getString("num_tel"));
+                user.setAdr(rs.getString("adr"));
+                user.setPdp(rs.getString("pdp"));
+                user.setSecretKey(rs.getString("secret_key"));
+                user.setRole(rs.getString("role"));
+                return user;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
         return null;
     }
@@ -150,25 +185,24 @@ public class UserService implements Crud<User> {
                 System.out.println("Column: " + columnName + " Type: " + columnType);
             }
 
-            // Check if secret_key column exists
-            boolean hasSecretKey = false;
+            // Check if role column exists
+            boolean hasRole = false;
             columns.beforeFirst();
             while (columns.next()) {
-                if ("secret_key".equalsIgnoreCase(columns.getString("COLUMN_NAME"))) {
-                    hasSecretKey = true;
+                if ("role".equalsIgnoreCase(columns.getString("COLUMN_NAME"))) {
+                    hasRole = true;
                     break;
                 }
             }
 
-            if (!hasSecretKey) {
-                System.out.println("Adding secret_key column to user table...");
-                // Add the secret_key column
-                String alterSql = "ALTER TABLE user ADD COLUMN secret_key VARCHAR(255)";
+            if (!hasRole) {
+                System.out.println("Adding role column to user table...");
+                String alterSql = "ALTER TABLE user ADD COLUMN role VARCHAR(20) DEFAULT 'reader'";
                 try (Statement stmt = conn.createStatement()) {
                     stmt.executeUpdate(alterSql);
-                    System.out.println("secret_key column added successfully");
+                    System.out.println("role column added successfully");
                 } catch (SQLException e) {
-                    System.err.println("Error adding secret_key column: " + e.getMessage());
+                    System.err.println("Error adding role column: " + e.getMessage());
                     e.printStackTrace();
                 }
             }

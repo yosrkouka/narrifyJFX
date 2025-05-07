@@ -18,6 +18,7 @@ import services.UserService;
 import utils.Session;
 
 import java.io.File;
+import java.io.IOException;
 import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -30,6 +31,11 @@ public class ShowUserController implements Initializable {
     @FXML private Label photoError;
     @FXML private TextField searchField;
     @FXML private VBox loggedInUserBox; // VBox to display logged-in user profile
+    @FXML private ComboBox<String> roleFilterComboBox;
+    @FXML private HBox pageNumbersBox;
+    @FXML private Button prevPageButton;
+    @FXML private Button nextPageButton;
+    @FXML private Button statisticsButton;
 
     private File selectedPhotoFile;
     @FXML private VBox userListVBox;
@@ -50,6 +56,9 @@ public class ShowUserController implements Initializable {
     private User selectedUser = null;
     private List<User> allUsers;
     private User currentUser = null;
+    private int currentPage = 1;
+    private static final int USERS_PER_PAGE = 7;
+    private int totalPages = 1;
 
     public void setUser(User user) {
         this.currentUser = user;
@@ -64,6 +73,8 @@ public class ShowUserController implements Initializable {
         setupSearchField();
         setupViewProfileButton();
         setupEnterKeyHandlers();
+        setupRoleFilter();
+        setupStatisticsButton();
     }
 
     private void setupLoggedInUserProfile() {
@@ -139,30 +150,114 @@ public class ShowUserController implements Initializable {
         }
     }
 
+    private void setupRoleFilter() {
+        roleFilterComboBox.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+            loadUsers();
+        });
+    }
+
     private void loadUsers() {
-        userListVBox.getChildren().clear();
         try {
             allUsers = userService.getAll();
-            for (User user : allUsers) {
-                HBox userCard = createUserCard(user);
-                userListVBox.getChildren().add(userCard);
+
+            // Apply role filter
+            String selectedRole = roleFilterComboBox.getValue();
+            if (selectedRole != null && !selectedRole.equals("Tous")) {
+                allUsers = allUsers.stream()
+                        .filter(user -> user.getRole().equals(selectedRole))
+                        .collect(Collectors.toList());
             }
+
+            // Calculate total pages
+            totalPages = (int) Math.ceil((double) allUsers.size() / USERS_PER_PAGE);
+            if (totalPages == 0) totalPages = 1;
+
+            // Ensure current page is valid
+            if (currentPage > totalPages) {
+                currentPage = totalPages;
+            }
+
+            updatePaginationControls();
+            displayCurrentPage();
         } catch (Exception e) {
             e.printStackTrace();
+            showErrorAlert("Failed to load users: " + e.getMessage());
+        }
+    }
+
+    private void updatePaginationControls() {
+        // Clear existing page numbers
+        pageNumbersBox.getChildren().clear();
+
+        // Add page number buttons
+        for (int i = 1; i <= totalPages; i++) {
+            Button pageButton = new Button(String.valueOf(i));
+            pageButton.setStyle("-fx-background-color: " + (i == currentPage ? "#b4465c" : "transparent") +
+                    "; -fx-text-fill: " + (i == currentPage ? "white" : "#b4465c") +
+                    "; -fx-border-color: #b4465c; -fx-border-radius: 5;");
+            final int pageNumber = i;
+            pageButton.setOnAction(e -> goToPage(pageNumber));
+            pageNumbersBox.getChildren().add(pageButton);
+        }
+
+        // Update previous/next button states
+        prevPageButton.setDisable(currentPage == 1);
+        nextPageButton.setDisable(currentPage == totalPages);
+    }
+
+    private void displayCurrentPage() {
+        userListVBox.getChildren().clear();
+
+        int startIndex = (currentPage - 1) * USERS_PER_PAGE;
+        int endIndex = Math.min(startIndex + USERS_PER_PAGE, allUsers.size());
+
+        for (int i = startIndex; i < endIndex; i++) {
+            User user = allUsers.get(i);
+            HBox userCard = createUserCard(user);
+            userListVBox.getChildren().add(userCard);
+        }
+    }
+
+    @FXML
+    private void previousPage() {
+        if (currentPage > 1) {
+            currentPage--;
+            displayCurrentPage();
+            updatePaginationControls();
+        }
+    }
+
+    @FXML
+    private void nextPage() {
+        if (currentPage < totalPages) {
+            currentPage++;
+            displayCurrentPage();
+            updatePaginationControls();
+        }
+    }
+
+    private void goToPage(int page) {
+        if (page >= 1 && page <= totalPages) {
+            currentPage = page;
+            displayCurrentPage();
+            updatePaginationControls();
         }
     }
 
     private void filterUsers(String keyword) {
-        userListVBox.getChildren().clear();
         List<User> filtered = allUsers.stream()
                 .filter(user -> user.getNom().toLowerCase().contains(keyword.toLowerCase()) ||
                         user.getLastname().toLowerCase().contains(keyword.toLowerCase()))
                 .collect(Collectors.toList());
 
-        for (User user : filtered) {
-            HBox card = createUserCard(user);
-            userListVBox.getChildren().add(card);
-        }
+        // Update total pages based on filtered results
+        totalPages = (int) Math.ceil((double) filtered.size() / USERS_PER_PAGE);
+        if (totalPages == 0) totalPages = 1;
+
+        // Reset to first page
+        currentPage = 1;
+        updatePaginationControls();
+        displayCurrentPage();
     }
 
     private HBox createUserCard(User user) {
@@ -401,6 +496,43 @@ public class ShowUserController implements Initializable {
         } catch (Exception e) {
             e.printStackTrace();
             showErrorAlert("Error during logout: " + e.getMessage());
+        }
+    }
+
+    private void setupStatisticsButton() {
+        if (statisticsButton != null) {
+            statisticsButton.setOnAction(e -> openStatisticsDashboard());
+        } else {
+            Scene scene = userListVBox.getScene();
+            if (scene != null) {
+                scene.getRoot().lookupAll(".button").forEach(node -> {
+                    if (node instanceof Button) {
+                        Button button = (Button) node;
+                        if ("📊 Statistiques".equals(button.getText())) {
+                            button.setOnAction(e -> openStatisticsDashboard());
+                        }
+                    }
+                });
+            }
+        }
+    }
+
+    @FXML
+    public void openStatisticsDashboard() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/stat.fxml"));
+            Parent root = loader.load();
+
+            statcontroller controller = loader.getController();
+
+            Stage dashboardStage = new Stage();
+            dashboardStage.setTitle("Narrify - Statistics Dashboard");
+            dashboardStage.setScene(new Scene(root));
+            dashboardStage.setMaximized(true);
+            dashboardStage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+            showErrorAlert("Failed to open statistics dashboard: " + e.getMessage());
         }
     }
 }

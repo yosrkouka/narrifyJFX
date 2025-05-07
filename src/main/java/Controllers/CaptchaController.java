@@ -10,6 +10,9 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import models.User;
 import utils.Session;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.input.KeyCode;
+import javafx.event.ActionEvent;
 
 import java.util.Random;
 
@@ -46,7 +49,7 @@ public class CaptchaController {
     }
 
     @FXML
-    private void verifyCaptcha() {
+    private void verifyCaptcha(ActionEvent event) {
         String answer = answerField.getText().trim();
         if (answer.equals(captchaString)) {
             if (onSuccess != null) {
@@ -56,6 +59,13 @@ public class CaptchaController {
             errorLabel.setText("Incorrect text. Please try again.");
             generateNewCaptcha();
             answerField.clear();
+        }
+    }
+
+    @FXML
+    private void handleKeyPress(KeyEvent event) {
+        if (event.getCode() == KeyCode.ENTER) {
+            verifyCaptcha(null);
         }
     }
 }

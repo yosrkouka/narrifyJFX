@@ -11,14 +11,14 @@
             <Font size="24.0" />
         </font>
     </Text>
-    
+
     <Text text="Please type the text shown below:" style="-fx-font-size: 16px;" />
-    
+
     <Text fx:id="captchaText" style="-fx-font-weight: bold; -fx-font-size: 24px; -fx-fill: #b4465c;" />
-    
-    <TextField fx:id="answerField" promptText="Type the text exactly as shown" style="-fx-background-radius: 5; -fx-font-size: 16px;" />
-    
+
+    <TextField fx:id="answerField" promptText="Type the text exactly as shown" style="-fx-background-radius: 5; -fx-font-size: 16px;" onKeyPressed="#handleKeyPress" />
+
     <Button fx:id="verifyButton" onAction="#verifyCaptcha" text="Verify" style="-fx-background-color: #b4465c; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-size: 16px;" />
-    
+
     <Label fx:id="errorLabel" style="-fx-text-fill: red; -fx-font-size: 14px;" />
 </VBox> 

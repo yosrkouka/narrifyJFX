@@ -68,6 +68,10 @@
       <recent name="C:\Users\okhel\Documents\GitHub\narrifyJFX\src\main\resources" />
       <recent name="C:\Users\okhel\Downloads\3a56-main (1)\3a56-main\3a56-main\src\main\resources" />
     </key>
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="utils" />
+      <recent name="Controllers" />
+    </key>
   </component>
   <component name="RunManager">
     <configuration name="MainFx" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
@@ -131,7 +135,9 @@
       <workItem from="1744918018256" duration="15261000" />
       <workItem from="1744965416201" duration="4539000" />
       <workItem from="1745527423341" duration="18399000" />
-      <workItem from="1745960475359" duration="5584000" />
+      <workItem from="1745960475359" duration="23093000" />
+      <workItem from="1746481150979" duration="488000" />
+      <workItem from="1746578774326" duration="1570000" />
     </task>
     <servers />
   </component>
