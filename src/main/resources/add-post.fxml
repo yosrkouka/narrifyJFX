@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.demo.controllers.AddPostController"
+      spacing="10" style="-fx-padding: 20;">
+
+    <Label text="Add New Post" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <GridPane hgap="10" vgap="10">
+        <Label text="Title:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="titleField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Content:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextArea fx:id="contentArea" GridPane.columnIndex="1" GridPane.rowIndex="1" prefRowCount="5"/>
+
+        <Label text="Image Path:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <HBox spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="2">
+            <TextField fx:id="imagePathField" prefWidth="200"/>
+            <Button text="Browse..." onAction="#handleBrowse"/>
+        </HBox>
+    </GridPane>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Save" onAction="#handleSave" style="-fx-font-weight: bold; -fx-pref-width: 80;"/>
+        <Button text="Cancel" onAction="#handleCancel"/>
+    </HBox>
+
+    <Label fx:id="statusLabel" style="-fx-text-fill: red;"/>
+</VBox>

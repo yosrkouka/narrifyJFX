@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.demo.controllers.PostEditController"
+      spacing="10"
+      style="-fx-padding: 20;">
+
+    <Label text="Title:"/>
+    <TextField fx:id="titleField"/>
+
+    <Label text="Content:"/>
+    <TextArea fx:id="contentArea" prefRowCount="5" wrapText="true"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Image:"/>
+        <Label fx:id="imagePathLabel" style="-fx-text-fill: #666;"/>
+        <Button fx:id="browseButton" text="Browse..."/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button fx:id="cancelButton" text="Cancel"/>
+        <Button fx:id="saveButton" text="Save" style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+    </HBox>
+</VBox>
