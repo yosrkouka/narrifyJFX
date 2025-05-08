@@ -9,7 +9,7 @@ public class MyDb {
     private String user = "root";
 
 
-    private String password = "";
+    private String password = "yosr";
 
     private Connection conn;
     private static MyDb instance;

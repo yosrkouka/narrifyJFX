@@ -31,18 +31,18 @@ public class MainFx extends Application {
 
         // ✅ Step 2: Authenticate with MangaDex
 
-
+/*
         // ✅ Step 3: Load the main JavaFX UI
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/Home.fxml"));
         Parent root = loader.load();
         Scene sc = new Scene(root);
         primaryStage.setTitle("Narrify");
-/*
+*/
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/Login.fxml"));
         Parent root = loader.load();
         Scene sc = new Scene(root);
         primaryStage.setTitle("Show");
-*/
+
         primaryStage.setScene(sc);
         primaryStage.show();
         try {

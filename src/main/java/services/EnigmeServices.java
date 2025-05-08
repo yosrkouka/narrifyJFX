@@ -53,8 +53,8 @@ public class EnigmeServices implements Crud<Enigme> {
         } catch (SQLException ex) {
             System.out.println("Erreur suppression: " + ex.getMessage());
         }
-
         return false;
+
     }
 
 
@@ -70,7 +70,7 @@ public class EnigmeServices implements Crud<Enigme> {
                         rs.getString("reponsec"),
                         rs.getString("difficulte"),
                         rs.getInt("points"),
-                        rs.getInt("story")
+                        rs.getInt("storyid")
                 );
             }
         } catch (SQLException ex) {
@@ -89,7 +89,7 @@ public class EnigmeServices implements Crud<Enigme> {
                 Enigme e = new Enigme(
                         rs.getInt("id"),
                         rs.getString("description"),
-                        rs.getString("reponseC"),
+                        rs.getString("reponsec"),
                         rs.getString("difficulte"),
                         rs.getInt("points"),
                         rs.getInt("storyId")

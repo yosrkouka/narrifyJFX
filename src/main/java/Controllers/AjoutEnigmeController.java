@@ -101,7 +101,7 @@ public class AjoutEnigmeController {
                 reponseCField.getText(),
                 String.valueOf(difficulte),
                 points,
-                storyComboBox.getValue().getEnigme().getStoryId()
+                storyComboBox.getValue().getEnigme().getStory().getId()
             );
 
             enigmeService.create(enigme);

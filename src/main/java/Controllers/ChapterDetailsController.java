@@ -51,7 +51,7 @@ public class ChapterDetailsController {
     public void setChapter(Chapter chapter) {
         this.currentChapter = chapter;
         this.currentStory = chapter.getStory();
-        this.currentUser = new User(4, "kouka"); // For now
+        this.currentUser = new User(4, "kouka", "kouk", "yosr@kouka.tn", "yosr", "marsa", "test.png", "97874357", "testest", "admin");; // For now
         tag.setText(chapter.getTag());
         content.setText(chapter.getContent());
 
