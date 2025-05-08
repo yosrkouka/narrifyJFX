@@ -24,7 +24,7 @@ import models.User;
 import services.BookmarkService;
 import services.ChapterService;
 import services.StoryService;
-
+import utils.Session;
 import java.io.IOException;
 import java.net.URI;
 import java.sql.SQLException;
@@ -51,7 +51,8 @@ public class HomeController {
 
     @FXML
     public void initialize() {
-        User currentUser = new User(4, "kouka", "kouk", "yosr@kouka.tn", "yosr", "marsa", "test.png", "97874357", "testest", "admin");
+
+        User currentUser = Session.getCurrentUser();
 
         try {
             client = new DesktopClient(new URI("ws://localhost:8887"), this);

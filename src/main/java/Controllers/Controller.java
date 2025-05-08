@@ -1,6 +1,5 @@
 package Controllers;
 
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -12,16 +11,8 @@ import javafx.stage.Stage;
 import utils.Session;
 import utils.AuthenticatorUtil;
 import models.User;
-import com.warrenstrange.googleauth.GoogleAuthenticatorQRGenerator;
-import com.warrenstrange.googleauth.GoogleAuthenticatorKey;
-
-import com.google.zxing.WriterException;
-import com.google.zxing.qrcode.QRCodeWriter;
-import com.google.zxing.BarcodeFormat;
-import com.google.zxing.common.BitMatrix;
 
 import java.io.File;
-import java.io.IOException;
 
 public class Controller {
     @FXML
