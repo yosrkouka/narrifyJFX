@@ -57,7 +57,7 @@
     &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
     &quot;git-widget-placeholder&quot;: &quot;&lt;unknown&gt;&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/okhel/.jdks/openjdk-24&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/okhel/Documents/GitHub/narrifyJFX&quot;,
     &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
@@ -86,7 +86,6 @@
       <option name="ALTERNATIVE_JRE_PATH" value="openjdk-24" />
       <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
       <option name="MAIN_CLASS_NAME" value="org.example.MainFx" />
-      <module name="pidev3a56" />
       <option name="VM_PARAMETERS" value="--module-path &quot;C:\Users\okhel\Downloads\openjfx-24.0.1_windows-x64_bin-sdk\javafx-sdk-24.0.1\lib&quot; --add-modules javafx.controls,javafx.fxml " />
       <extension name="coverage">
         <pattern>
@@ -151,7 +150,16 @@
       <workItem from="1746591737521" duration="413000" />
       <workItem from="1746592174541" duration="769000" />
       <workItem from="1746593375259" duration="456000" />
-      <workItem from="1746593848132" duration="883000" />
+      <workItem from="1746593848132" duration="1514000" />
+      <workItem from="1746595585527" duration="134000" />
+      <workItem from="1746595726280" duration="33000" />
+      <workItem from="1746595766398" duration="10000" />
+      <workItem from="1746595790868" duration="109000" />
+      <workItem from="1746595920004" duration="135000" />
+      <workItem from="1746596069756" duration="47000" />
+      <workItem from="1746596280022" duration="119000" />
+      <workItem from="1746596410776" duration="49000" />
+      <workItem from="1746730605563" duration="147000" />
     </task>
     <servers />
   </component>
