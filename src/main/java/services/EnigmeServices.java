@@ -15,7 +15,7 @@ public class EnigmeServices implements Crud<Enigme> {
     }
     @Override
     public void create(Enigme e) {
-        String sql = "INSERT INTO enigme (description, reponsec, difficulte, points, storyid) VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO enigme (description, reponse_c, difficulte, points, story_id) VALUES (?, ?, ?, ?, ?)";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, e.getDescription());
             ps.setString(2, e.getReponseC());
@@ -30,7 +30,7 @@ public class EnigmeServices implements Crud<Enigme> {
 
     @Override
     public void update(Enigme e) {
-        String sql = "UPDATE enigme SET description=?, reponsec=?, difficulte=?, points=?, storyid=? WHERE id=?";
+        String sql = "UPDATE enigme SET description=?, reponse_c=?, difficulte=?, points=?, story_id=? WHERE id=?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, e.getDescription());
             ps.setString(2, e.getReponseC());
@@ -89,10 +89,10 @@ public class EnigmeServices implements Crud<Enigme> {
                 Enigme e = new Enigme(
                         rs.getInt("id"),
                         rs.getString("description"),
-                        rs.getString("reponsec"),
+                        rs.getString("reponse_c"),
                         rs.getString("difficulte"),
                         rs.getInt("points"),
-                        rs.getInt("storyId")
+                        rs.getInt("story_id")
                 );
                 list.add(e);
             }

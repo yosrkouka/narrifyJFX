@@ -58,6 +58,7 @@ public class StoryCardController {
 
 
     private BorderPane mainBorderPane;
+    private HomeController homeController;
 
     public void setMainBorderPane(BorderPane mainBorderPane) {
         this.mainBorderPane = mainBorderPane;

@@ -1,5 +1,6 @@
 package services;
 
+import models.Enigme;
 import models.Story;
 import utils.MyDb;
 
@@ -9,10 +10,35 @@ import java.util.List;
 import models.Chapter;
 
 public class StoryService implements Crud<Story> {
-    private Connection conn;
+    private static Connection conn;
 
     public StoryService() {
         this.conn = MyDb.getInstance().getConn();
+    }
+    public static Enigme getEnigmeByStoryId(int storyId) {
+        Enigme enigme = null;
+        String query = "SELECT * FROM enigme WHERE storyid = ?"; // Adapte au nom de ta colonne
+
+        try (PreparedStatement stmt = conn.prepareStatement(query)) {
+
+            stmt.setInt(1, storyId);
+            ResultSet rs = stmt.executeQuery();
+
+            if (rs.next()) {
+                enigme = new Enigme();
+                enigme.setId(rs.getInt("id"));
+                enigme.setReponseC(rs.getString("reponseC"));
+                enigme.setDescription(rs.getString("description"));
+                enigme.setStoryId(rs.getInt("storyid"));
+                enigme.setPoints(rs.getInt("points"));
+                enigme.setDifficulte(rs.getString("difficulte"));
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return enigme;
     }
 
     @Override

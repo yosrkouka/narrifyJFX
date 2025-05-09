@@ -39,7 +39,7 @@ public class MainFx extends Application {
         Scene sc = new Scene(root);
         primaryStage.setTitle("Narrify");
 */
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/basefront.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/Home.fxml"));
         Parent root = loader.load();
         Scene sc = new Scene(root);
         primaryStage.setTitle("Show");

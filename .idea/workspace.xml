@@ -8,7 +8,18 @@
       <change beforePath="$PROJECT_DIR$/.idea/dataSources.local.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.local.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/recompenses_pdf/liste_recompenses.pdf" beforeDir="false" afterPath="$PROJECT_DIR$/recompenses_pdf/liste_recompenses.pdf" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/Controllers/AddStoryController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/Controllers/AddStoryController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/Controllers/AjoutEnigmeController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/Controllers/AjoutEnigmeController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/Controllers/HomeController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/Controllers/HomeController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/Controllers/StoryCardController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/Controllers/StoryCardController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/Controllers/StoryDetailsController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/Controllers/StoryDetailsController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/example/MainFx.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/MainFx.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/services/EnigmeServices.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/services/EnigmeServices.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/services/RecompenseServices.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/services/RecompenseServices.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/services/StoryService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/services/StoryService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/Home.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Home.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/StoryDetails.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/StoryDetails.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/org/example/MainFx.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/org/example/MainFx.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -184,7 +195,7 @@
       <workItem from="1746596410776" duration="49000" />
       <workItem from="1746730605563" duration="147000" />
       <workItem from="1746742918118" duration="6585000" />
-      <workItem from="1746761333664" duration="1731000" />
+      <workItem from="1746761333664" duration="7489000" />
     </task>
     <servers />
   </component>

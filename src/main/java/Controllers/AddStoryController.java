@@ -135,7 +135,6 @@ public class AddStoryController {
         if (!valid) return; // Stop if there are errors
 
         // 4. Create the Story object
-
         story.setTitle(title);
         story.setAuthor(author);
         story.setDescription(description);
@@ -149,32 +148,10 @@ public class AddStoryController {
         }
 
         // 6. Save the story to the database
-
-    @FXML
-    void setActive(MouseEvent event) {
-
-    }
-
-    @FXML
-    void createStory(ActionEvent event) {
-        if (genreCombo.getItems().isEmpty()) {
-            genreCombo.getItems().addAll("Fantasy", "Sci-Fi", "Mystery", "Romance");
-        }
-        if (statusCombo.getItems().isEmpty()) {
-            statusCombo.getItems().addAll("Finished", "Unfinished");
-        }
-
-        String title = titleField.getText();
-        Story story = getStory(title);
-
-        // Optional: set the logged-in user
-        // story.setCreator(Session.getCurrentUser());
-
         StoryService storyService = new StoryService();
 
         try {
             if (storyToEdit != null) {
-
                 story.setId(storyToEdit.getId());
                 storyService.update(story);
                 showToast("Histoire mise à jour avec succès !");
@@ -244,23 +221,8 @@ public class AddStoryController {
                 e.printStackTrace();
                 showToast("Erreur lors de l'enregistrement de l'image.");
             }
-
-                // EDIT mode
-                story.setId(storyToEdit.getId()); // keep the same ID
-                storyService.update(story);
-                System.out.println("Story updated successfully!");
-            } else {
-                // CREATE mode
-                storyService.create(story);
-                System.out.println("Story added successfully!");
-            }
-            // Optionally redirect or refresh UI
-        } catch (SQLException e) {
-            e.printStackTrace();
-
         }
     }
-
 
     private void showToast(String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
@@ -268,16 +230,15 @@ public class AddStoryController {
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.show();
+    }
 
     private Story getStory(String title) {
         String author = authorField.getText();
         String description = descriptionField.getText();
-        String coverPhoto = authorField1.getText(); // Rename this to coverPhotoField!
-        String genre = (String) genreCombo.getValue();
-        String status = (String) statusCombo.getValue();
+        String coverPhoto = authorField.getText(); // Rename this to coverPhotoField!
+        String genre = genreCombo.getValue();
+        String status = statusCombo.getValue();
         Date publishDate = new Date(); // System date
-
-        // Optional: input validation here
 
         Story story = new Story();
         story.setTitle(title);
@@ -288,7 +249,6 @@ public class AddStoryController {
         story.setStatus(status);
         story.setPublishDate(publishDate);
         return story;
-
     }
 
     public void setStoryToEdit(Story currentStory) {
@@ -301,6 +261,4 @@ public class AddStoryController {
         genreCombo.setValue(currentStory.getGenre());
         statusCombo.setValue(currentStory.getStatus());
     }
-
-
 }

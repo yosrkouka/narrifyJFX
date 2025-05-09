@@ -74,11 +74,11 @@ public class RecompenseServices implements Crud<Recompense> {
             ResultSet rs = checkPs.executeQuery();
             if (rs.next() && rs.getInt(1) == 0) {
                 System.out.println("La récompense avec l'ID " + id + " n'existe pas.");
-                return; // On arrête ici si la récompense n'existe pas
+                return false; // On arrête ici si la récompense n'existe pas
             }
         } catch (SQLException ex) {
             System.out.println("Erreur lors de la vérification de l'existence: " + ex.getMessage());
-            return;
+            return false;
         }
 
         // Procéder à la suppression
@@ -90,7 +90,7 @@ public class RecompenseServices implements Crud<Recompense> {
         } catch (SQLException ex) {
             System.out.println("Erreur lors de la suppression: " + ex.getMessage());
         }
-        return false;
+        return true;
     }
 
 

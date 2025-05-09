@@ -11,9 +11,11 @@ import models.Enigme;
 import models.Story;
 import services.EnigmeServices;
 import services.StoryService;
+import javafx.util.StringConverter;
 
-import java.io.IOException;
-import java.sql.SQLException;
+import java.io.*;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.List;
 
 public class AjoutEnigmeController {
@@ -54,30 +56,62 @@ public class AjoutEnigmeController {
     private EnigmeServices enigmeService;
     private StoryService storyService;
 
+    private static final String OPENROUTER_API_KEY = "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";
+    private static final String OPENROUTER_API_URL = "https://openrouter.ai/api/v1/chat/completions";
+
     @FXML
-    public void initialize() throws SQLException {
-        enigmeService = new EnigmeServices();
-        storyService = new StoryService();
-        
-        // Initialiser la liste des difficultés (1 à 5)
-        for (int i = 1; i <= 5; i++) {
-            difficulteComboBox.getItems().add(i);
-        }
-        
-        // Initialiser la liste des histoires
-        List<Story> stories = storyService.getAll();
-        storyComboBox.getItems().addAll(stories);
-        
-        // Configurer l'affichage des histoires dans le ComboBox pour ne montrer que l'ID
-        storyComboBox.setCellFactory(param -> new ListCell<Story>() {
-            @Override
-            protected void updateItem(Story item, boolean empty) {
-                super.updateItem(item, empty);
-                if (empty || item == null) {
-                    setText(null);
-                } else {
-                    setText("ID: " + item.getId());
+    public void initialize() {
+        try {
+            enigmeService = new EnigmeServices();
+            storyService = new StoryService();
+
+            // Charger les niveaux de difficulté (1 à 5)
+            for (int i = 1; i <= 5; i++) {
+                difficulteComboBox.getItems().add(i);
+            }
+
+            // Charger les histoires
+            List<Story> stories = storyService.getAll();
+            storyComboBox.getItems().addAll(stories);
+
+            // Set StringConverter to display storyId in the ComboBox
+            storyComboBox.setConverter(new StringConverter<Story>() {
+                @Override
+                public String toString(Story story) {
+                    return story != null ? String.valueOf(story.getId()) : "";
                 }
+
+                @Override
+                public Story fromString(String string) {
+                    // Not needed for selection, but required by StringConverter
+                    return storyComboBox.getItems().stream()
+                            .filter(story -> String.valueOf(story.getId()).equals(string))
+                            .findFirst()
+                            .orElse(null);
+                }
+            });
+
+        } catch (Exception e) {
+            showAlert("Erreur", "Erreur lors de l'initialisation : " + e.getMessage());
+        }
+    }
+
+    // Méthode pour appeler l'API et générer une énigme
+    @FXML
+    void generateEnigmaFromApi(ActionEvent event) {
+        try {
+            // Créer la requête HTTP
+            URL url = new URL(OPENROUTER_API_URL);
+            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+            conn.setRequestMethod("POST");
+            conn.setRequestProperty("Content-Type", "application/json");
+            conn.setRequestProperty("Authorization", "Bearer " + OPENROUTER_API_KEY);
+            conn.setDoOutput(true);
+
+            String requestBody = "{ \"prompt\": \"Générer une énigme de difficulté moyenne avec une réponse et un sujet aléatoires\", \"max_tokens\": 150 }";
+            try (OutputStream os = conn.getOutputStream()) {
+                byte[] input = requestBody.getBytes("utf-8");
+                os.write(input, 0, input.length);
             }
 
             // Récupérer la réponse de l'API

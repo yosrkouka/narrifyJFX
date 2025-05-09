@@ -3,42 +3,31 @@ package Controllers;
 import Controllers.APIs.MangaDexAuth;
 import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import javafx.util.Duration;
+import models.Enigme;
+import org.kordamp.ikonli.javafx.FontIcon;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.control.*;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
-import javafx.stage.Modality;
-import javafx.stage.Stage;
-import javafx.util.Duration;
 import models.Chapter;
 import models.Story;
-import org.kordamp.ikonli.javafx.FontIcon;
 import services.ChapterService;
 import services.StoryService;
 
 import java.io.IOException;
 import java.net.URL;
-import models.Chapter;
-import models.Enigme;
-import models.Story;
-import services.ChapterService;
-import javafx.scene.control.TextField;
-import services.StoryService;
-
-import java.awt.*;
-import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
 
@@ -49,46 +38,35 @@ public class StoryDetailsController {
     @FXML private Text description;
     @FXML private Button readbtn;
     @FXML private Label title;
-    @FXML private Button solveEnigmaButton;
-    @FXML private Button dislikebtn;
-    @FXML private Button likebtn;
-    @FXML
-    private Button solveEnigmaButton;
-
-    @FXML
-    private TextField answerField;
-    @FXML
-    private Button submitAnswerButton;
-
-    @FXML
-    private Label resultatLabel;
-
-
 
     private Story currentStory;
     private final ChapterService chapterService = new ChapterService();
     private BorderPane mainBorderPane;
+    @FXML
+    private Button dislikebtn;
 
+    @FXML
+    private Button likebtn;
     private boolean liked = false;
     private boolean disliked = false;
+    @FXML
+    private Button solveEnigmaButton;
+    HomeController homeController;
 
     @FXML
     public void initialize() {
-        FontIcon likeIcon = new FontIcon("far-heart");
-        likeIcon.setIconSize(18);
-        likeIcon.setIconColor(javafx.scene.paint.Color.GREY);
-        likebtn.setGraphic(likeIcon);
 
+        FontIcon icon = new FontIcon("far-heart"); // fas = FontAwesome Solid
+        icon.setIconSize(18);
+        icon.setIconColor(javafx.scene.paint.Color.GREY);
+        likebtn.setGraphic(icon);
         FontIcon dislikeIcon = new FontIcon("fas-thumbs-down");
         dislikeIcon.setIconSize(18);
         dislikeIcon.setIconColor(javafx.scene.paint.Color.GREY);
         dislikebtn.setGraphic(dislikeIcon);
-    private HomeController homeController;
-
-    public void setHomeController(HomeController homeController) {
-        this.homeController = homeController;
+        showRatingPopupAfterDelay(likebtn.getScene());
+        // optional: to show icon and text together
     }
-
     public void setMainBorderPane(BorderPane mainBorderPane) {
         this.mainBorderPane = mainBorderPane;
     }
@@ -101,46 +79,56 @@ public class StoryDetailsController {
 
         try {
             String coverPath = story.getCoverPhoto();
+
             if (coverPath == null || coverPath.isEmpty()) {
                 coverPath = "/images/default_cover.png";
                 coverPhoto.setImage(new Image(getClass().getResource(coverPath).toExternalForm()));
             } else if (coverPath.startsWith("http")) {
+                // Lien externe (API)
                 coverPhoto.setImage(new Image(coverPath));
             } else {
+                // Image locale
                 String localPath = "/images/" + coverPath;
                 URL imageUrl = getClass().getResource(localPath);
                 if (imageUrl != null) {
                     coverPhoto.setImage(new Image(imageUrl.toExternalForm()));
                 } else {
+                    System.out.println("Image locale introuvable: " + localPath);
                     coverPhoto.setImage(new Image(getClass().getResource("/images/default_cover.png").toExternalForm()));
                 }
             }
+
         } catch (Exception e) {
-            System.err.println("Erreur image: " + e.getMessage());
+            System.err.println("Erreur lors du chargement de l'image: " + e.getMessage());
             coverPhoto.setImage(new Image(getClass().getResource("/images/default_cover.png").toExternalForm()));
         }
 
         loadChapters(story);
-        showRatingPopupAfterDelay(readbtn.getScene());
+
     }
+
 
     private void loadChapters(Story story) {
         chapterContainer.getChildren().clear();
         List<Chapter> chapters = chapterService.getChaptersByStory(story);
+
         MangaDexAuth service = new MangaDexAuth();
         chapters.addAll(service.fetchChapters(story.getOnlineId()));
         chapters.forEach(this::addChapterCard);
     }
 
+
     public void addChapterCard(Chapter chapter) {
         HBox chapterBox = new HBox(10);
         chapterBox.setAlignment(Pos.CENTER_LEFT);
-        chapterBox.setPrefSize(700, 60);
+        chapterBox.setPrefHeight(60);
+        chapterBox.setPrefWidth(700);
         chapterBox.setStyle("-fx-background-color: #f0f0f0; -fx-border-color: #cccccc; -fx-border-radius: 10; -fx-background-radius: 10;");
         chapterBox.setPadding(new Insets(10, 15, 10, 15));
 
         ImageView icon = new ImageView(new Image(getClass().getResourceAsStream("/icons/book.png")));
-        icon.resize(30, 30);
+        icon.setFitHeight(30);
+        icon.setFitWidth(30);
 
         Label label = new Label(chapter.getTag());
         label.setStyle("-fx-font-size: 16px; -fx-font-family: 'Century';");
@@ -149,14 +137,22 @@ public class StoryDetailsController {
         readBtn.setStyle("-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 5;");
         readBtn.setOnAction(event -> System.out.println("Reading chapter: " + chapter.getTag()));
 
+        // Edit button
         Button editBtn = new Button();
         editBtn.setStyle("-fx-background-color: transparent;");
-        editBtn.setGraphic(new ImageView(new Image(getClass().getResourceAsStream("/icons/edit.png"), 20, 20, true, true)));
+        ImageView editIcon = new ImageView(new Image(getClass().getResourceAsStream("/icons/edit.png")));
+        editIcon.setFitHeight(20);
+        editIcon.setFitWidth(20);
+        editBtn.setGraphic(editIcon);
         editBtn.setOnAction(event -> editChapter(chapter));
 
+        // Delete button
         Button deleteBtn = new Button();
         deleteBtn.setStyle("-fx-background-color: transparent;");
-        deleteBtn.setGraphic(new ImageView(new Image(getClass().getResourceAsStream("/icons/delete.png"), 20, 20, true, true)));
+        ImageView deleteIcon = new ImageView(new Image(getClass().getResourceAsStream("/icons/delete.png")));
+        deleteIcon.setFitHeight(20);
+        deleteIcon.setFitWidth(20);
+        deleteBtn.setGraphic(deleteIcon);
         deleteBtn.setOnAction(event -> deleteChapter(chapter, chapterBox));
 
         HBox buttonBox = new HBox(10, editBtn, deleteBtn);
@@ -165,46 +161,48 @@ public class StoryDetailsController {
         chapterBox.getChildren().addAll(icon, label, readBtn, buttonBox);
         chapterContainer.getChildren().add(chapterBox);
         chapterBox.setOnMouseClicked(event -> openChapterDetails(chapter));
+
     }
 
     private void openChapterDetails(Chapter chapter) {
         try {
             FXMLLoader loader;
-            Parent content;
+            Parent chapterDetailsContent;
             ChapterDetailsController controller;
-
-            if (chapter.getOnlineId() == null) {
+            if (chapter.getOnlineId()==null){
                 loader = new FXMLLoader(getClass().getResource("/chapterDetails.fxml"));
-                content = loader.load();
+                chapterDetailsContent = loader.load();
                 controller = loader.getController();
                 controller.setChapter(chapter);
-            } else {
+            }else{
                 loader = new FXMLLoader(getClass().getResource("/onlineChapterDetails.fxml"));
-                content = loader.load();
+                chapterDetailsContent = loader.load();
                 controller = loader.getController();
-                controller.setOnlineChapter(chapter);
-            }
+                controller.setOnlineChapter(chapter);}
 
-            mainBorderPane.setCenter(content);
+            mainBorderPane.setCenter(chapterDetailsContent);
 
         } catch (IOException e) {
-            System.err.println("Erreur chargement chapitre : " + e.getMessage());
+            System.err.println("Erreur lors du chargement du détail du chapitre : " + e.getMessage());
+            e.printStackTrace();
         }
     }
+
 
     private void editChapter(Chapter chapter) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/AddChapter.fxml"));
-            Parent content = loader.load();
+            Parent addChapterContent = loader.load();
 
             AddChapterController controller = loader.getController();
-            controller.setMainBorderPane(mainBorderPane);
-            controller.setChapterToEdit(chapter);
+            controller.setMainBorderPane(mainBorderPane); // Si nécessaire
+            controller.setChapterToEdit(chapter); // Passe le chapitre existant
 
-            mainBorderPane.setCenter(content);
+            mainBorderPane.setCenter(addChapterContent);
 
         } catch (IOException e) {
-            System.err.println("Erreur chargement éditeur : " + e.getMessage());
+            System.err.println("Erreur lors du chargement de l'éditeur de chapitre : " + e.getMessage());
+            e.printStackTrace();
         }
     }
 
@@ -214,10 +212,135 @@ public class StoryDetailsController {
             chapterService.delete(chapter);
             chapterContainer.getChildren().remove(chapterBox);
         } catch (SQLException e) {
-            System.err.println("Erreur suppression chapitre : " + e.getMessage());
+            System.err.println("Erreur lors de la suppression du chapitre : " + e.getMessage());
+            e.printStackTrace();
         }
     }
 
+    @FXML
+    void handleLikes(ActionEvent event) {
+        FontIcon likeIcon = (FontIcon) likebtn.getGraphic();
+        FontIcon dislikeIcon = (FontIcon) dislikebtn.getGraphic();
+
+        if (!liked && !disliked) {
+            // First time liking
+            liked = true;
+            likeIcon.setIconLiteral("fas-heart");
+            likeIcon.setIconColor(javafx.scene.paint.Color.RED);
+            currentStory.setLikes(currentStory.getLikes() + 1);
+            System.out.println("Liked! Total likes: " + currentStory.getLikes());
+
+        } else if (disliked) {
+            // Change from dislike to like
+            disliked = false;
+            liked = true;
+
+            currentStory.setDislikes(currentStory.getDislikes() - 1);
+            currentStory.setLikes(currentStory.getLikes() + 1);
+
+            dislikeIcon.setIconColor(javafx.scene.paint.Color.GREY);
+            likeIcon.setIconLiteral("fas-heart");
+            likeIcon.setIconColor(javafx.scene.paint.Color.RED);
+            System.out.println("Changed mind to like. Likes: " + currentStory.getLikes() + ", Dislikes: " + currentStory.getDislikes());
+
+        } else if (liked) {
+            // Undo like
+            liked = false;
+            currentStory.setLikes(currentStory.getLikes() - 1);
+            likeIcon.setIconLiteral("far-heart");
+            likeIcon.setIconColor(javafx.scene.paint.Color.GREY);
+            System.out.println("Removed like. Total likes: " + currentStory.getLikes());
+        }
+    }
+
+    @FXML
+    void handleDislikes(ActionEvent event) {
+        FontIcon likeIcon = (FontIcon) likebtn.getGraphic();
+        FontIcon dislikeIcon = (FontIcon) dislikebtn.getGraphic();
+
+        if (!disliked && !liked) {
+            // First time disliking
+            disliked = true;
+            dislikeIcon.setIconColor(javafx.scene.paint.Color.DODGERBLUE);
+            currentStory.setDislikes(currentStory.getDislikes() + 1);
+            System.out.println("Disliked! Total dislikes: " + currentStory.getDislikes());
+
+        } else if (liked) {
+            // Change from like to dislike
+            liked = false;
+            disliked = true;
+
+            currentStory.setLikes(currentStory.getLikes() - 1);
+            currentStory.setDislikes(currentStory.getDislikes() + 1);
+
+            likeIcon.setIconLiteral("far-heart");
+            likeIcon.setIconColor(javafx.scene.paint.Color.GREY);
+            dislikeIcon.setIconColor(javafx.scene.paint.Color.DODGERBLUE);
+
+            System.out.println("Changed mind to dislike. Likes: " + currentStory.getLikes() + ", Dislikes: " + currentStory.getDislikes());
+
+        } else if (disliked) {
+            // Undo dislike
+            disliked = false;
+            currentStory.setDislikes(currentStory.getDislikes() - 1);
+            dislikeIcon.setIconColor(javafx.scene.paint.Color.GREY);
+            System.out.println("Removed dislike. Total dislikes: " + currentStory.getDislikes());
+        }
+    }
+    public void showRatingPopupAfterDelay(Scene scene) {
+        PauseTransition delay = new PauseTransition(Duration.seconds(3));
+        delay.setOnFinished(event -> showRatingPopup());
+        delay.play();
+    }
+
+    private void showRatingPopup() {
+        Alert alert = new Alert(Alert.AlertType.NONE);
+        alert.setTitle("Rate this Story");
+        alert.setHeaderText("Did you enjoy the story?");
+
+        HBox starsBox = new HBox(10);
+        for (int i = 1; i <= 5; i++) {
+            final int rating = i;
+            ImageView star = new ImageView(new Image(getClass().getResourceAsStream("/icons/star_empty.png")));
+            star.setFitHeight(30);
+            star.setFitWidth(30);
+            star.setOnMouseEntered(e -> highlightStars(starsBox, rating));
+            star.setOnMouseClicked(e -> {
+                System.out.println("You rated: " + rating + " stars.");
+                try {
+                    setRating(currentStory,rating,8);
+                } catch (SQLException ex) {
+                    throw new RuntimeException(ex);
+                }
+                // 👉 Save rating to database here
+                alert.close();
+            });
+
+            starsBox.getChildren().add(star);
+        }
+
+
+        alert.getDialogPane().setContent(starsBox);
+        alert.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
+        alert.show();
+    }
+
+    private void setRating(Story currentStory, int rating, int i) throws SQLException {
+        StoryService storyService = new StoryService();
+        storyService.setRating(currentStory,rating,i);
+    }
+
+    private void highlightStars(HBox starsBox, int upTo) {
+        for (int i = 0; i < starsBox.getChildren().size(); i++) {
+            ImageView star = (ImageView) starsBox.getChildren().get(i);
+            String path = (i < upTo) ? "/icons/star_filled.png" : "/icons/star_empty.png";
+            star.setImage(new Image(getClass().getResourceAsStream(path)));
+        }
+    }
+
+
+    public void setHomeController(HomeController homeController) {
+    }
     @FXML
     private void handleSolveEnigmaButton(ActionEvent event) {
         try {
@@ -261,108 +384,6 @@ public class StoryDetailsController {
             stage.showAndWait();
 
         } catch (IOException e) {
-            System.err.println("Erreur lors de la résolution d'énigme : " + e.getMessage());
+            e.printStackTrace();
         }
-    }
-
-    @FXML
-    void handleLikes(ActionEvent event) {
-        FontIcon likeIcon = (FontIcon) likebtn.getGraphic();
-        FontIcon dislikeIcon = (FontIcon) dislikebtn.getGraphic();
-
-        if (!liked && !disliked) {
-            liked = true;
-            likeIcon.setIconLiteral("fas-heart");
-            likeIcon.setIconColor(javafx.scene.paint.Color.RED);
-            currentStory.setLikes(currentStory.getLikes() + 1);
-
-        } else if (disliked) {
-            disliked = false;
-            liked = true;
-            currentStory.setDislikes(currentStory.getDislikes() - 1);
-            currentStory.setLikes(currentStory.getLikes() + 1);
-            dislikeIcon.setIconColor(javafx.scene.paint.Color.GREY);
-            likeIcon.setIconLiteral("fas-heart");
-            likeIcon.setIconColor(javafx.scene.paint.Color.RED);
-
-        } else if (liked) {
-            liked = false;
-            currentStory.setLikes(currentStory.getLikes() - 1);
-            likeIcon.setIconLiteral("far-heart");
-            likeIcon.setIconColor(javafx.scene.paint.Color.GREY);
-        }
-    }
-
-    @FXML
-    void handleDislikes(ActionEvent event) {
-        FontIcon likeIcon = (FontIcon) likebtn.getGraphic();
-        FontIcon dislikeIcon = (FontIcon) dislikebtn.getGraphic();
-
-        if (!disliked && !liked) {
-            disliked = true;
-            dislikeIcon.setIconColor(javafx.scene.paint.Color.DODGERBLUE);
-            currentStory.setDislikes(currentStory.getDislikes() + 1);
-
-        } else if (liked) {
-            liked = false;
-            disliked = true;
-            currentStory.setLikes(currentStory.getLikes() - 1);
-            currentStory.setDislikes(currentStory.getDislikes() + 1);
-            likeIcon.setIconLiteral("far-heart");
-            likeIcon.setIconColor(javafx.scene.paint.Color.GREY);
-            dislikeIcon.setIconColor(javafx.scene.paint.Color.DODGERBLUE);
-
-        } else if (disliked) {
-            disliked = false;
-            currentStory.setDislikes(currentStory.getDislikes() - 1);
-            dislikeIcon.setIconColor(javafx.scene.paint.Color.GREY);
-        }
-    }
-
-    public void showRatingPopupAfterDelay(Scene scene) {
-        PauseTransition delay = new PauseTransition(Duration.seconds(3));
-        delay.setOnFinished(event -> showRatingPopup());
-        delay.play();
-    }
-
-    private void showRatingPopup() {
-        Alert alert = new Alert(Alert.AlertType.NONE);
-        alert.setTitle("Rate this Story");
-        alert.setHeaderText("Did you enjoy the story?");
-
-        HBox starsBox = new HBox(10);
-        for (int i = 1; i <= 5; i++) {
-            final int rating = i;
-            ImageView star = new ImageView(new Image(getClass().getResourceAsStream("/icons/star_empty.png")));
-            star.setFitHeight(30);
-            star.setFitWidth(30);
-            star.setOnMouseEntered(e -> highlightStars(starsBox, rating));
-            star.setOnMouseClicked(e -> {
-                try {
-                    setRating(currentStory, rating, 8);
-                } catch (SQLException ex) {
-                    ex.printStackTrace();
-                }
-                alert.close();
-            });
-            starsBox.getChildren().add(star);
-        }
-
-        alert.getDialogPane().setContent(starsBox);
-        alert.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
-        alert.show();
-    }
-
-    private void setRating(Story story, int rating, int userId) throws SQLException {
-        StoryService storyService = new StoryService();
-        storyService.setRating(story, rating, userId);
-    }
-
-    private void highlightStars(HBox starsBox, int upTo) {
-        for (int i = 0; i < starsBox.getChildren().size(); i++) {
-            ImageView star = (ImageView) starsBox.getChildren().get(i);
-            String path = (i < upTo) ? "/icons/star_filled.png" : "/icons/star_empty.png";
-            star.setImage(new Image(getClass().getResourceAsStream(path)));
-        }
-    }
-}
+}}
