@@ -5,7 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6e5584cc-4607-4ff8-b5f7-9de8bf2c8ab7" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/jarRepositories.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources.local.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.local.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/example/MainFx.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/MainFx.java" afterDir="false" />
@@ -184,7 +184,7 @@
       <workItem from="1746596410776" duration="49000" />
       <workItem from="1746730605563" duration="147000" />
       <workItem from="1746742918118" duration="6585000" />
-      <workItem from="1746761333664" duration="256000" />
+      <workItem from="1746761333664" duration="1731000" />
     </task>
     <servers />
   </component>
