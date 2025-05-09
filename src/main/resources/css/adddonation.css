@@ -1,0 +1,468 @@
+/* General styles */
+.root {
+    -fx-background-color: linear-gradient(to bottom, #1a2a3a, #2c3e50);
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Title style */
+.title-label {
+    -fx-text-fill: #ecf0f1;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 15 0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.4), 4, 0, 0, 2);
+}
+
+/* Form field styles */
+.text-field, .text-area, .combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #ced4da;
+    -fx-border-radius: 5;
+    -fx-padding: 8;
+}
+
+.text-field:focused, .text-area:focused, .combo-box:focused {
+    -fx-border-color: #80bdff;
+    -fx-effect: dropshadow(gaussian, rgba(0,123,255,0.25), 4, 0, 0, 0);
+}
+
+.text-field.error, .text-area.error, .combo-box.error {
+    -fx-border-color: #e74c3c;
+    -fx-border-width: 2;
+}
+
+/* Combo box styling */
+.combo-box .arrow-button {
+    -fx-background-color: #3498db;
+    -fx-background-radius: 0 6 6 0;
+}
+
+.combo-box .arrow {
+    -fx-background-color: white;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #495057;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: white;
+    -fx-border-color: #ced4da;
+    -fx-border-radius: 5;
+}
+
+.combo-box-popup .list-view .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 8 15;
+}
+
+.combo-box-popup .list-view .list-cell:hover {
+    -fx-background-color: #f8f9fa;
+}
+
+/* Error message styling */
+.error-label {
+    -fx-text-fill: #dc3545;
+    -fx-font-size: 12px;
+}
+
+/* Button styles */
+.button {
+    -fx-background-radius: 6;
+    -fx-padding: 10 20;
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 4, 0, 0, 2);
+    -fx-transition: -fx-background-color 0.3s;
+}
+
+.submit-button {
+    -fx-background-color: #28a745;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+
+.submit-button:hover {
+    -fx-background-color: #218838;
+}
+
+.cancel-button {
+    -fx-background-color: #6c757d;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+
+.cancel-button:hover {
+    -fx-background-color: #5a6268;
+}
+
+.submit-button:disabled {
+    -fx-background-color: #bdc3c7;
+    -fx-text-fill: #7f8c8d;
+    -fx-opacity: 0.7;
+    -fx-effect: none;
+}
+
+/* Status message */
+.status-message {
+    -fx-font-size: 14px;
+    -fx-padding: 10;
+    -fx-alignment: center;
+}
+
+.status-message.success {
+    -fx-text-fill: #2ecc71;
+    -fx-background-color: rgba(46, 204, 113, 0.1);
+    -fx-border-color: #2ecc71;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+}
+
+.status-message.error {
+    -fx-text-fill: #e74c3c;
+    -fx-background-color: rgba(231, 76, 60, 0.1);
+    -fx-border-color: #e74c3c;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+}
+
+.fixed-value-label {
+    -fx-text-fill: #ecf0f1;
+    -fx-font-size: 14px;
+    -fx-background-color: rgba(52, 152, 219, 0.2);
+    -fx-background-radius: 6;
+    -fx-padding: 10 15;
+    -fx-border-color: #3498db;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 3, 0, 0, 1);
+}
+
+.donation-form {
+    -fx-background-color: white;
+    -fx-padding: 30;
+}
+
+.form-title {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-fill: #2c3e50;
+}
+
+.form-subtitle {
+    -fx-font-size: 16px;
+    -fx-fill: #6c757d;
+    -fx-padding: 5 0 0 0;
+}
+
+.section-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.payment-section {
+    -fx-background-color: #f7fafc;
+    -fx-padding: 25;
+    -fx-background-radius: 12;
+    -fx-border-color: #e9ecef;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 10, 0, 0, 4);
+    -fx-spacing: 20;
+}
+
+.payment-section .section-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a1f36;
+}
+
+.text-area .content {
+    -fx-background-color: white;
+}
+
+/* Payment field specific styles */
+#cardNumberField {
+    -fx-font-family: monospace;
+    -fx-font-size: 16px;
+}
+
+#expiryField, #cvcField {
+    -fx-font-family: monospace;
+    -fx-font-size: 16px;
+}
+
+/* Disabled state */
+.text-field:disabled, .text-area:disabled, .combo-box:disabled {
+    -fx-opacity: 0.7;
+    -fx-background-color: #e9ecef;
+}
+
+/* Main Container */
+.main-container {
+    -fx-background-color: #f8fafc;
+    -fx-padding: 30;
+    -fx-spacing: 25;
+}
+
+/* Header Section */
+.header-section {
+    -fx-padding: 0 0 30 0;
+    -fx-border-color: transparent transparent #e9ecef transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.form-title {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-fill: #2c3e50;
+}
+
+.form-subtitle {
+    -fx-font-size: 16px;
+    -fx-fill: #6c757d;
+    -fx-padding: 5 0 0 0;
+}
+
+/* Form Groups */
+.form-group {
+    -fx-spacing: 8;
+}
+
+.field-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #1a1f36;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 5 0;
+}
+
+/* Card Fields */
+.card-field {
+    -fx-background-color: white;
+    -fx-border-color: #e9ecef;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 12;
+    -fx-font-size: 16px;
+    -fx-min-height: 45px;
+    -fx-pref-height: 45px;
+}
+
+.card-field:focused {
+    -fx-border-color: #635bff;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(99,91,255,0.1), 8, 0, 0, 2);
+}
+
+.amount-field {
+    -fx-font-size: 24px;
+    -fx-padding: 15;
+    -fx-background-color: white;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.amount-field:focused {
+    -fx-border-color: #635bff;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(99,91,255,0.2), 4, 0, 0, 0);
+}
+
+/* Buttons */
+.button-container {
+    -fx-padding: 20 0 0 0;
+}
+
+.submit-button {
+    -fx-background-color: #635bff;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-min-height: 45px;
+    -fx-pref-height: 45px;
+    -fx-font-size: 16px;
+    -fx-padding: 12 30;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(99,91,255,0.2), 8, 0, 0, 2);
+}
+
+.submit-button:hover {
+    -fx-background-color: #5851e5;
+}
+
+.submit-button:pressed {
+    -fx-background-color: #4f48c4;
+}
+
+.submit-button:disabled {
+    -fx-background-color: #e2e8f0;
+    -fx-text-fill: #697386;
+    -fx-opacity: 0.7;
+}
+
+.cancel-button {
+    -fx-background-color: #f7fafc;
+    -fx-text-fill: #1a1f36;
+    -fx-border-color: #e9ecef;
+    -fx-border-width: 1;
+    -fx-min-height: 45px;
+    -fx-pref-height: 45px;
+    -fx-font-size: 16px;
+    -fx-padding: 12 30;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-cursor: hand;
+}
+
+.cancel-button:hover {
+    -fx-background-color: #e9ecef;
+}
+
+/* Error Messages */
+.error-label {
+    -fx-text-fill: #dc3545;
+    -fx-font-size: 13px;
+    -fx-padding: 4 0 0 0;
+}
+
+/* Status Message */
+.status-message {
+    -fx-font-size: 14px;
+    -fx-padding: 12;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+}
+
+.status-message.success {
+    -fx-text-fill: #0a2540;
+    -fx-background-color: #cbf4c9;
+    -fx-border-color: #0a2540;
+}
+
+.status-message.error {
+    -fx-text-fill: #dc3545;
+    -fx-background-color: #ffe5e8;
+    -fx-border-color: #dc3545;
+}
+
+/* Text Area */
+.text-area {
+    -fx-background-color: white;
+    -fx-border-color: #e9ecef;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-font-size: 14px;
+}
+
+.text-area:focused {
+    -fx-border-color: #635bff;
+    -fx-border-width: 2;
+}
+
+.text-area .content {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+}
+
+/* ComboBox */
+.combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #ced4da;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+}
+
+.combo-box:focused {
+    -fx-border-color: #635bff;
+    -fx-border-width: 2;
+}
+
+.combo-box .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.combo-box .arrow {
+    -fx-background-color: #635bff;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #1a1f36;
+    -fx-font-size: 14px;
+    -fx-padding: 8 12;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: white;
+    -fx-border-color: #e9ecef;
+    -fx-border-radius: 6;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 4);
+}
+
+.combo-box-popup .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 12 15;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #f7fafc;
+}
+
+/* ScrollPane Styling */
+.form-scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.form-scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.form-scroll-pane > .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-padding: 0 0 0 1;
+}
+
+.form-scroll-pane > .scroll-bar:vertical > .track {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-radius: 0;
+}
+
+.form-scroll-pane > .scroll-bar:vertical > .thumb {
+    -fx-background-color: #e9ecef;
+    -fx-background-radius: 4;
+}
+
+.form-scroll-pane > .scroll-bar:vertical > .thumb:hover {
+    -fx-background-color: #ced4da;
+}
+
+.form-scroll-pane > .scroll-bar:vertical > .thumb:pressed {
+    -fx-background-color: #adb5bd;
+}
+
+.form-scroll-pane > .scroll-bar > .increment-button,
+.form-scroll-pane > .scroll-bar > .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 4;
+}
+
+.form-scroll-pane > .scroll-bar > .increment-button > .increment-arrow,
+.form-scroll-pane > .scroll-bar > .decrement-button > .decrement-arrow {
+    -fx-background-color: #adb5bd;
+}
+

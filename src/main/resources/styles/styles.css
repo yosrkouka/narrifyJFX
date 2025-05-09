@@ -1,0 +1,103 @@
+.progress-bar {
+    -fx-accent: #4CAF50;
+}
+
+.progress-bar > .track {
+    -fx-control-inner-background: #E0E0E0;
+}
+
+.progress-bar > .bar {
+    -fx-background-radius: 0;
+    -fx-padding: 1px;
+    -fx-background-insets: 0;
+}
+
+.backoffice-button {
+    -fx-background-color: #e94560;
+    -fx-text-fill: white;
+}
+
+.backoffice-button:hover {
+    -fx-background-color: derive(#e94560, 10%);
+}
+
+.backoffice-button.active {
+    -fx-background-color: derive(#e94560, -10%);
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 5, 0, 0, 0);
+}
+
+/* ScrollPane styles */
+.transparent-scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+.transparent-scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* Form styles */
+.form-label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+}
+
+.error-label {
+    -fx-text-fill: #e74c3c;
+    -fx-font-size: 12px;
+}
+
+TextField, TextArea, ComboBox, DatePicker, Spinner {
+    -fx-pref-height: 35px;
+    -fx-background-radius: 4px;
+    -fx-border-radius: 4px;
+    -fx-border-color: #ddd;
+    -fx-border-width: 1px;
+}
+
+TextField:focused, TextArea:focused, ComboBox:focused, DatePicker:focused, Spinner:focused {
+    -fx-border-color: #4CAF50;
+    -fx-border-width: 2px;
+}
+
+TextArea {
+    -fx-pref-height: 100px;
+}
+
+Button {
+    -fx-background-color: #4CAF50;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-min-width: 100px;
+    -fx-min-height: 35px;
+    -fx-background-radius: 4px;
+}
+
+Button:hover {
+    -fx-background-color: derive(#4CAF50, 10%);
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 3, 0, 0, 0);
+}
+
+#backButton {
+    -fx-background-color: #95a5a6;
+}
+
+#backButton:hover {
+    -fx-background-color: derive(#95a5a6, 10%);
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    TextField, TextArea, ComboBox, DatePicker, Spinner {
+        -fx-pref-height: 40px;
+    }
+    
+    Button {
+        -fx-min-height: 40px;
+    }
+    
+    .form-label {
+        -fx-font-size: 14px;
+    }
+} 

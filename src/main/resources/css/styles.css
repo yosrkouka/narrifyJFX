@@ -1,0 +1,129 @@
+.root {
+    -fx-background-color: white;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Style du logo Narrify */
+.nav-logo {
+    -fx-font-family: "Script MT Bold", "Segoe Script", cursive;
+    -fx-font-size: 28px;
+    -fx-text-fill: #c41e3a;  /* Rouge foncé comme dans l'image */
+    -fx-padding: 20 20 30 20;
+}
+
+/* Barre de navigation latérale */
+.side-nav {
+    -fx-background-color: white;
+    -fx-pref-width: 220;  /* Largeur exacte comme dans l'image */
+    -fx-padding: 0;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 0);
+}
+
+/* Titres des sections */
+.nav-section-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+    -fx-padding: 15 20 10 20;
+}
+
+/* Items de navigation */
+.nav-item {
+    -fx-background-color: transparent;
+    -fx-text-fill: #666666;
+    -fx-font-size: 14px;
+    -fx-padding: 8 20 8 20;
+    -fx-alignment: center-left;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+
+.nav-item:hover {
+    -fx-background-color: #f8f9fa;
+    -fx-text-fill: #c41e3a;
+}
+
+.nav-item:focused {
+    -fx-background-color: transparent;
+}
+
+.nav-item .icon {
+    -fx-fill: #666666;
+    -fx-font-size: 16px;
+}
+
+/* Séparateurs */
+.nav-separator {
+    -fx-background-color: #eeeeee;
+    -fx-pref-height: 1;
+    -fx-opacity: 0.8;
+    -fx-padding: 0 0 0 0;
+    -fx-margin: 5 0;
+}
+
+/* Zone de contenu principal */
+.main-content {
+    -fx-background-color: white;
+    -fx-padding: 20;
+}
+
+/* Barre de recherche */
+.search-box {
+    -fx-background-color: #f0f2f5;
+    -fx-background-radius: 20;
+    -fx-padding: 8 15;
+    -fx-pref-width: 300;
+    -fx-prompt-text-fill: #999999;
+}
+
+.search-box:focused {
+    -fx-background-color: white;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);
+}
+
+/* Section profil */
+.profile-section {
+    -fx-padding: 15;
+    -fx-spacing: 10;
+    -fx-alignment: center-left;
+}
+
+.profile-image {
+    -fx-background-radius: 50%;
+    -fx-border-radius: 50%;
+}
+
+/* Bouton de déconnexion */
+.logout-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #666666;
+    -fx-padding: 10 20;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-graphic-text-gap: 10;
+    -fx-alignment: center-left;
+}
+
+.logout-button:hover {
+    -fx-text-fill: #c41e3a;
+}
+
+/* Style pour les icônes de navigation */
+.nav-icon {
+    -fx-fill: #666666;
+    -fx-font-size: 16px;
+    -fx-padding: 0 10 0 0;
+}
+
+/* Conteneur des sections */
+.section-container {
+    -fx-spacing: 5;
+    -fx-padding: 0;
+}
+
+/* Style pour la section active */
+.nav-item.active {
+    -fx-background-color: #fff0f0;
+    -fx-text-fill: #c41e3a;
+    -fx-font-weight: bold;
+}

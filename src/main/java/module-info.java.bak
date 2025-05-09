@@ -1,0 +1,18 @@
+module com.tahahkiri {
+    requires javafx.controls;
+    requires javafx.fxml;
+    requires javafx.web;
+    requires javafx.graphics;
+    requires javafx.base;
+    requires javafx.media;
+    requires java.sql;
+    requires com.google.gson;
+    requires java.net.http;
+    requires jdk.jsobject;
+
+    // Open packages for JavaFX
+    opens Controllers.event to javafx.fxml, javafx.web;
+    opens Controllers.backoffice to javafx.fxml;
+    exports Controllers.event;
+    exports Controllers.backoffice;
+} 

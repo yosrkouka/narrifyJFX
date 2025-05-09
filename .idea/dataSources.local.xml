@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
-  <component name="dataSourceStorageLocal" created-in="IU-241.18034.62">
-    <data-source name="3a21@localhost" uuid="f4fae2bb-8d3f-4997-b3d6-ec3ca76d13c9">
-      <database-info product="" version="" jdbc-version="" driver-name="" driver-version="" dbms="MYSQL" exact-version="0" />
+  <component name="dataSourceStorageLocal" created-in="IU-242.21829.142">
+    <data-source name="3a55@localhost" uuid="6a079a4e-3287-4641-87db-9800ecffbbcb">
+      <database-info product="" version="" jdbc-version="" driver-name="" driver-version="" dbms="MYSQL" />
       <schema-mapping />
     </data-source>
   </component>

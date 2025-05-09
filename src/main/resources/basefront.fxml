@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+
+<HBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="Controllers.basefrontController"
+      stylesheets="@css/styles.css">
+
+    <!-- Barre de navigation latérale -->
+    <VBox styleClass="side-nav">
+        <!-- Logo -->
+        <Label text="Narrify" styleClass="nav-logo"/>
+        
+        <!-- Browse Section -->
+        <VBox styleClass="section-container">
+            <Label text="Browse" styleClass="nav-section-title"/>
+            <Button fx:id="homeBtn" text="Home" styleClass="nav-item" onAction="#navigateToHome"/>
+            <Button text="Categories" styleClass="nav-item"/>
+            <Button text="Library" styleClass="nav-item"/>
+        </VBox>
+        
+        <Separator styleClass="nav-separator"/>
+        
+        <!-- MarketPlace Section -->
+        <VBox styleClass="section-container">
+            <Label text="MarketPlace" styleClass="nav-section-title"/>
+            <Button text="Shop" styleClass="nav-item"/>
+            <Button text="Cart" styleClass="nav-item"/>
+        </VBox>
+        
+        <Separator styleClass="nav-separator"/>
+        
+        <!-- Entertainment Section -->
+        <VBox styleClass="section-container">
+            <Label text="Entertainment" styleClass="nav-section-title"/>
+            <Button fx:id="eventBtn" text="Events" styleClass="nav-item" onAction="#navigateToEvents"/>
+            <Button fx:id="gallerieBtn" text="Gallery" styleClass="nav-item" onAction="#navigateToGallery"/>
+        </VBox>
+
+        <Separator styleClass="nav-separator"/>
+        
+        <!-- Administration Section -->
+        <VBox styleClass="section-container">
+            <Label text="Administration" styleClass="nav-section-title"/>
+            <Button fx:id="userBtn" text="Users" styleClass="nav-item" onAction="#navigateToUsers"/>
+            <Button fx:id="backOfficeBtn" text="BackOffice" styleClass="nav-item" onAction="#navigateToBackOffice"/>
+        </VBox>
+        
+        <!-- Spacer -->
+        <Region VBox.vgrow="ALWAYS"/>
+        
+        <!-- Logout Button -->
+        <Button fx:id="logoutBtn" text="Logout" styleClass="logout-button">
+            <graphic>
+                <ImageView fitHeight="16" fitWidth="16">
+                    <Image url="@images/logout-icon.png"/>
+                </ImageView>
+            </graphic>
+        </Button>
+    </VBox>
+    
+    <!-- Contenu Principal -->
+    <VBox HBox.hgrow="ALWAYS" styleClass="main-content">
+        <!-- Barre de recherche -->
+        <HBox styleClass="search-section" alignment="CENTER_LEFT" spacing="10">
+            <TextField promptText="Search..." styleClass="search-box"/>
+        </HBox>
+        
+        <!-- Zone de contenu -->
+        <StackPane fx:id="contentArea" VBox.vgrow="ALWAYS">
+            <!-- Le contenu des pages sera chargé ici -->
+        </StackPane>
+    </VBox>
+    
+</HBox>

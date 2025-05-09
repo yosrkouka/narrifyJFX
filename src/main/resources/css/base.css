@@ -1,0 +1,149 @@
+/* Styles de base pour l'application */
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-background-color: #f8f9fa;
+}
+
+/* Style pour le conteneur principal */
+.main-container {
+    -fx-background-color: white;
+}
+
+/* Style pour la zone de contenu */
+.content-area {
+    -fx-background-color: transparent;
+    -fx-padding: 20;
+}
+
+/* Style pour les textes */
+.text {
+    -fx-font-smoothing-type: gray;
+}
+
+/* Style pour les boutons */
+.button {
+    -fx-cursor: hand;
+}
+
+/* Style pour les champs de texte */
+.text-field {
+    -fx-background-color: white;
+    -fx-background-radius: 4;
+    -fx-border-color: #e1e5eb;
+    -fx-border-radius: 4;
+    -fx-padding: 5 10;
+}
+
+.text-field:focused {
+    -fx-border-color: #ff6b6b;
+}
+
+/* Style pour les ComboBox */
+.combo-box {
+    -fx-background-color: white;
+    -fx-background-radius: 4;
+    -fx-border-color: #e1e5eb;
+    -fx-border-radius: 4;
+}
+
+.combo-box:focused {
+    -fx-border-color: #ff6b6b;
+}
+
+/* Style pour les ScrollPane */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* Style pour les alertes et dialogues */
+.dialog-pane {
+    -fx-background-color: white;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: #ff6b6b;
+}
+
+.dialog-pane .header-panel .label {
+    -fx-text-fill: white;
+}
+
+/* Style pour les tooltips */
+.tooltip {
+    -fx-background-color: #333333;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-padding: 5 10;
+}
+
+/* Navbar styles */
+#navbar {
+    -fx-background-color: #16213e;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 10, 0, 0, 3);
+    -fx-padding: 10px;
+    -fx-alignment: center;
+}
+
+/* Navbar button styles */
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #e94560;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 20px;
+    -fx-border-radius: 20px;
+    -fx-background-radius: 20px;
+    -fx-cursor: hand;
+    -fx-transition: all 0.3s ease;
+}
+
+.nav-button:hover {
+    -fx-background-color: rgba(233, 69, 96, 0.2);
+    -fx-effect: dropshadow(gaussian, rgba(233, 69, 96, 0.5), 10, 0, 0, 0);
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+.nav-button.active {
+    -fx-background-color: #e94560;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(233, 69, 96, 0.7), 15, 0, 0, 0);
+}
+
+/* Generic components styling */
+.label {
+    -fx-text-fill: #ffffff;
+}
+
+.button:hover {
+    -fx-background-color: #fc5c7d;
+}
+
+/* Scrollbar styling */
+.scroll-bar {
+    -fx-background-color: #1a1a2e;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #e94560;
+    -fx-background-radius: 5px;
+}
+
+/* Override problematic progress bar styles */
+.progress-bar > .bar {
+    -fx-background-color: #e94560;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+}
+
+.progress-bar > .track {
+    -fx-background-color: #16213e;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+}

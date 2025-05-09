@@ -1,39 +1,25 @@
-package models;
-
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import jakarta.persistence.*;
+package Models;
 
 public class User {
-    private int id;
-    private String nom;
-    private String Lastname;
-    private String email;
-    private String mdp;
-    private String adr;
-    private String pdp;
-    private String numTel;
-    private String secretKey; // For 2FA
-    private String role; // Added role field
+    private int id, age;
+    private String firstName, lastName;
 
-    // Constructors
-    public User() {}
-
-    public User(int id, String nom, String Lastname, String email, String mdp, String adr, String pdp, String numTel, String secretKey, String role) {
-        this.id = id;
-        this.nom = nom;
-        this.Lastname = Lastname;
-        this.email = email;
-        this.mdp = mdp;
-        this.adr = adr;
-        this.pdp = pdp;
-        this.numTel = numTel;
-        this.secretKey = secretKey;
-        this.role = role;
+    public User() {
     }
 
-    // Getters and Setters
+    public User(int age, String firstName, String lastName) {
+        this.age = age;
+        this.firstName = firstName;
+        this.lastName = lastName;
+    }
+
+    public User(int id, int age, String firstName, String lastName) {
+        this.id = id;
+        this.age = age;
+        this.firstName = firstName;
+        this.lastName = lastName;
+    }
+
     public int getId() {
         return id;
     }
@@ -42,83 +28,37 @@ public class User {
         this.id = id;
     }
 
-    public String getNom() {
-        return nom;
+    public int getAge() {
+        return age;
     }
 
-    public void setNom(String nom) {
-        this.nom = nom;
+    public void setAge(int age) {
+        this.age = age;
     }
 
-    public String getLastname() {
-        return Lastname;
+    public String getLastName() {
+        return lastName;
     }
 
-    public void setLastname(String Lastname) {
-        this.Lastname = Lastname;
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
     }
 
-    public String getEmail() {
-        return email;
+    public String getFirstName() {
+        return firstName;
     }
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getMdp() {
-        return mdp;
-    }
-
-    public void setMdp(String mdp) {
-        this.mdp = mdp;
-    }
-
-    public String getAdr() {
-        return adr;
-    }
-
-    public void setAdr(String adr) {
-        this.adr = adr;
-    }
-
-    public String getPdp() {
-        return pdp;
-    }
-
-    public void setPdp(String pdp) {
-        this.pdp = pdp;
-    }
-
-    public String getNumTel() {
-        return numTel;
-    }
-
-    public void setNumTel(String numTel) {
-        this.numTel = numTel;
-    }
-
-    public String getSecretKey() {
-        return secretKey;
-    }
-
-    public void setSecretKey(String secretKey) {
-        this.secretKey = secretKey;
-    }
-
-    public String getRole() {
-        return role;
-    }
-
-    public void setRole(String role) {
-        this.role = role;
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
     }
 
     @Override
     public String toString() {
-        return nom + " " + Lastname;
+        return "User{" +
+                "id=" + id +
+                ", age=" + age +
+                ", firstName='" + firstName + '\'' +
+                ", lastName='" + lastName + '\'' +
+                '}';
     }
-
-
-
 }
