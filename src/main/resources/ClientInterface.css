@@ -1,0 +1,132 @@
+.root {
+    -fx-background-color: linear-gradient(to bottom, white, #fff);
+}
+.body {
+    -fx-background-color: linear-gradient(to bottom, #e6f2ff, #cce6ff);
+}
+.transparent {
+    -fx-background-color: rgba(0,0,0,0);
+}
+.round-pane {
+    -fx-background-color: #e6f2ff;  /* Light blue */
+    -fx-background-radius: 50;       /* Makes corners round */
+    -fx-border-radius: 50;           /* For border rounding */
+    -fx-border-color: #99c2ff;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 0);
+}
+
+.round-button {
+    -fx-background-radius: 20px;
+    -fx-padding: 8px 16px;
+}
+
+
+.sidebar-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #000000;
+}
+
+.sidebar-button:hover {
+    -fx-background-color: #d0e6ff;
+}
+
+.sidebar-button:selected, .sidebar-button.active {
+    -fx-background-color: #b0d4ff;
+    -fx-text-fill: #000000;
+}
+/* global.css */
+.fab {
+    -fx-background-radius: 30px;
+
+    -fx-background-color: #00b4d8;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 5, 0.5, 1, 1);
+}
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+}
+
+.nav-button-active {
+    -fx-background-color: #00b4d8;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* Form Container */
+.confirmation-form {
+    -fx-background-color: white;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.1), 10, 0, 0, 0);
+    -fx-padding: 20px;
+    -fx-alignment: center;
+    -fx-pref-width: 1030px;
+    -fx-max-width: 100%;
+}
+
+/* Title */
+.confirmation-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333;
+    -fx-padding: 5px 0;
+}
+
+/* Input Fields */
+.input-field {
+    -fx-padding: 10px;
+    -fx-font-size: 14px;
+    -fx-border-color: #ccc;
+    -fx-border-radius: 4px;
+    -fx-background-color: white;
+    -fx-border-width: 1px;
+    -fx-margin: 5px 0;
+}
+
+/* Label for Verification Captcha */
+.captcha-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #555;
+    -fx-padding: 5px 0;
+}
+
+/* Checkbox and Label */
+.checkbox-container {
+    -fx-alignment: center-left;
+    -fx-spacing: 8px; /* Space between checkbox and label */
+    -fx-padding: 10px 0;
+}
+
+.checkbox-container .checkbox {
+    -fx-box-border: #ccc; /* Border color for checkbox */
+    -fx-mark-color: #007bff; /* Checkmark color */
+}
+
+.checkbox-container .label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #555;
+}
+
+/* Confirm Button */
+.confirm-button {
+    -fx-background-color: #007bff;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-padding: 10px 20px;
+    -fx-border-radius: 4px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.2), 5, 0, 0, 1);
+}
+
+.confirm-button:hover {
+    -fx-background-color: #0056b3;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .confirmation-form {
+        -fx-pref-width: 90%;
+    }
+}

@@ -1,0 +1,69 @@
+/* ========= Container ========== */
+.product-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 12px;
+    -fx-padding: 16px 20px;
+    -fx-spacing: 20px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 12, 0.2, 0, 4);
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+}
+
+/* ========= Product Image ========== */
+.product-image {
+    -fx-fit-to-height: true;
+    -fx-min-height: 64px;
+    -fx-min-width: 64px;
+    -fx-max-height: 64px;
+    -fx-max-width: 64px;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 4, 0.2, 0, 2);
+}
+
+/* ========= Text Styling ========== */
+.product-name {
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+    -fx-text-fill: #1f2937; /* dark gray */
+}
+
+.product-description {
+    -fx-text-fill: #6b7280; /* subtle gray */
+    -fx-font-size: 12px;
+}
+
+.product-info {
+    -fx-font-size: 13px;
+    -fx-text-fill: #374151;
+    -fx-spacing: 10px;
+}
+
+/* ========= Icon Buttons ========== */
+.icon-button {
+    -fx-background-color: transparent;
+    -fx-cursor: hand;
+    -fx-padding: 8px;
+    -fx-shape: "M0 0h24v24H0z"; /* Just placeholder if SVG */
+}
+
+.icon-button:hover {
+    -fx-background-color: #f3f4f6;
+    -fx-background-radius: 6px;
+}
+
+#edit-button .graphic, #delete-button .graphic {
+    -fx-scale-x: 1.3;
+    -fx-scale-y: 1.3;
+    -fx-fill: #374151;
+}
+
+#delete-button:hover .graphic {
+    -fx-fill: #ef4444; /* red hover */
+}
+
+#edit-button:hover .graphic {
+    -fx-fill: #3b82f6; /* blue hover */
+}

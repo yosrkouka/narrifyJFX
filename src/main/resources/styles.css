@@ -1,0 +1,107 @@
+.selected {
+    -fx-background-color: transparent;
+    -fx-padding: 10px;
+}
+
+.selected:hover {
+    -fx-cursor: hand;
+    -fx-background-color: #3498DB;
+}
+
+.annuler-button {
+    -fx-background-color: #FF5252; /* Red */
+    -fx-text-fill: white;
+    -fx-border-color: transparent;
+    -fx-padding: 10px 20px;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+}
+
+.ajouter-button {
+    -fx-background-color: #4CAF50; /* Green */
+    -fx-text-fill: white;
+    -fx-border-color: transparent;
+    -fx-padding: 10px 20px;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+}
+.detail-button {
+    -fx-background-color: #03A9F4;
+    -fx-text-fill: white;
+    -fx-border-color: transparent;
+    -fx-padding: 10px 20px;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+}
+
+.detail-button:hover {
+    -fx-background-color: #0288D1; /* Slightly darker blue on hover */
+}
+
+.detail-button:pressed {
+    -fx-background-color: #01579B; /* Even darker blue when pressed */
+}
+
+.annuler-button:hover {
+    -fx-background-color: #FF7070; /* Slightly darker red on hover */
+}
+
+.ajouter-button:hover {
+    -fx-background-color: #45B8D8; /* Slightly lighter green on hover */
+}
+
+.table-view {
+    -fx-background-color: #ffffff;
+    -fx-table-cell-border-color: transparent;
+    -fx-padding: 10px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-border-color: #e0e0e0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 5, 0, 0, 1);
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #f0f2f5;
+    -fx-background-radius: 8px 8px 0 0;
+    -fx-border-color: transparent;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-border-width: 0 0 1px 0;
+    -fx-border-color: #dcdcdc;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #2e2e2e;
+    -fx-padding: 10px 5px;
+}
+
+.table-view .filler {
+    -fx-background-color: #f0f2f5;
+}
+.table-row-cell {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #f0f0f0;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.table-row-cell:filled:selected {
+    -fx-background-color: #d0ebff;
+    -fx-text-fill: #1d1d1d;
+}
+
+.table-row-cell:filled:hover {
+    -fx-background-color: #f2faff;
+}
+
+.table-cell {
+    -fx-padding: 10px;
+    -fx-font-size: 12.5px;
+    -fx-text-fill: #333333;
+}
+.table-view .column-header .label {
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 0 0 10px;
+    -fx-text-fill: #222;
+    -fx-font-smoothing-type: gray;
+}

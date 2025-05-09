@@ -1,0 +1,75 @@
+/* General Application Styles */
+.root {
+    -fx-font-family: "Arial", sans-serif;
+    -fx-background-color: #f4f4f4; /* Light background */
+}
+
+/* Product Item Container */
+.product-item {
+    -fx-background-color: white;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.1), 10, 0, 0, 0);
+    -fx-padding: 20px;
+    -fx-alignment: center;
+    -fx-pref-width: 300px;
+    -fx-max-width: 100%;
+}
+
+/* Product Image */
+.product-image {
+    -fx-background-color: #e0e0e0; /* Placeholder background */
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-fit-width: 200px;
+    -fx-fit-height: 200px;
+    -fx-preserve-ratio: true;
+}
+
+/* Product Name */
+.product-name {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333;
+    -fx-padding: 5px 0;
+}
+
+/* Product Category */
+.product-category {
+    -fx-font-size: 14px;
+    -fx-font-style: italic;
+    -fx-text-fill: #777;
+    -fx-padding: 2px 0;
+}
+
+/* Product Description */
+.product-description {
+    -fx-font-size: 14px;
+    -fx-text-fill: #555;
+    -fx-padding: 5px 0;
+    -fx-wrap-text: true;
+    -fx-text-alignment: left;
+    -fx-pref-width: 260px;
+}
+
+/* Product Price */
+.product-price {
+    -fx-font-size: 16px;
+    -fx-text-fill: #555;
+    -fx-padding: 5px 0;
+}
+
+/* Add to Cart Button */
+.add-to-cart {
+    -fx-background-color: #007bff;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-padding: 10px 20px;
+    -fx-border-radius: 4px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.2), 5, 0, 0, 1);
+}
+
+.add-to-cart:hover {
+    -fx-background-color: #0056b3;
+}
