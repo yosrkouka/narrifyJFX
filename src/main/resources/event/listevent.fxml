@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="Controllers.event.eventController"
+            prefHeight="700.0" prefWidth="1000.0"
+            styleClass="anime-background"
+            stylesheets="@../css/event.css">
+    <top>
+        <VBox alignment="CENTER" spacing="20">
+            <padding>
+                <Insets top="30" bottom="20" left="20" right="20"/>
+            </padding>
+            <Label text="Anime Events" styleClass="event-title"/>
+            <HBox spacing="10" alignment="CENTER">
+                <TextField fx:id="searchField" promptText="Search events..." prefWidth="300" styleClass="search-box"/>
+                <ComboBox fx:id="filterComboBox" promptText="Filter by type" prefWidth="150" styleClass="filter-combo"/>
+                <Button text="Search" onAction="#handleSearch" styleClass="event-button"/>
+                <Button text="Add New Event" onAction="#navigateToAddEvent" styleClass="event-button"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="scroll-pane">
+            <FlowPane fx:id="eventsContainer" hgap="20" vgap="20" styleClass="event-container">
+                <padding>
+                    <Insets top="20" bottom="20" left="20" right="20"/>
+                </padding>
+                <!-- Event cards will be added dynamically here -->
+            </FlowPane>
+        </ScrollPane>
+    </center>
+</BorderPane>

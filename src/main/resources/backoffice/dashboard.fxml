@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="Controllers.backoffice.DashboardController"
+      spacing="20"
+      styleClass="dashboard-container"
+      stylesheets="@../styles/backoffice.css">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <HBox spacing="20" alignment="CENTER">
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Total Events" styleClass="stat-title"/>
+            <Label fx:id="totalEventsLabel" text="0" styleClass="stat-value"/>
+        </VBox>
+        
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Total Users" styleClass="stat-title"/>
+            <Label fx:id="totalUsersLabel" text="0" styleClass="stat-value"/>
+        </VBox>
+        
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Total Donations" styleClass="stat-title"/>
+            <Label fx:id="totalDonationsLabel" text="0" styleClass="stat-value"/>
+        </VBox>
+    </HBox>
+
+    <TabPane VBox.vgrow="ALWAYS">
+        <tabs>
+            <Tab text="Events Management" closable="false">
+                <VBox spacing="10">
+                    <HBox spacing="10" alignment="CENTER_RIGHT">
+                        <Button text="Add New Event" onAction="#onAddEventClicked" styleClass="action-button"/>
+                        <Button text="Refresh" onAction="#onRefreshEventsClicked" styleClass="action-button"/>
+                        <Button fx:id="exportPdfButton" text="Export PDF" onAction="#handleExportPdf" styleClass="action-button" />
+                    </HBox>
+                    <TableView fx:id="eventsTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="eventIdColumn" text="ID"/>
+                            <TableColumn fx:id="eventTitleColumn" text="Title"/>
+                            <TableColumn fx:id="eventTypeColumn" text="Type"/>
+                            <TableColumn fx:id="eventDateColumn" text="Date"/>
+                            <TableColumn fx:id="eventLocationColumn" text="Location"/>
+                            <TableColumn fx:id="eventParticipantsColumn" text="Participants"/>
+                            <TableColumn fx:id="eventGoalColumn" text="Goal"/>
+                            <TableColumn fx:id="eventProgressColumn" text="Progress"/>
+                            <TableColumn fx:id="eventActionsColumn" text="Actions"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+            
+            <Tab text="Users Management" closable="false">
+                <VBox spacing="10">
+                    <HBox spacing="10" alignment="CENTER_RIGHT">
+                        <Button text="Add New User" onAction="#onAddUserClicked" styleClass="action-button"/>
+                        <Button text="Refresh" onAction="#onRefreshUsersClicked" styleClass="action-button"/>
+                    </HBox>
+                    <TableView fx:id="usersTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="userIdColumn" text="ID"/>
+                            <TableColumn fx:id="userNameColumn" text="Name"/>
+                            <TableColumn fx:id="userEmailColumn" text="Email"/>
+                            <TableColumn fx:id="userRoleColumn" text="Role"/>
+                            <TableColumn fx:id="userActionsColumn" text="Actions"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+            
+            <Tab text="Donations Management" closable="false">
+                <VBox spacing="10">
+                    <HBox spacing="10" alignment="CENTER_RIGHT">
+                        <Button text="Refresh" onAction="#onRefreshDonationsClicked" styleClass="action-button"/>
+                    </HBox>
+                    <TableView fx:id="donationsTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="donationIdColumn" text="ID"/>
+                            <TableColumn fx:id="donationEventColumn" text="Event"/>
+                            <TableColumn fx:id="donationAmountColumn" text="Amount"/>
+                            <TableColumn fx:id="donationTypeColumn" text="Type"/>
+                            <TableColumn fx:id="donationDateColumn" text="Date"/>
+                            <TableColumn fx:id="donationMessageColumn" text="Message"/>
+                            <TableColumn fx:id="donationActionsColumn" text="Actions"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+        </tabs>
+    </TabPane>
+</VBox> 

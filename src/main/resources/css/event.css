@@ -1,0 +1,219 @@
+.event-container {
+    -fx-background-color: #f8f9fa;
+    -fx-padding: 20;
+    -fx-alignment: center;
+    -fx-hgap: 20;
+    -fx-vgap: 20;
+}
+
+/* Section titres */
+.section-header {
+    -fx-padding: 0 0 20 0;
+}
+
+.section-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+}
+
+/* Cartes d'événements */
+.event-card {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);
+    -fx-padding: 15;
+    -fx-spacing: 10;
+    -fx-pref-width: 300;
+    -fx-max-width: 300;
+    -fx-min-height: 400;
+    -fx-cursor: hand;
+    -fx-transition: all 0.3s ease;
+}
+
+.event-card:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(255,107,107,0.2), 10, 0, 0, 5);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+    -fx-background-color: #fff8f8;
+}
+
+.event-header {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+    -fx-wrap-text: true;
+}
+
+.event-info {
+    -fx-font-size: 13px;
+    -fx-text-fill: #666666;
+    -fx-wrap-text: true;
+}
+
+.event-description {
+    -fx-font-size: 13px;
+    -fx-text-fill: #666666;
+    -fx-wrap-text: true;
+    -fx-max-height: 60;
+    -fx-opacity: 0.9;
+}
+
+/* Barre de recherche et filtres */
+.search-box {
+    -fx-background-color: white;
+    -fx-background-radius: 20;
+    -fx-border-color: #e1e5eb;
+    -fx-border-radius: 20;
+    -fx-padding: 8 15;
+    -fx-pref-width: 300;
+}
+
+.filter-combo {
+    -fx-background-color: white;
+    -fx-background-radius: 20;
+    -fx-border-color: #e1e5eb;
+    -fx-border-radius: 20;
+    -fx-padding: 8 15;
+}
+
+/* Boutons */
+.event-button {
+    -fx-background-color: #ff6b6b;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 20;
+    -fx-padding: 8 15;
+    -fx-cursor: hand;
+    -fx-min-width: 120;
+    -fx-max-width: 120;
+}
+
+.event-button:hover {
+    -fx-background-color: #ff8585;
+    -fx-effect: dropshadow(three-pass-box, rgba(255,107,107,0.5), 10, 0, 0, 0);
+}
+
+/* Progress Bar */
+.progress-bar {
+    -fx-pref-height: 8;
+}
+
+.progress-bar .bar {
+    -fx-background-color: #ff6b6b;
+    -fx-background-radius: 4;
+}
+
+.progress-bar .track {
+    -fx-background-color: #f0f2f5;
+    -fx-background-radius: 4;
+}
+
+/* Scrollbar styling */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-padding: 10;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: #ff6b6b;
+    -fx-background-radius: 5;
+}
+
+.scroll-bar:vertical .track {
+    -fx-background-color: #f0f2f5;
+    -fx-background-radius: 5;
+}
+
+.map-button {
+    -fx-min-width: 32px;
+    -fx-min-height: 32px;
+    -fx-max-width: 32px;
+    -fx-max-height: 32px;
+    -fx-background-color: #7048e8;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-padding: 4px;
+    -fx-background-radius: 16px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 4, 0, 0, 2);
+}
+
+.map-button:hover {
+    -fx-background-color: #5f3dc4;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 6, 0, 0, 3);
+}
+
+.map-button:pressed {
+    -fx-background-color: #4c3299;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 3, 0, 0, 1);
+}
+
+.anime-badge {
+    -fx-padding: 12 28;
+    -fx-background-radius: 30;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 10, 0, 0, 4);
+    -fx-alignment: center;
+    -fx-min-width: 120px;
+    -fx-min-height: 48px;
+    -fx-max-width: 300px;
+    -fx-max-height: 70px;
+    -fx-border-width: 2px;
+    -fx-border-color: rgba(255,255,255,0.25);
+    -fx-background-insets: 0;
+    -fx-background-color: linear-gradient(to right, #e74c3c, #ff7675);
+    -fx-letter-spacing: 1px;
+    -fx-cursor: hand;
+    -fx-transition: all 0.2s;
+}
+
+.anime-badge:hover {
+    -fx-background-color: linear-gradient(to right, #ff7675, #e74c3c);
+    -fx-scale-x: 1.08;
+    -fx-scale-y: 1.08;
+    -fx-effect: dropshadow(gaussian, #fff, 12, 0.2, 0, 0);
+}
+
+.anime-progress-bar {
+    -fx-pref-height: 20;
+    -fx-background-radius: 10;
+}
+
+.anime-progress-bar .bar {
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 4, 0, 0, 2);
+}
+
+.anime-progress-bar .track {
+    -fx-background-color: #f0f2f5;
+    -fx-background-radius: 10;
+}
+
+.anime-progress-bar .progress-icon {
+    -fx-font-size: 16px;
+    -fx-padding: 0 5;
+}
+
+.anime-progress-bar .progress-text {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+/* Super Saiyan glow effect for >100% progress */
+.anime-progress-bar .bar:exceeded {
+    -fx-effect: dropshadow(gaussian, #FFD700, 10, 0, 0, 0),
+                dropshadow(gaussian, #FFD700, 20, 0, 0, 0),
+                dropshadow(gaussian, #FFD700, 30, 0, 0, 0);
+    -fx-background-color: linear-gradient(to right, #FFD700, #FFA500);
+}

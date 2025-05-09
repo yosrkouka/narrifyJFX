@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<ScrollPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="Controllers.event.addeventController"
+           fitToWidth="true"
+           fitToHeight="true"
+           styleClass="transparent-scroll-pane"
+           stylesheets="@../styles/styles.css">
+    
+    <VBox spacing="15" maxWidth="800" minWidth="300">
+        <padding>
+            <Insets top="20" right="20" bottom="20" left="20"/>
+        </padding>
+
+        <VBox spacing="5" VBox.vgrow="NEVER">
+            <Label text="Event Title" styleClass="form-label"/>
+            <TextField fx:id="titleField" maxWidth="Infinity"/>
+            <Label fx:id="titleError" styleClass="error-label"/>
+        </VBox>
+
+        <VBox spacing="5" VBox.vgrow="NEVER">
+            <Label text="Event Type" styleClass="form-label"/>
+            <ComboBox fx:id="eventTypeCombo" maxWidth="Infinity"/>
+            <Label fx:id="typeError" styleClass="error-label"/>
+        </VBox>
+
+        <VBox spacing="5" VBox.vgrow="ALWAYS">
+            <Label text="Description" styleClass="form-label"/>
+            <TextArea fx:id="descriptionArea" wrapText="true" VBox.vgrow="ALWAYS"/>
+            <Label fx:id="descriptionError" styleClass="error-label"/>
+        </VBox>
+
+        <VBox spacing="5" VBox.vgrow="NEVER">
+            <Label text="Date and Time" styleClass="form-label"/>
+            <HBox spacing="10">
+                <DatePicker fx:id="datePicker" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <ComboBox fx:id="hourCombo" prefWidth="100"/>
+                <Label text=":" alignment="CENTER"/>
+                <ComboBox fx:id="minuteCombo" prefWidth="100"/>
+            </HBox>
+            <Label fx:id="dateError" styleClass="error-label"/>
+        </VBox>
+
+        <VBox spacing="5" VBox.vgrow="NEVER">
+            <Label text="Location" styleClass="form-label"/>
+            <TextField fx:id="locationField" maxWidth="Infinity"/>
+            <Label fx:id="locationError" styleClass="error-label"/>
+        </VBox>
+
+        <VBox spacing="5" VBox.vgrow="NEVER">
+            <Label text="Number of Participants" styleClass="form-label"/>
+            <Spinner fx:id="participantsSpinner" maxWidth="Infinity"/>
+            <Label fx:id="participantsError" styleClass="error-label"/>
+        </VBox>
+
+        <VBox spacing="5" VBox.vgrow="NEVER">
+            <Label text="Collection Objective" styleClass="form-label"/>
+            <TextField fx:id="objectiveField" maxWidth="Infinity"/>
+            <Label fx:id="objectiveError" styleClass="error-label"/>
+        </VBox>
+
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <Button fx:id="backButton" text="Back" onAction="#onBackClicked" styleClass="action-button"/>
+            <Button fx:id="generateWithAIButton" text="Generate with AI" styleClass="action-button"/>
+            <Button fx:id="saveButton" text="Save" onAction="#onSaveClicked" styleClass="action-button"/>
+        </HBox>
+
+    </VBox>
+</ScrollPane>
