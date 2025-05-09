@@ -81,7 +81,7 @@ public class ModifierEnigmeController {
         reponseCField.setText(enigme.getReponseC());
         difficulteComboBox.setValue(enigme.getDifficulte());
         pointsField.setText(String.valueOf(enigme.getPoints()));
-        
+
         // Sélectionner l'histoire associée à l'énigme
         if (enigme.getStory() != null) {
             storyComboBox.setValue(enigme.getStory());

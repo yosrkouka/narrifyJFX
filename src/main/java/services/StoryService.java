@@ -107,7 +107,6 @@ public class StoryService implements Crud<Story> {
             stmt.setNull(10, Types.BIGINT);
 
 
-
     }
 
     // Converts ResultSet row to a Story object

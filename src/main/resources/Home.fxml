@@ -96,6 +96,8 @@
                         </Button>
                      </children></Pane>
                   <HBox alignment="CENTER_RIGHT" prefHeight="56.0" prefWidth="178.0" HBox.hgrow="ALWAYS">
+                  <Pane prefHeight="56.0" prefWidth="299.0" styleClass="root" stylesheets="@css/global.css" />
+                  <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0" HBox.hgrow="ALWAYS">
                      <children>
                         <Label alignment="CENTER" prefHeight="23.0" prefWidth="83.0" text="Active profile" textAlignment="CENTER">
                            <HBox.margin>
@@ -308,6 +310,7 @@
                   </Button>
                   <Pane prefHeight="244.0" prefWidth="191.0" />
                   <Button fx:id="logout" mnemonicParsing="false" onAction="#redirectToDashboard" onMouseClicked="#setActive" prefHeight="34.0" prefWidth="193.0" stylesheets="@css/global.css" text="Logout">
+                  <Button fx:id="home1111" mnemonicParsing="false" onAction="#redirectToHome" onMouseClicked="#setActive" prefHeight="34.0" prefWidth="193.0" stylesheets="@css/global.css" text="Logout">
                      <styleClass>
                         <String fx:value="my-button" />
                         <String fx:value="sidebar-button" />
@@ -338,6 +341,7 @@
                         <VBox>
                            <children>
                               <Label prefHeight="48.0" prefWidth="210.0" text="Continue Reading ">
+                              <Label prefHeight="48.0" prefWidth="210.0" text="Recently added ">
                                  <padding>
                                     <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                                  </padding>
@@ -346,6 +350,7 @@
                                  </font>
                               </Label>
                               <ScrollPane fitToHeight="true" hmax="5.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="6.0" prefWidth="774.0" vbarPolicy="NEVER" vmax="5.0" VBox.vgrow="ALWAYS">
+                              <ScrollPane fitToHeight="true" hmax="5.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="200.0" vbarPolicy="NEVER" vmax="5.0" VBox.vgrow="ALWAYS">
                                  <content>
                                     <HBox fx:id="recentlyAdded" alignment="CENTER" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="200.0">
                                        <padding>
@@ -379,6 +384,7 @@
                            </padding>
                         </Label>
                         <VBox fx:id="onlineContainer" />
+                        <TilePane fx:id="storyDisplay" orientation="VERTICAL" />
                      </children>
                   </VBox>
                </content>
@@ -396,6 +402,16 @@
       <StackPane layoutX="737.0" layoutY="486.0" prefHeight="74.0" prefWidth="219.0">
          <children>
             <Label fx:id="timedNotificationLabel" managed="false" prefHeight="17.0" prefWidth="119.0" styleClass="timed-notification" visible="false" />
+      <StackPane prefHeight="36.0" prefWidth="312.0" AnchorPane.leftAnchor="600.0" AnchorPane.topAnchor="500.0">
+         <children>
+            <Label fx:id="timedNotificationLabel" prefHeight="36.0" prefWidth="303.0" style="-fx-background-color: rgba(0,0,0,0.7); -fx-background-radius: 18px 18px 0px 18px; -fx-text-fill: white; -fx-padding: 8px;" text="Label">
+               <font>
+                  <Font size="14.0" />
+               </font>
+               <StackPane.margin>
+                  <Insets />
+               </StackPane.margin>
+            </Label>
          </children>
       </StackPane>
    </children>

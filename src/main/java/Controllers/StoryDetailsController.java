@@ -10,6 +10,9 @@ import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
@@ -27,6 +30,15 @@ import services.StoryService;
 
 import java.io.IOException;
 import java.net.URL;
+import models.Chapter;
+import models.Enigme;
+import models.Story;
+import services.ChapterService;
+import javafx.scene.control.TextField;
+import services.StoryService;
+
+import java.awt.*;
+import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
 
@@ -40,6 +52,18 @@ public class StoryDetailsController {
     @FXML private Button solveEnigmaButton;
     @FXML private Button dislikebtn;
     @FXML private Button likebtn;
+    @FXML
+    private Button solveEnigmaButton;
+
+    @FXML
+    private TextField answerField;
+    @FXML
+    private Button submitAnswerButton;
+
+    @FXML
+    private Label resultatLabel;
+
+
 
     private Story currentStory;
     private final ChapterService chapterService = new ChapterService();
@@ -59,6 +83,10 @@ public class StoryDetailsController {
         dislikeIcon.setIconSize(18);
         dislikeIcon.setIconColor(javafx.scene.paint.Color.GREY);
         dislikebtn.setGraphic(dislikeIcon);
+    private HomeController homeController;
+
+    public void setHomeController(HomeController homeController) {
+        this.homeController = homeController;
     }
 
     public void setMainBorderPane(BorderPane mainBorderPane) {
@@ -67,6 +95,7 @@ public class StoryDetailsController {
 
     public void setStoryDetails(Story story) {
         this.currentStory = story;
+
         title.setText(story.getTitle());
         description.setText("Description: " + story.getDescription());
 
@@ -194,20 +223,39 @@ public class StoryDetailsController {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/solveEnigma.fxml"));
             Parent root = loader.load();
+            StoryService service = new StoryService();
+            Enigme enigme = StoryService.getEnigmeByStoryId(currentStory.getId());
+            currentStory.setEnigme(enigme);
 
+            // Récupération des composants via le namespace
             TextField answerField = (TextField) loader.getNamespace().get("answerField");
-            Button submitButton = (Button) loader.getNamespace().get("submitAnswerButton");
-            Label resultLabel = (Label) loader.getNamespace().get("resultatLabel");
+            Button submitAnswerButton = (Button) loader.getNamespace().get("submitAnswerButton");
+            Label resultatLabel = (Label) loader.getNamespace().get("resultatLabel");
 
+            // Création de la fenêtre
             Stage stage = new Stage();
             stage.setTitle("Résoudre l'énigme");
             stage.setScene(new Scene(root));
             stage.initModality(Modality.APPLICATION_MODAL);
 
-            submitButton.setOnAction(e -> {
+
+            // Logique de vérification
+            submitAnswerButton.setOnAction(e -> {
                 String userAnswer = answerField.getText().trim();
-                String bonneReponse = currentStory.getEnigme().getReponseC();
-                resultLabel.setText(userAnswer.equalsIgnoreCase(bonneReponse) ? "✅ Bonne réponse !" : "❌ Mauvaise réponse.");
+                if (currentStory != null && currentStory.getEnigme() != null) {
+                    String bonneReponse = currentStory.getEnigme().getReponseC();
+                    if (userAnswer.equalsIgnoreCase(bonneReponse)) {
+                        resultatLabel.setText("✅ Bonne réponse !");
+                        homeController.displayTimedNotification("✅ vous avez gagnez une recompense !");
+                    } else {
+                        resultatLabel.setText("❌ Mauvaise réponse.");
+                    }
+                } else if (currentStory == null){
+                    resultatLabel.setText("⚠️ histoire inaccessible.");
+                }else{
+                    resultatLabel.setText("⚠️ enigme inaccessible.");
+                }
+
             });
 
             stage.showAndWait();

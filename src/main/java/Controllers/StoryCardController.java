@@ -153,7 +153,6 @@ public class StoryCardController {
         } catch (IOException e) {
             e.printStackTrace();
         }
-
     }
 
 
@@ -168,7 +167,6 @@ public class StoryCardController {
             controller.setStoryForChapter(currentStory); // ✅ Now correctly uses the story from setData()
             mainBorderPane.setCenter(root);
             // Show the AddChapter view
-
 
         } catch (IOException e) {
             e.printStackTrace();
@@ -185,7 +183,9 @@ public class StoryCardController {
             Story selectedStory = currentStory;
             controller.setStoryDetails(selectedStory);
             controller.setMainBorderPane(this.mainBorderPane);
+            // 💥 Voilà la ligne clé : on change juste le contenu du BorderPane
             mainBorderPane.setCenter(root);
+            controller.setHomeController(this.homeController);
 
         } catch (IOException e) {
             e.printStackTrace();

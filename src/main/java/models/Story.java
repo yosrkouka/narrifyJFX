@@ -27,7 +27,7 @@ public class Story {
     @OneToMany(mappedBy = "story", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Chapter> chapters = new ArrayList<>();
 
-    @OneToOne(mappedBy = "story", cascade = CascadeType.ALL)
+    @OneToOne(mappedBy = "storyId", cascade = CascadeType.ALL)
     private Enigme enigme;
 
     @ManyToOne

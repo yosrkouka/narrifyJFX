@@ -33,6 +33,24 @@ public class AjoutEnigmeController {
     @FXML
     private ComboBox<Story> storyComboBox;
 
+    @FXML
+    private Label errorDescription;
+
+    @FXML
+    private Label errorReponse;
+
+    @FXML
+    private Label errorDifficulte;
+
+    @FXML
+    private Label errorPoints;
+
+    @FXML
+    private Label errorStory;
+
+    @FXML
+    private Label apiStatusLabel;
+
     private EnigmeServices enigmeService;
     private StoryService storyService;
 
@@ -61,63 +79,108 @@ public class AjoutEnigmeController {
                     setText("ID: " + item.getId());
                 }
             }
-        });
-        
-        storyComboBox.setButtonCell(new ListCell<Story>() {
-            @Override
-            protected void updateItem(Story item, boolean empty) {
-                super.updateItem(item, empty);
-                if (empty || item == null) {
-                    setText(null);
-                } else {
-                    setText("ID: " + item.getId());
+
+            // Récupérer la réponse de l'API
+            int responseCode = conn.getResponseCode();
+            if (responseCode == HttpURLConnection.HTTP_OK) { // Succes
+                BufferedReader in = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+                String inputLine;
+                StringBuilder response = new StringBuilder();
+                while ((inputLine = in.readLine()) != null) {
+                    response.append(inputLine);
                 }
+                in.close();
+
+                // Traiter la réponse JSON ici
+                String generatedDescription = parseApiResponse(response.toString()); // Extraire la description de l'énigme depuis la réponse JSON
+                descriptionField.setText(generatedDescription);
+
+                // Tu peux également remplir d'autres champs en fonction de la réponse de l'API
+                reponseCField.setText("Réponse générée");
+                difficulteComboBox.setValue(3); // Exemple de difficulté générée
+                pointsField.setText("10");
+
+                apiStatusLabel.setText("Énigme générée avec succès !");
+            } else {
+                apiStatusLabel.setText("Erreur de l'API : " + responseCode);
             }
-        });
+        } catch (Exception e) {
+            apiStatusLabel.setText("Erreur : " + e.getMessage());
+        }
+    }
+
+    // Méthode pour parser la réponse JSON
+    private String parseApiResponse(String responseBody) {
+        // Ici, tu dois parser la réponse JSON pour extraire la description de l'énigme
+        // Exemple : {"choices": [{"text": "Voici votre énigme..."}]}
+        // Tu peux utiliser une bibliothèque JSON comme Jackson ou Gson pour ça
+
+        // Pour l'instant, on retourne une chaîne fixe, mais à adapter selon la réponse de l'API
+        return "Voici une énigme générée automatiquement.";
     }
 
     @FXML
     void ajouterEnigme(ActionEvent event) {
-        if (descriptionField.getText().isEmpty() || reponseCField.getText().isEmpty() ||
-            difficulteComboBox.getValue() == null || pointsField.getText().isEmpty() ||
-            storyComboBox.getValue() == null) {
-            showAlert("Erreur", "Veuillez remplir tous les champs");
-            return;
+        clearErrorLabels();
+
+        boolean valid = true;
+
+        String description = descriptionField.getText().trim();
+        String reponse = reponseCField.getText().trim();
+        String pointsText = pointsField.getText().trim();
+        Integer difficulte = difficulteComboBox.getValue();
+        Story selectedStory = storyComboBox.getValue();
+
+        if (description.isEmpty()) {
+            errorDescription.setText("La description est requise.");
+            valid = false;
         }
 
-        try {
-            int points = Integer.parseInt(pointsField.getText());
-            int difficulte = difficulteComboBox.getValue();
-            
-            // Vérifier que la difficulté est entre 1 et 5
-            if (difficulte < 1 || difficulte > 5) {
-                showAlert("Erreur", "La difficulté doit être comprise entre 1 et 5");
-                return;
-            }
+        if (reponse.isEmpty()) {
+            errorReponse.setText("La réponse est requise.");
+            valid = false;
+        }
 
+        int points = 0;
+        try {
+            points = Integer.parseInt(pointsText);
+            if (points < 0) {
+                errorPoints.setText("Les points doivent être positifs.");
+                valid = false;
+            }
+        } catch (NumberFormatException e) {
+            errorPoints.setText("Veuillez entrer un nombre valide.");
+            valid = false;
+        }
+
+        if (difficulte == null) {
+            errorDifficulte.setText("Veuillez choisir une difficulté.");
+            valid = false;
+        }
+
+        if (selectedStory == null) {
+            errorStory.setText("Veuillez choisir une histoire.");
+            valid = false;
+        }
+
+        if (!valid) return;
+
+        try {
             Enigme enigme = new Enigme(
                     0,
-                descriptionField.getText(),
-                reponseCField.getText(),
-                String.valueOf(difficulte),
-                points,
-                storyComboBox.getValue().getEnigme().getStory().getId()
+                    description,
+                    reponse,
+                    String.valueOf(difficulte),
+                    points,
+                    selectedStory.getId()
             );
 
             enigmeService.create(enigme);
-            showAlert("Succès", "Énigme ajoutée avec succès");
+            showAlert("Succès", "Énigme ajoutée avec succès !");
             clearFields();
-        } catch (NumberFormatException e) {
-            showAlert("Erreur", "Les points doivent être un nombre valide");
+        } catch (Exception e) {
+            showAlert("Erreur", "Une erreur est survenue : " + e.getMessage());
         }
-    }
-
-    private void showAlert(String title, String message) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
     }
 
     private void clearFields() {
@@ -126,6 +189,23 @@ public class AjoutEnigmeController {
         difficulteComboBox.setValue(null);
         pointsField.clear();
         storyComboBox.setValue(null);
+        clearErrorLabels();
+    }
+
+    private void clearErrorLabels() {
+        errorDescription.setText("");
+        errorReponse.setText("");
+        errorPoints.setText("");
+        errorDifficulte.setText("");
+        errorStory.setText("");
+    }
+
+    private void showAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 
     @FXML
@@ -137,7 +217,7 @@ public class AjoutEnigmeController {
             stage.setScene(scene);
             stage.show();
         } catch (IOException e) {
-            e.printStackTrace();
+            showAlert("Erreur", "Impossible de charger l'affichage des énigmes.");
         }
     }
 }

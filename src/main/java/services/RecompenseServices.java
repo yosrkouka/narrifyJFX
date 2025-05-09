@@ -1,5 +1,6 @@
 package services;
 
+import models.Enigme;
 import models.Recompense;
 import utils.MyDb;
 
@@ -73,11 +74,11 @@ public class RecompenseServices implements Crud<Recompense> {
             ResultSet rs = checkPs.executeQuery();
             if (rs.next() && rs.getInt(1) == 0) {
                 System.out.println("La récompense avec l'ID " + id + " n'existe pas.");
-                return false;
+                return; // On arrête ici si la récompense n'existe pas
             }
         } catch (SQLException ex) {
             System.out.println("Erreur lors de la vérification de l'existence: " + ex.getMessage());
-            return false;
+            return;
         }
 
         // Procéder à la suppression
@@ -124,13 +125,20 @@ public class RecompenseServices implements Crud<Recompense> {
              ResultSet rs = st.executeQuery(sql)) {
             EnigmeServices enigmeService = new EnigmeServices();
             while (rs.next()) {
-                Recompense r = new Recompense(
-                        enigmeService.recupererParId(rs.getInt("enigme_id")),
-                        rs.getString("type_recompense"),
-                        rs.getDate("date_expiration").toLocalDate()
-                );
-                r.setId(rs.getInt("id"));
-                list.add(r);
+                int enigmeId = rs.getInt("enigme_id");
+                Enigme enigme = enigmeService.recupererParId(enigmeId);
+                
+                if (enigme != null) {
+                    Recompense r = new Recompense(
+                            enigme,
+                            rs.getString("type_recompense"),
+                            rs.getDate("date_expiration").toLocalDate()
+                    );
+                    r.setId(rs.getInt("id"));
+                    list.add(r);
+                } else {
+                    System.out.println("Attention: Énigme non trouvée pour l'ID: " + enigmeId);
+                }
             }
         } catch (SQLException ex) {
             System.out.println("Erreur récupération liste: " + ex.getMessage());

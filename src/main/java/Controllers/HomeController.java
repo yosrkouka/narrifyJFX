@@ -3,6 +3,10 @@ package Controllers;
 import Controllers.APIs.DesktopClient;
 import Controllers.APIs.MangaDexAuth;
 import javafx.animation.*;
+import Controllers.templates.ImageUploaderController;
+import javafx.animation.FadeTransition;
+import javafx.animation.PauseTransition;
+import javafx.animation.SequentialTransition;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -161,6 +165,12 @@ public class HomeController {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/AddStory.fxml"));
             Parent addStoryContent = loader.load();
+
+            // OPTIONAL: Access the AddStoryController if needed
+            AddStoryController controller = loader.getController();
+            // controller.initData(...); // Call methods if you want to pass data
+
+            // Replace only the center content of the BorderPane
             mainBorderPane.setCenter(addStoryContent);
         } catch (IOException e) {
             e.printStackTrace();
@@ -306,6 +316,7 @@ public class HomeController {
             }
         }
     }
+    private Button activeButton = null;
 
     public void setActive(Button clickedButton) {
         if (activeButton != null) {
@@ -329,4 +340,59 @@ public class HomeController {
     void SearchStory(ActionEvent event) {
         // Already handled by text listener
     }
+    void redirectToEnigme(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/AfficherEnigme.fxml"));
+            Parent addStoryContent = loader.load();
+
+            // OPTIONAL: Access the AddStoryController if needed
+            AfficherEnigmeController controller = loader.getController();
+            // controller.initData(...); // Call methods if you want to pass data
+
+            // Replace only the center content of the BorderPane
+            mainBorderPane.setCenter(addStoryContent);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    @FXML
+    public void displayTimedNotification(String message) {
+        Platform.runLater(() -> {
+            // Make sure the label is ready and properly initialized
+            if (timedNotificationLabel == null) return;
+
+            // Set the text first so we can calculate proper width
+            timedNotificationLabel.setText(message);
+           // timedNotificationLabel.applyCss();
+
+
+
+            timedNotificationLabel.setOpacity(0);
+            timedNotificationLabel.setVisible(true);
+            timedNotificationLabel.setManaged(true);
+
+            // Bring notification elements to front
+            timedNotificationLabel.toFront();
+
+            // Fade in animation
+            FadeTransition fadeIn = new FadeTransition(Duration.millis(300), timedNotificationLabel);
+            fadeIn.setFromValue(0);
+            fadeIn.setToValue(1);
+
+            // Pause for visibility
+            PauseTransition pause = new PauseTransition(Duration.seconds(3));
+
+            // Fade out animation
+            FadeTransition fadeOut = new FadeTransition(Duration.millis(300), timedNotificationLabel);
+            fadeOut.setFromValue(1);
+            fadeOut.setToValue(0);
+
+            // Chain animations
+            SequentialTransition sequence = new SequentialTransition(fadeIn, pause, fadeOut);
+            sequence.setOnFinished(e -> timedNotificationLabel.setVisible(false));
+
+            sequence.play();
+        });
+    }
+
 }
