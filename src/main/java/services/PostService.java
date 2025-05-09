@@ -1,6 +1,6 @@
-package com.example.demo.service;
+package services;
 
-import com.example.demo.models.Post;
+import models.Post;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.Comparator;

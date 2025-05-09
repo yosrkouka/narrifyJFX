@@ -38,7 +38,7 @@ public class Story {
     private int dislikes = 0;
 
     @OneToMany(mappedBy = "story", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Rating> ratings = new ArrayList<>();
+    private List<RatingStory> ratings = new ArrayList<>();
 
     // Constructeur par défaut
     public Story() {}
@@ -177,11 +177,11 @@ public class Story {
         this.dislikes = dislikes;
     }
 
-    public List<Rating> getRatings() {
+    public List<RatingStory> getRatings() {
         return ratings;
     }
 
-    public void setRatings(List<Rating> ratings) {
+    public void setRatings(List<RatingStory> ratings) {
         this.ratings = ratings;
     }
 }

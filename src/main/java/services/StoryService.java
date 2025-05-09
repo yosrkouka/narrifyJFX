@@ -7,6 +7,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 import models.Chapter;
+
 public class StoryService implements Crud<Story> {
     private Connection conn;
 

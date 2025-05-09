@@ -1,7 +1,7 @@
-package com.example.demo.service;
+package services;
 
-import com.example.demo.models.Reply;
-import com.example.demo.models.Reply_Post;
+import models.Reply;
+
 import java.sql.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;

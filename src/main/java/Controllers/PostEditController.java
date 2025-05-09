@@ -1,12 +1,11 @@
-package com.example.demo.controllers;
+package Controllers;
 
-import com.example.demo.models.Post;
-import com.example.demo.service.PostService;
+import models.Post;
+import services.PostService;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.FileChooser;
 import java.io.File;
-import java.time.LocalDateTime;
 
 public class PostEditController {
     @FXML private TextField titleField;

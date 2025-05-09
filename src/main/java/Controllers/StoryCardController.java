@@ -3,9 +3,7 @@ package Controllers;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
@@ -15,10 +13,9 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
-import javafx.stage.Stage;
 import models.Bookmark;
 import models.Chapter;
-import models.Rating;
+import models.RatingStory;
 import models.Story;
 import services.BookmarkService;
 import services.ChapterService;
@@ -27,7 +24,6 @@ import services.StoryService;
 import java.io.File;
 import java.io.IOException;
 import java.sql.SQLException;
-import java.util.List;
 
 public class StoryCardController {
 
@@ -114,7 +110,7 @@ public class StoryCardController {
 
         // Set the ratings if available
         if (story.getRatings() != null && !story.getRatings().isEmpty()) {
-            double avg = story.getRatings().stream().mapToInt(Rating::getScore).average().orElse(0);
+            double avg = story.getRatings().stream().mapToInt(RatingStory::getScore).average().orElse(0);
             int stars = (int) Math.round(avg);
             starLabel.setText("★★★★★".substring(0, stars) + "☆☆☆☆☆".substring(0, 5 - stars));
         } else {

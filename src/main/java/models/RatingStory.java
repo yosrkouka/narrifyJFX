@@ -1,6 +1,6 @@
 package models;
 import jakarta.persistence.*;
-public class Rating {
+public class RatingStory {
 
     @ManyToOne
     @JoinColumn(name = "story_id")

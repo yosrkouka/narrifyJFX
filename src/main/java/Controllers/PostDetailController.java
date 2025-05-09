@@ -1,11 +1,11 @@
-package com.example.demo.controllers;
+package Controllers;
 
-import com.example.demo.models.Post;
-import com.example.demo.models.Reply;
-import com.example.demo.service.PostService;
-import com.example.demo.service.RatingService;
-import com.example.demo.service.ReplyService;
-import com.example.demo.models.SwearWordFilter;
+import models.Post;
+import models.Reply;
+import services.PostService;
+import services.RatingServicePost;
+import services.ReplyService;
+import models.SwearWordFilter;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
@@ -15,7 +15,6 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import java.time.format.DateTimeFormatter;
 import java.util.Map;
-import java.util.HashMap;
 
 public class PostDetailController {
     @FXML private Label titleLabel;
@@ -46,7 +45,7 @@ public class PostDetailController {
 
     private final PostService postService = new PostService();
     private final ReplyService replyService = new ReplyService();
-    private final RatingService ratingService = new RatingService();
+    private final RatingServicePost ratingServicePost = new RatingServicePost();
     private final SwearWordFilter swearWordFilter = new SwearWordFilter();
     private Post currentPost;
     private int userRating = 0;
@@ -56,10 +55,10 @@ public class PostDetailController {
         this.currentPost = post;
         
         // Create rating table if it doesn't exist yet
-        ratingService.createRatingTableIfNotExists();
+        ratingServicePost.createRatingTableIfNotExists();
         
         // Get user's previous rating for this post if any
-        userRating = ratingService.getUserRatingForPost(post.getId(), currentUserId);
+        userRating = ratingServicePost.getUserRatingForPost(post.getId(), currentUserId);
         
         updateUI();
         loadReplies();
@@ -99,7 +98,7 @@ public class PostDetailController {
     
     private void updateRatingDistribution() {
         // Get the rating distribution from the service
-        Map<Integer, Integer> ratingDistribution = ratingService.getRatingDistribution(currentPost.getId());
+        Map<Integer, Integer> ratingDistribution = ratingServicePost.getRatingDistribution(currentPost.getId());
         
         // Calculate total ratings
         int totalRatings = ratingDistribution.values().stream().mapToInt(Integer::intValue).sum();
@@ -158,7 +157,7 @@ public class PostDetailController {
     }
 
     private void submitRating() {
-        if (userRating > 0 && ratingService.ratePost(currentPost.getId(), currentUserId, userRating)) {
+        if (userRating > 0 && ratingServicePost.ratePost(currentPost.getId(), currentUserId, userRating)) {
             // Refresh the post data to get updated ratings
             currentPost = postService.getPostById(currentPost.getId());
             updateUI();

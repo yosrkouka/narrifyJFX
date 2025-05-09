@@ -1,4 +1,4 @@
-package com.example.demo.utils;
+package utils;
 
 import javafx.animation.*;
 import javafx.geometry.Insets;

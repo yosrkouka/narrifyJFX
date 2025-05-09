@@ -7,9 +7,7 @@ import java.sql.SQLException;
 public class MyDb {
     private String url = "jdbc:mysql://localhost:3306/narrify";
     private String user = "root";
-
-
-    private String password = "yosr";
+    private String password = "";
 
     private Connection conn;
     private static MyDb instance;

@@ -1,19 +1,19 @@
-package com.example.demo.models;
+package models;
 
 import java.time.LocalDateTime;
 
-public class Rating {
+public class RatingPost{
     private int id;
     private int postId;
     private int userId;
     private int value; // Rating value (1-5)
     private LocalDateTime createdAt;
 
-    public Rating() {
+    public RatingPost() {
         this(0, 0, 0, 0, LocalDateTime.now());
     }
 
-    public Rating(int id, int postId, int userId, int value, LocalDateTime createdAt) {
+    public RatingPost(int id, int postId, int userId, int value, LocalDateTime createdAt) {
         this.id = id;
         this.postId = postId;
         this.userId = userId;

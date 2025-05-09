@@ -1,4 +1,4 @@
-package com.example.demo.models;
+package models;
 
 public class Reply_Post {
     private int reply_id;

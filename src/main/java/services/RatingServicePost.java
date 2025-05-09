@@ -1,6 +1,6 @@
-package com.example.demo.service;
+package services;
 
-import com.example.demo.models.Rating;
+import models.RatingPost;
 import java.sql.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class RatingService {
+public class RatingServicePost {
     private static final String DB_URL = "jdbc:mysql://localhost:3306/narrify";
     private static final String DB_USER = "root";
     private static final String DB_PASSWORD = "";
@@ -26,7 +26,7 @@ public class RatingService {
      * Creates a rating table if it doesn't exist
      */
     public void createRatingTableIfNotExists() {
-        String sql = "CREATE TABLE IF NOT EXISTS rating (" +
+        String sql = "CREATE TABLE IF NOT EXISTS ratingPost (" +
                 "id INT AUTO_INCREMENT PRIMARY KEY, " +
                 "post_id INT NOT NULL, " +
                 "user_id INT NOT NULL, " +
@@ -59,7 +59,7 @@ public class RatingService {
         }
         
         // Check if the user already rated this post
-        Rating existingRating = getRatingByUserAndPost(userId, postId);
+        RatingPost existingRating = getRatingByUserAndPost(userId, postId);
         if (existingRating != null) {
             return updateRating(existingRating.getId(), value);
         } else {
@@ -71,7 +71,7 @@ public class RatingService {
      * Add a new rating
      */
     private boolean addRating(int postId, int userId, int value) {
-        String sql = "INSERT INTO rating (post_id, user_id, value, created_at) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO ratingPost (post_id, user_id, value, created_at) VALUES (?, ?, ?, ?)";
         
         try (Connection conn = getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -99,7 +99,7 @@ public class RatingService {
      * Update an existing rating
      */
     private boolean updateRating(int ratingId, int newValue) {
-        String sql = "UPDATE rating SET value = ?, created_at = ? WHERE id = ?";
+        String sql = "UPDATE ratingPost SET value = ?, created_at = ? WHERE id = ?";
         int postId = -1;
         
         try (Connection conn = getConnection()) {
@@ -139,8 +139,8 @@ public class RatingService {
      */
     private void updatePostAverageRating(int postId, Connection conn) throws SQLException {
         String sql = "UPDATE post SET " +
-                "rating = (SELECT AVG(value) FROM rating WHERE post_id = ?), " +
-                "rating_count = (SELECT COUNT(*) FROM rating WHERE post_id = ?) " +
+                "rating = (SELECT AVG(value) FROM ratingPost WHERE post_id = ?), " +
+                "rating_count = (SELECT COUNT(*) FROM ratingPost WHERE post_id = ?) " +
                 "WHERE id = ?";
                 
         try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -154,8 +154,8 @@ public class RatingService {
     /**
      * Get a rating by user and post
      */
-    public Rating getRatingByUserAndPost(int userId, int postId) {
-        String sql = "SELECT * FROM rating WHERE user_id = ? AND post_id = ?";
+    public RatingPost getRatingByUserAndPost(int userId, int postId) {
+        String sql = "SELECT * FROM ratingPost WHERE user_id = ? AND post_id = ?";
         
         try (Connection conn = getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -165,7 +165,7 @@ public class RatingService {
             
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
-                    return new Rating(
+                    return new RatingPost(
                         rs.getInt("id"),
                         rs.getInt("post_id"),
                         rs.getInt("user_id"),
@@ -183,9 +183,9 @@ public class RatingService {
     /**
      * Get all ratings for a post
      */
-    public List<Rating> getRatingsByPostId(int postId) {
-        List<Rating> ratings = new ArrayList<>();
-        String sql = "SELECT * FROM rating WHERE post_id = ? ORDER BY created_at DESC";
+    public List<RatingPost> getRatingsByPostId(int postId) {
+        List<RatingPost> ratings = new ArrayList<>();
+        String sql = "SELECT * FROM ratingPost WHERE post_id = ? ORDER BY created_at DESC";
         
         try (Connection conn = getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -194,7 +194,7 @@ public class RatingService {
             
             try (ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) {
-                    ratings.add(new Rating(
+                    ratings.add(new RatingPost(
                         rs.getInt("id"),
                         rs.getInt("post_id"),
                         rs.getInt("user_id"),
@@ -222,7 +222,7 @@ public class RatingService {
             distribution.put(i, 0);
         }
         
-        String sql = "SELECT value, COUNT(*) as count FROM rating WHERE post_id = ? GROUP BY value";
+        String sql = "SELECT value, COUNT(*) as count FROM ratingPost WHERE post_id = ? GROUP BY value";
         
         try (Connection conn = getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -250,7 +250,7 @@ public class RatingService {
      * @return The rating value (1-5) or 0 if not rated
      */
     public int getUserRatingForPost(int postId, int userId) {
-        Rating rating = getRatingByUserAndPost(userId, postId);
+        RatingPost rating = getRatingByUserAndPost(userId, postId);
         return rating != null ? rating.getValue() : 0;
     }
 } 

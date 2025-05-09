@@ -1,8 +1,8 @@
-package com.example.demo.controllers;
+package Controllers;
 
-import com.example.demo.models.Post;
-import com.example.demo.service.PostService;
-import com.example.demo.utils.NotificationUtil;
+import models.Post;
+import services.PostService;
+import utils.NotificationUtil;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -174,7 +174,7 @@ public class AllPostsController {
 
     private void openAddPostDialog() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/demo/views/add-post.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/add-post.fxml"));
             VBox addPostRoot = loader.load();
             Stage addPostStage = new Stage();
             addPostStage.initModality(Modality.APPLICATION_MODAL);
@@ -189,7 +189,7 @@ public class AllPostsController {
 
     private void openEditPostDialog(Post post) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/demo/views/post_edit.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/post_edit.fxml"));
             VBox editPostRoot = loader.load();
 
             PostEditController controller = loader.getController();
@@ -212,7 +212,7 @@ public class AllPostsController {
             postService.incrementPostViews(post.getId());
             post.setViews(post.getViews() + 1);
 
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/demo/views/post_detail.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/post_detail.fxml"));
             VBox showPostRoot = loader.load();
 
             PostDetailController controller = loader.getController();

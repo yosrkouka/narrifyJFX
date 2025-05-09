@@ -1,8 +1,8 @@
-package com.example.demo.controllers;
+package Controllers;
 
-import com.example.demo.models.Post;
-import com.example.demo.service.PostService;
-import com.example.demo.models.SwearWordFilter;
+import models.Post;
+import services.PostService;
+import models.SwearWordFilter;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -104,7 +104,7 @@ public class AddPostController {
             showStatus("Post saved successfully!", false);
             clearForm();
             try {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/demo/views/AllPostsView.fxml"));
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/AllPostsView.fxml"));
                 Parent root = loader.load();
                 root.setStyle("-fx-background-color: #121212;");
                 Scene scene = new Scene(root);
@@ -164,7 +164,7 @@ public class AddPostController {
     @FXML
     private void handleSeeAll() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/demo/views/AllPostsView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/AllPostsView.fxml"));
             Parent root = loader.load();
             root.setStyle("-fx-background-color: #121212;");
             Stage allPostsStage = new Stage();

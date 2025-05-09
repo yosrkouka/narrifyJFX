@@ -1,4 +1,4 @@
-package com.example.demo.models;
+package models;
 
 import javafx.beans.property.*;
 import java.time.LocalDateTime;

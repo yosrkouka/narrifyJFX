@@ -5,11 +5,42 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6e5584cc-4607-4ff8-b5f7-9de8bf2c8ab7" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/main/resources/example/MainFx.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/qrcode.png" beforeDir="false" afterPath="$PROJECT_DIR$/qrcode.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/Controllers/Controller.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/Controllers/Controller.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/Controllers/HomeController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/Controllers/HomeController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/models/Session.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/Session.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/Controllers/StoryCardController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/Controllers/StoryCardController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/demo/HelloApplication.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/demo/HelloController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/demo/controllers/AddPostController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/Controllers/AddPostController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/demo/controllers/AllPostsController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/Controllers/AllPostsController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/demo/controllers/PostDetailController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/Controllers/PostDetailController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/demo/controllers/PostEditController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/Controllers/PostEditController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/demo/models/Post.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/models/Post.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/demo/models/Rating.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/demo/models/Reply.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/models/Reply.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/demo/models/Reply_Post.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/models/Reply_Post.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/demo/models/SwearWordFilter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/models/SwearWordFilter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/demo/service/PostService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/services/PostService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/demo/service/RatingService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/demo/service/ReplyService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/services/ReplyService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/demo/utils/DatabaseConnection.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/demo/utils/NotificationUtil.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/NotificationUtil.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/models/Rating.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/models/RatingStory.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/models/Story.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/models/Story.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/example/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/MainFx.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/MainFx.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/services/RatingService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/services/RatingService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/services/StoryService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/services/StoryService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/MyDb.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/MyDb.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/add-post.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/add-post.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/demo/views/AllPostsView.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/AllPostsView.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/demo/views/add-post.fxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/demo/views/post_detail.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/post_detail.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/demo/views/post_edit.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/post_edit.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/demo/views/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/css/style.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/example/MainFx.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/org/example/MainFx.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/utils/MyDb.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/utils/MyDb.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -93,6 +124,10 @@
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\okhel\Documents\GitHub\narrifyJFX\src\main\resources" />
       <recent name="C:\Users\okhel\Downloads\3a56-main (1)\3a56-main\3a56-main\src\main\resources" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\yosrk\Documents\GitHub\narrifyJFX\src\main\resources\css" />
+      <recent name="C:\Users\yosrk\Documents\GitHub\narrifyJFX\src\main\resources" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
       <recent name="utils" />
@@ -179,7 +214,7 @@
       <workItem from="1746596280022" duration="119000" />
       <workItem from="1746596410776" duration="49000" />
       <workItem from="1746730605563" duration="147000" />
-      <workItem from="1746742918118" duration="2061000" />
+      <workItem from="1746742918118" duration="6585000" />
     </task>
     <servers />
   </component>

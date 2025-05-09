@@ -1,7 +1,7 @@
 package services;
 
 
-import models.Rating;
+import models.RatingStory;
 import utils.MyDb;
 
 import java.sql.*;
@@ -13,8 +13,8 @@ public class RatingService {
     public RatingService() {
         this.conn = MyDb.getInstance().getConn();
     }
-    public List<Rating> getRatingsByStoryId(int storyId) {
-        List<Rating> ratings = new ArrayList<>();
+    public List<RatingStory> getRatingsByStoryId(int storyId) {
+        List<RatingStory> ratings = new ArrayList<>();
         String sql = "SELECT * FROM rating WHERE story_id = ?";
 
         try (PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -23,7 +23,7 @@ public class RatingService {
             ResultSet rs = stmt.executeQuery();
 
             while (rs.next()) {
-                Rating r = new Rating();
+                RatingStory r = new RatingStory();
                 r.setId(rs.getInt("id"));
                 r.setScore(rs.getInt("score"));
                 // you can also set user_id if needed
