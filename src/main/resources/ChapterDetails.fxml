@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="497.0" prefWidth="698.0" stylesheets="@css/addchapter.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.ChapterDetailsController">
+   <children>
+      <VBox prefHeight="497.0" prefWidth="698.0" styleClass="chapter-content" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+
+            <!-- Titre du chapitre -->
+            <Label fx:id="tag" alignment="CENTER" prefHeight="32.0" prefWidth="718.0" text="Title" textAlignment="CENTER" underline="true">
+               <font>
+                  <Font name="Century" size="25.0" />
+               </font>
+               <VBox.margin>
+                  <Insets top="50.0" />
+               </VBox.margin>
+               <styleClass>
+                  <String fx:value="chapter-title" />
+                  <String fx:value="tag" />
+               </styleClass>
+            </Label>
+
+            <!-- Bouton de lecture rapide (optionnel) -->
+            <Button fx:id="readbtn" mnemonicParsing="false" prefHeight="26.0" prefWidth="26.0">
+               <VBox.margin>
+                  <Insets left="600.0" />
+               </VBox.margin>
+            </Button>
+
+            <!-- Conteneur dynamique : soit le texte, soit l'énigme -->
+            <VBox fx:id="contentContainer" spacing="10.0">
+               <ScrollPane prefHeight="302.0" prefWidth="558.0">
+                  <content>
+                     <Text fx:id="content" wrappingWidth="543.0" />
+                  </content>
+               </ScrollPane>
+            </VBox>
+
+            <!-- Bouton suivant -->
+            <Button mnemonicParsing="false" text="Next &gt;">
+               <VBox.margin>
+                  <Insets left="500.0" top="10.0" />
+               </VBox.margin>
+               <styleClass>
+                  <String fx:value="next-button" />
+                  <String fx:value="buttonN" />
+               </styleClass>
+            </Button>
+
+         </children>
+      </VBox>
+   </children>
+
+   <styleClass>
+      <String fx:value="chapter-details-pane" />
+      <String fx:value="root" />
+   </styleClass>
+</AnchorPane>

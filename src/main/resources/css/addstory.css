@@ -1,0 +1,77 @@
+.root {
+
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+}
+
+/* Center container with frosted glass effect */
+.glass-pane {
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+    -fx-border-color: rgba(255, 255, 255, 0.3);
+    -fx-border-width: 1.5;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 20, 0.3, 0, 10);
+}
+
+/* Form title */
+.form-title {
+    -fx-font-size: 26px;
+
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+
+}
+
+/* Labels */
+.label {
+
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* Inputs */
+.text-field, .combo-box {
+    -fx-background-color: rgba(255, 255, 255, 0.25);
+    -fx-border-color: rgba(255, 255, 255, 0.5);
+    -fx-border-width: 1px;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 6, 0.2, 0, 1);
+}
+.text-area{
+    -fx-border-radius: 12;
+}
+.combo-box .list-cell {
+    -fx-text-fill: black;
+}
+
+/* Description inner background fix */
+.text-area {
+    -fx-control-inner-background: transparent;
+}
+
+/* Button */
+.button {
+    -fx-background-color: rgba(255, 255, 255, 0.3);
+    -fx-text-fill: white;
+    -fx-border-color: white;
+    -fx-font-weight: bold;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 8 16;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 5, 0.2, 0, 1);
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: rgba(255, 155, 253, 0.6);
+    -fx-text-fill: #333;
+}
+
+/* Optional: make scrollpane transparent if used */
+.scroll-pane {
+    -fx-background-color: transparent;
+}

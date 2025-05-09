@@ -31,7 +31,7 @@ public class ModifierRecompenseController {
     public void initData(Recompense r) {
         this.recompense = r;
         // Charger les énigmes dans le ComboBox
-        cbEnigme.getItems().addAll(enigmeService.recupererTout());
+        cbEnigme.getItems().addAll(enigmeService.getAll());
         
         // Configurer l'affichage des énigmes dans le ComboBox
         cbEnigme.setCellFactory(lv -> new javafx.scene.control.ListCell<Enigme>() {
@@ -88,7 +88,7 @@ public class ModifierRecompenseController {
             recompense.setTypeRecompense(typeRecompense);
             recompense.setDateExpiration(dateExpiration);
 
-            recompenseService.modifier(recompense);
+            recompenseService.update(recompense);
 
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setContentText("Modification enregistrée !");

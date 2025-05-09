@@ -1,5 +1,6 @@
 package services;
 
+import models.Enigme;
 import models.Recompense;
 import utils.MyDb;
 
@@ -16,7 +17,7 @@ public class RecompenseServices implements Crud<Recompense> {
     }
 
     @Override
-    public void ajouter(Recompense r) {
+    public void create(Recompense r) {
         // Vérifier si l'énigme a déjà une récompense
         if (enigmeADejaRecompense(r.getEnigme().getId())) {
             System.out.println("Cette énigme a déjà une récompense.");
@@ -29,7 +30,7 @@ public class RecompenseServices implements Crud<Recompense> {
             ps.setString(2, r.getTypeRecompense());
             ps.setDate(3, Date.valueOf(r.getDateExpiration()));
             ps.executeUpdate();
-            
+
             // Récupérer l'ID généré
             try (ResultSet generatedKeys = ps.getGeneratedKeys()) {
                 if (generatedKeys.next()) {
@@ -42,7 +43,7 @@ public class RecompenseServices implements Crud<Recompense> {
     }
 
     @Override
-    public void modifier(Recompense r) {
+    public void update(Recompense r) {
         // Vérifier si l'énigme a déjà une récompense (autre que celle qu'on modifie)
         if (enigmeADejaRecompense(r.getEnigme().getId(), r.getId())) {
             System.out.println("Cette énigme a déjà une récompense.");
@@ -61,10 +62,12 @@ public class RecompenseServices implements Crud<Recompense> {
         }
     }
 
+
     @Override
-    public boolean supprimer(int id) {
+    public void delete(Recompense obj) throws Exception {
+        int id = obj.getId(); // 🔧 Corriger ici : récupérer l'ID depuis l'objet
         System.out.println("Tentative de suppression de la récompense avec l'ID: " + id);
-        
+
         // Vérifier d'abord si la récompense existe
         String checkSql = "SELECT COUNT(*) FROM recompense WHERE id = ?";
         try (PreparedStatement checkPs = conn.prepareStatement(checkSql)) {
@@ -72,11 +75,11 @@ public class RecompenseServices implements Crud<Recompense> {
             ResultSet rs = checkPs.executeQuery();
             if (rs.next() && rs.getInt(1) == 0) {
                 System.out.println("La récompense avec l'ID " + id + " n'existe pas.");
-                return false;
+                return; // On arrête ici si la récompense n'existe pas
             }
         } catch (SQLException ex) {
             System.out.println("Erreur lors de la vérification de l'existence: " + ex.getMessage());
-            return false;
+            return;
         }
 
         // Procéder à la suppression
@@ -85,14 +88,13 @@ public class RecompenseServices implements Crud<Recompense> {
             ps.setInt(1, id);
             int rowsAffected = ps.executeUpdate();
             System.out.println("Nombre de lignes affectées par la suppression: " + rowsAffected);
-            return rowsAffected > 0;
         } catch (SQLException ex) {
             System.out.println("Erreur lors de la suppression: " + ex.getMessage());
-            return false;
         }
     }
 
-    @Override
+
+
     public Recompense recupererParId(int id) {
         String sql = "SELECT * FROM recompense WHERE id=?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -116,20 +118,27 @@ public class RecompenseServices implements Crud<Recompense> {
     }
 
     @Override
-    public List<Recompense> recupererTout() {
+    public List<Recompense> getAll() {
         List<Recompense> list = new ArrayList<>();
         String sql = "SELECT * FROM recompense";
         try (Statement st = conn.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
             EnigmeServices enigmeService = new EnigmeServices();
             while (rs.next()) {
-                Recompense r = new Recompense(
-                        enigmeService.recupererParId(rs.getInt("enigme_id")),
-                        rs.getString("type_recompense"),
-                        rs.getDate("date_expiration").toLocalDate()
-                );
-                r.setId(rs.getInt("id"));
-                list.add(r);
+                int enigmeId = rs.getInt("enigme_id");
+                Enigme enigme = enigmeService.recupererParId(enigmeId);
+                
+                if (enigme != null) {
+                    Recompense r = new Recompense(
+                            enigme,
+                            rs.getString("type_recompense"),
+                            rs.getDate("date_expiration").toLocalDate()
+                    );
+                    r.setId(rs.getInt("id"));
+                    list.add(r);
+                } else {
+                    System.out.println("Attention: Énigme non trouvée pour l'ID: " + enigmeId);
+                }
             }
         } catch (SQLException ex) {
             System.out.println("Erreur récupération liste: " + ex.getMessage());

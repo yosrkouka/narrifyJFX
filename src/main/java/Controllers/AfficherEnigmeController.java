@@ -9,6 +9,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
@@ -20,6 +21,7 @@ import services.EnigmeServices;
 import services.RecompenseServices;
 import javafx.geometry.Pos;
 import java.io.IOException;
+import java.util.List;
 
 public class AfficherEnigmeController {
 
@@ -32,18 +34,83 @@ public class AfficherEnigmeController {
     @FXML
     private VBox enigmesVBox;  // VBox to hold all enigmes
 
+    @FXML
+    private TextField searchField;
+
+    @FXML
+    private Button previousButton;
+
+    @FXML
+    private Button nextButton;
+
+    @FXML
+    private Label pageLabel;
+
     private EnigmeServices enigmeServices = new EnigmeServices();
     private RecompenseServices recompenseServices = new RecompenseServices();
+    
+    private int currentPage = 1;
+    private int itemsPerPage = 5;
+    private List<Enigme> allEnigmes;
+    private String currentSearchTerm = "";
 
     @FXML
     public void initialize() {
-        loadEnigmes();  // Load all enigmes when the view is initialized
+        loadEnigmes();
+        setupSearchListener();
+        setupPaginationButtons();
+    }
+
+    private void setupSearchListener() {
+        searchField.textProperty().addListener((observable, oldValue, newValue) -> {
+            currentSearchTerm = newValue.toLowerCase();
+            currentPage = 1;
+            loadEnigmes();
+        });
+    }
+
+    private void setupPaginationButtons() {
+        previousButton.setOnAction(e -> {
+            if (currentPage > 1) {
+                currentPage--;
+                loadEnigmes();
+            }
+        });
+
+        nextButton.setOnAction(e -> {
+            int totalPages = (int) Math.ceil((double) getFilteredEnigmes().size() / itemsPerPage);
+            if (currentPage < totalPages) {
+                currentPage++;
+                loadEnigmes();
+            }
+        });
+    }
+
+    private List<Enigme> getFilteredEnigmes() {
+        if (currentSearchTerm.isEmpty()) {
+            return enigmeServices.getAll();
+        }
+        return enigmeServices.getAll().stream()
+                .filter(enigme -> enigme.getDescription().toLowerCase().contains(currentSearchTerm) ||
+                        enigme.getReponseC().toLowerCase().contains(currentSearchTerm))
+                .toList();
     }
 
     private void loadEnigmes() {
         enigmeListVBox.getChildren().clear();
-
-        for (Enigme enigme : enigmeServices.recupererTout()) {
+        List<Enigme> filteredEnigmes = getFilteredEnigmes();
+        
+        int startIndex = (currentPage - 1) * itemsPerPage;
+        int endIndex = Math.min(startIndex + itemsPerPage, filteredEnigmes.size());
+        
+        int totalPages = (int) Math.ceil((double) filteredEnigmes.size() / itemsPerPage);
+        pageLabel.setText("Page " + currentPage + " sur " + (totalPages == 0 ? 1 : totalPages));
+        
+        previousButton.setDisable(currentPage <= 1);
+        nextButton.setDisable(currentPage >= totalPages || totalPages == 0);
+        
+        for (int i = startIndex; i < endIndex; i++) {
+            Enigme enigme = filteredEnigmes.get(i);
             // Outer HBox for each enigme card
             HBox enigmaHBox = new HBox(20);
             enigmaHBox.setAlignment(Pos.CENTER_LEFT);
@@ -139,7 +206,7 @@ public class AfficherEnigmeController {
     // Delete the selected Enigme
     private void supprimerEnigme(Enigme enigme) {
         try {
-            enigmeServices.supprimer(enigme.getId());
+            enigmeServices.delete(enigme);
             showAlert("Succès", "Énigme supprimée avec succès.");
 
             // Refresh the list
@@ -172,4 +239,5 @@ public class AfficherEnigmeController {
             e.printStackTrace();
         }
     }
+
 }
