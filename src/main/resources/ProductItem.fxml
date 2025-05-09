@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.image.*?>
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+
+<HBox alignment="CENTER" prefHeight="150.0" prefWidth="700.0" spacing="10.0" styleClass="product-card" stylesheets="@produitStyle.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.ProductItemController">
+   <children>
+      <ImageView fx:id="img" fitHeight="150.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" styleClass="product-image">
+         <image>
+            <Image url="@Images/image.png" />
+         </image>
+      </ImageView>
+      <VBox prefHeight="200.0" prefWidth="700.0">
+         <children>
+            <Label fx:id="nom" maxWidth="1.7976931348623157E308" prefWidth="50.0" styleClass="product-name" text="nom" wrapText="true">
+               <font>
+                  <Font name="Segoe UI Semibold" size="18.0" />
+               </font>
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+            </Label>
+            <Label fx:id="desc" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="60.0" prefWidth="100.0" styleClass="product-description" text="description" wrapText="true">
+               <font>
+                  <Font name="Segoe UI Historic" size="12.0" />
+               </font>
+            </Label>
+            <Label fx:id="categorie" maxWidth="1.7976931348623157E308" prefWidth="70.0" styleClass="product-info" text="Categorie" wrapText="true">
+               <font>
+                  <Font name="Segoe UI Historic" size="13.0" />
+               </font>
+            </Label>
+            <Label fx:id="prix" maxWidth="1.7976931348623157E308" prefWidth="70.0" styleClass="product-info" text="prix">
+               <font>
+                  <Font name="Segoe UI Historic" size="13.0" />
+               </font>
+            </Label>
+            <Label fx:id="quantité" maxWidth="1.7976931348623157E308" prefWidth="70.0" styleClass="product-info" text="Quantité" wrapText="true">
+               <font>
+                  <Font name="Segoe UI Historic" size="13.0" />
+               </font>
+            </Label>
+         </children>
+      </VBox>
+      <Button mnemonicParsing="false" onAction="#edit" style="-fx-background-color: transparent;">
+         <graphic>
+            <ImageView id="edit-button" fitHeight="35.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true" styleClass="icon-button">
+               <image>
+                  <Image url="@Images/edit.png" />
+               </image>
+            </ImageView>
+         </graphic>
+         <cursor>
+            <Cursor fx:constant="HAND" />
+         </cursor>
+      </Button>
+      <Button mnemonicParsing="false" onAction="#delete" style="-fx-background-color: transparent;">
+         <graphic>
+            <ImageView id="delete-button" fitHeight="35.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true" styleClass="icon-button">
+               <image>
+                  <Image url="@Images/trash.png" />
+               </image>
+            </ImageView>
+         </graphic>
+         <cursor>
+            <Cursor fx:constant="HAND" />
+         </cursor>
+      </Button>
+   </children>
+</HBox>
